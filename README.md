@@ -4,9 +4,9 @@
   <img src="media/banner.svg" alt="Awesome Claude Connectors" width="800">
 </p>
 
-> A comprehensive directory of the connectors in Anthropic's [Claude Connectors catalog](https://www.anthropic.com/partners/mcp) — 13,133 MCP integrations across both catalog surfaces (the curated web directory and the in-app catalog, which additionally surfaces community-built and desktop-extension connectors), plus 144 held pending vendor verification, organized by category with descriptions and use cases.
+> A comprehensive directory of the connectors in Anthropic's [Claude Connectors catalog](https://www.anthropic.com/partners/mcp) — 13,134 MCP integrations across both catalog surfaces (the curated web directory and the in-app catalog, which additionally surfaces community-built and desktop-extension connectors), plus 144 held pending vendor verification, organized by category with descriptions and use cases.
 
-**Last updated:** November 27, 2026 | **Connectors tracked:** 13,133 listed + 144 held | **Categories:** 33
+**Last updated:** November 27, 2026 | **Connectors tracked:** 13,134 listed + 144 held | **Categories:** 33
 
 If this list saved you a search, [star it](https://github.com/rdmgator12/awesome-claude-connectors) so the next person can find it.
 
@@ -58,7 +58,7 @@ Each category has its own page; the list outgrew what GitHub will render as a si
 | [Development Tools](categories/development-tools.md)                                         | 529        |
 | [Documents and Files](categories/documents-and-files.md)                                     | 281        |
 | [Ecommerce and Marketplace Selling](categories/ecommerce-and-marketplace-selling.md)         | 297        |
-| [Education](categories/education.md)                                                         | 282        |
+| [Education](categories/education.md)                                                         | 283        |
 | [Entertainment](categories/entertainment.md)                                                 | 211        |
 | [Finance and Trading](categories/finance-and-trading.md)                                     | 1,145      |
 | [Government and Nonprofit](categories/government-and-nonprofit.md)                           | 164        |

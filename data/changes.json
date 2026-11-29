@@ -13798,6 +13798,14 @@
       ],
       "removed": [],
       "renamed": []
+    },
+    {
+      "date": "2026-11-29",
+      "added": [
+        "aicertexams"
+      ],
+      "removed": [],
+      "renamed": []
     }
   ]
 }

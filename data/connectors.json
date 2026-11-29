@@ -110785,6 +110785,14 @@
       "category": "Research and Academic",
       "description": "Searches a curated catalog of AI-enabled scientific results since 2020 by topic, DOI, year, field or organization, opens a record with its linked original paper or announcement, evidence notes and caveats, and looks up publicly disclosed software vulnerabilities whose discovery involved AI by CVE ID, product or AI system with CVSS, impacts and remediation status, read-only and without an account, on CC BY 4.0 data whose figures are reported by the linked sources and not independently verified.",
       "use_case": "Finding AI-enabled results in materials science from 2024, looking up a CVE ID in the collection of AI-found vulnerabilities, reading the evidence notes and caveats on a climate result."
+    },
+    {
+      "name": "AICertExams",
+      "url": "https://aicertexams.com",
+      "marker": "C",
+      "category": "Education",
+      "description": "Provides timed Claude certification practice exams, free diagnostic mock tests without registration, and blueprint guides across architecture, developer, and operations tracks.",
+      "use_case": "Taking a free 20-question diagnostic mock for CCAR-F, reviewing domain-level scaled scores, checking exam blueprint objectives."
     }
   ],
   "held": [
