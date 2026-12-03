@@ -13798,6 +13798,20 @@
       ],
       "removed": [],
       "renamed": []
+    },
+    {
+      "date": "2026-12-03",
+      "added": [],
+      "removed": [
+        "autonoma",
+        "capi-agent",
+        "capi-agent-for-merchants",
+        "goplus-agentguard",
+        "nameflow",
+        "recalllens",
+        "sanctions-tariff-lookup"
+      ],
+      "renamed": []
     }
   ]
 }

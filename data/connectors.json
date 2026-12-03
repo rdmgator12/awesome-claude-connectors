@@ -1,6 +1,6 @@
 {
   "meta": {
-    "last_updated": "November 27, 2026",
+    "last_updated": "December 2, 2026",
     "capture_date": "2026-11-25",
     "render": {
       "category_counts": true,
@@ -2137,7 +2137,7 @@
       "marker": "C",
       "category": "Data and Analytics",
       "description": "Evidence is a code-based business intelligence framework for building data reports and dashboards with SQL and Markdown.",
-      "use_case": "Ask natural-language questions about your team's Evidence-built reports and get answers grounded in the underlying data.",
+      "use_case": "Asking natural-language questions about a team's Evidence-built reports and getting answers grounded in the underlying data.",
       "subcategory": "Business Intelligence and Dashboards"
     },
     {
@@ -3744,7 +3744,7 @@
       "marker": "C",
       "category": "Desktop Automation",
       "description": "Hosted MCP server that gives an AI client filesystem and terminal access to a paired computer over OAuth from anywhere.",
-      "use_case": "Read a file on your home desktop and run a terminal command on it from your phone."
+      "use_case": "Reading a file on a home desktop and running a terminal command on it from a phone."
     },
     {
       "name": "Vybit Notifications",
@@ -8109,7 +8109,7 @@
       "marker": null,
       "category": "Lifestyle and Local",
       "description": "UK directory of vetted local tradespeople that lets customers find and book fixed-price jobs.",
-      "use_case": "Find a vetted local plumber and book a fixed-price job in your area.",
+      "use_case": "Finding a vetted local plumber and booking a fixed-price job in a local area.",
       "subcategory": "Home Pets and Local Services"
     },
     {
@@ -8127,7 +8127,7 @@
       "marker": "C",
       "category": "Lifestyle and Local",
       "description": "Commute and parking management platform by RideAmigos that logs trips, tracks stats, and manages transportation demand programs.",
-      "use_case": "Log a commute trip and review your recent transportation activity without leaving Claude.",
+      "use_case": "Logging a commute trip and reviewing recent transportation activity without leaving Claude.",
       "subcategory": "Cars and Mobility"
     },
     {
@@ -8216,7 +8216,7 @@
       "url": "https://eyantra.com",
       "marker": "C",
       "category": "Lifestyle and Local",
-      "description": "eYantra is an India-based B2B platform for branded merchandise and corporate gift hampers.",
+      "description": "India-based B2B corporate gifting platform for branded merchandise and gift hampers.",
       "use_case": "Source and price a bulk corporate gift box for an employee onboarding kit in India.",
       "subcategory": "Shopping Deals and Price Comparison"
     },
@@ -12485,14 +12485,6 @@
       "use_case": "Checking whether a login attempt matches a known bot pattern, investigating a spike in account takeover attempts, reviewing identification events tied to a suspicious signup."
     },
     {
-      "name": "GoPlus AgentGuard",
-      "url": "https://agentguard.gopluslabs.io",
-      "marker": null,
-      "category": "Security",
-      "description": "Scans AI agent skills, looks up, attests, revokes and lists entries in a trust registry, evaluates runtime actions against policy and simulates Web3 transactions, using 20+ detection rules for dangerous commands, secret exfiltration and risky on-chain actions.",
-      "use_case": "Blocking malicious skills, preventing data leaks, protecting secrets in agent workflows."
-    },
-    {
       "name": "Have I Been Pwned",
       "url": "https://haveibeenpwned.com",
       "marker": "C",
@@ -12954,7 +12946,7 @@
       "marker": "C",
       "category": "SEO and Web",
       "description": "Tracks how often and how favorably a brand appears in AI search engine results and provides tools to improve that visibility.",
-      "use_case": "Check which competitors are being recommended instead of your brand across ChatGPT and Gemini responses."
+      "use_case": "Checking which competitors are recommended instead of a target brand across ChatGPT and Gemini responses."
     },
     {
       "name": "SE Ranking",
@@ -13017,7 +13009,7 @@
       "url": "https://rakkokeyword.com",
       "marker": "C",
       "category": "SEO and Web",
-      "description": "日本語検索に強く、サジェスト取得、月間検索数・SEO難易度、検索順位チェック、競合サイト分析、サイトの獲得キーワード・推定流入の調査に対応。",
+      "description": "Japanese SEO keyword research tool (RakkoKeyword) supporting autocomplete suggestions, monthly search volume, SEO difficulty, rank tracking, competitor site analysis, and keyword and traffic estimation.",
       "use_case": "特定のキーワードの月間検索数とSEO難易度を確認する、競合サイトがどのキーワードで流入を得ているか分析する、検索順位の変動をチェックする。"
     },
     {
@@ -19404,8 +19396,8 @@
       "url": "https://www.foodora.com",
       "marker": "C",
       "category": "Lifestyle and Local",
-      "description": "Finds nearby food delivery restaurants, searches vendors and dishes, and shows full menus with prices, ratings, delivery estimates, and promotions.",
-      "use_case": "Checking which nearby restaurants deliver quickly tonight, comparing the price of a dish across two vendors, finding an active promotion before ordering.",
+      "description": "Finds nearby food delivery restaurants on foodora, searches vendors and dishes, and shows full menus with prices, ratings, delivery estimates, and promotions.",
+      "use_case": "Checking which nearby foodora restaurants deliver quickly tonight, comparing a dish's price across two vendors, finding an active promotion before ordering.",
       "subcategory": "Food Groceries and Restaurants"
     },
     {
@@ -19463,8 +19455,8 @@
       "url": "https://www.foodpanda.com",
       "marker": "C",
       "category": "Lifestyle and Local",
-      "description": "Finds nearby food delivery restaurants, searches vendors and dishes, and shows full menus with prices, ratings, delivery estimates, and promotions.",
-      "use_case": "Checking which nearby restaurants deliver quickly tonight, comparing the price of a dish across two vendors, finding an active promotion before ordering.",
+      "description": "Finds nearby food delivery restaurants on foodpanda, searches vendors and dishes, and shows full menus with prices, ratings, delivery estimates, and promotions.",
+      "use_case": "Checking which nearby foodpanda restaurants deliver quickly tonight, comparing a dish's price across two vendors, finding an active promotion before ordering.",
       "subcategory": "Food Groceries and Restaurants"
     },
     {
@@ -24929,7 +24921,7 @@
       "marker": null,
       "category": "SEO and Web",
       "description": "Audits whether AI assistants recommend a website alongside technical checks for SEO, security headers, broken links, and performance, with scores and fixes.",
-      "use_case": "Checking whether AI assistants recommend your site, comparing visibility against competitors, finding broken links and missing security headers."
+      "use_case": "Checking whether AI assistants recommend a site, comparing visibility against competitors, finding broken links and missing security headers."
     },
     {
       "name": "WhisperAI",
@@ -25263,14 +25255,6 @@
       "subcategory": "Cars and Mobility"
     },
     {
-      "name": "Capi Agent for Merchants",
-      "url": "https://capiagent.com",
-      "marker": "C",
-      "category": "Ecommerce and Marketplace Selling",
-      "description": "Reports a Capi store's sales, customer service and AI sales agent setup from the store's own figures.",
-      "use_case": "Asking why sales dropped today, reviewing low customer service ratings, adjusting the AI sales agent's setup."
-    },
-    {
       "name": "Capacity",
       "url": "https://capacity.so",
       "marker": "C",
@@ -25349,7 +25333,7 @@
       "marker": "C",
       "category": "CMS and Web Building",
       "description": "Runs a self-hosted WordPress site from Claude, including posts, pages, media and comments, with no WordPress.com plan needed.",
-      "use_case": "Publishing a blog post to your own WordPress site, updating a page's content, moderating new comments."
+      "use_case": "Publishing a blog post to a self-hosted WordPress site, updating a page's content, moderating new comments."
     },
     {
       "name": "FRED",
@@ -86992,7 +86976,7 @@
     },
     {
       "name": "Matterialis",
-      "url": "https://www.matterialis.com",
+      "url": "https://mcp.matterialis.com/docs",
       "marker": "C",
       "category": "Data and Analytics",
       "description": "Searches more than 27,000 supplier technical datasheets for polymers, resins, elastomers, adhesives, coatings and other industrial materials by chemistry, application and properties, with the evidence behind each value.",
@@ -88485,14 +88469,6 @@
       "category": "Communication",
       "description": "Lists folders and searches, reads, sends, replies to, forwards, moves, marks and deletes email in a Namecheap Private Email mailbox.",
       "use_case": "Finding last month's invoice email from a supplier, replying to a customer and moving the thread to a Clients folder."
-    },
-    {
-      "name": "NameFlow",
-      "url": "https://nameflow.dev",
-      "marker": "C",
-      "category": "SEO and Web",
-      "description": "Suggests domain names for an idea that are checked live against the registry, sorts them by three-year cost, checks specific domains and returns a link to buy.",
-      "use_case": "Finding an available .com for a dog grooming business, checking the renewal price of three shortlisted names."
     },
     {
       "name": "NameStation",
@@ -93650,14 +93626,6 @@
       "description": "Searches and fetches saved Recall cards from videos, podcasts, articles, PDFs and notes, filters by metadata and tags, finds related cards and lists sources.",
       "use_case": "Finding what saved podcast episodes said about sleep and caffeine and the related articles.",
       "subcategory": "Reading and Saved Content"
-    },
-    {
-      "name": "RecallLens",
-      "url": "https://recalls.trystarrynightops.com",
-      "marker": "C",
-      "category": "Research and Academic",
-      "description": "Looks up US vehicle recalls by make, model, year, VIN or campaign, FDA food, drug and device recalls and CPSC consumer product recalls, with links to official records.",
-      "use_case": "Checking recall campaigns for a 2019 Honda CR-V by its VIN before buying it used."
     },
     {
       "name": "GATA Recambios",
@@ -100260,14 +100228,6 @@
       "subcategory": "Small Business and Field Operations"
     },
     {
-      "name": "Sanctions & Tariff Lookup",
-      "url": "https://tradecheck.trystarrynightops.com",
-      "marker": "C",
-      "category": "Legal",
-      "description": "Screens people, companies, vessels and aircraft against the US Consolidated Screening List, including OFAC SDN and the BIS Entity List, and searches US HTS tariff codes and duty rates.",
-      "use_case": "Screening a new freight forwarder before a shipment, finding the HTS duty rate for e-bikes."
-    },
-    {
       "name": "Trading Harness",
       "url": "https://trading-harness-mcp.vercel.app",
       "marker": "C",
@@ -103934,14 +103894,6 @@
       "subcategory": "Thinking Tools and Utilities"
     },
     {
-      "name": "Autonoma",
-      "url": "https://getautonoma.com",
-      "marker": "C",
-      "category": "Development Tools",
-      "description": "Pulls Autonoma preview deploy status, build and runtime logs, test analyses and secret status for a pull request, then sets missing secrets or edits preview config and waits for the redeploy.",
-      "use_case": "Diagnosing why a PR preview failed to deploy, setting a missing API key secret and confirming the rebuild passes."
-    },
-    {
       "name": "Task Ninja",
       "url": "https://www.taskninjaai.com/ai",
       "marker": "C",
@@ -103998,14 +103950,6 @@
       "category": "Project Management",
       "description": "Works in GetItDone team workspaces, listing projects, filtering tasks by status and priority, opening task notes, attachments and dependency chains, and creating or updating tasks.",
       "use_case": "Listing high-priority tasks blocked by another task, creating a follow-up task in a client project."
-    },
-    {
-      "name": "Capi Agent",
-      "url": "https://capiagent.com/en/capi-app",
-      "marker": "C",
-      "category": "Ecommerce and Marketplace Selling",
-      "description": "Searches live catalogs of participating independent online stores in Saudi Arabia, the Gulf and Turkey, returning products with price, availability, images, store name and link.",
-      "use_case": "Finding an oud perfume under 200 SAR from Saudi stores, comparing in-stock sneakers across Gulf shops."
     },
     {
       "name": "ConstruChain Tracker",
@@ -109166,7 +109110,7 @@
     },
     {
       "name": "CartSpy",
-      "url": "https://app.cartspy.app/authenticate",
+      "url": "https://cartspy.app",
       "marker": "C",
       "category": "Data and Analytics",
       "description": "Reads a Shopify store's pre-checkout activity, including carts, checkouts, orders and abandoned carts against the prior period, abandoned cart contents and sources, checkout drop-off by device and traffic source, products added but rarely bought or removed, campaign cart quality, live visitors and one visitor's path, and sold-out views, searches and products left together in carts, read-only.",
@@ -110783,8 +110727,8 @@
       "url": "https://aisciencetracker.org",
       "marker": "C",
       "category": "Research and Academic",
-      "description": "Searches a curated catalog of AI-enabled scientific results since 2020 by topic, DOI, year, field or organization, opens a record with its linked original paper or announcement, evidence notes and caveats, and looks up publicly disclosed software vulnerabilities whose discovery involved AI by CVE ID, product or AI system with CVSS, impacts and remediation status, read-only and without an account, on CC BY 4.0 data whose figures are reported by the linked sources and not independently verified.",
-      "use_case": "Finding AI-enabled results in materials science from 2024, looking up a CVE ID in the collection of AI-found vulnerabilities, reading the evidence notes and caveats on a climate result."
+      "description": "Searches a curated catalog of AI-enabled scientific results since 2020 by topic, DOI, year, field or organization, opens a record with its linked original paper or announcement, evidence notes and caveats, searches open research questions from recent papers and AI math attack results on open math problems, and looks up public vulnerabilities by CVE or OSV ID, read-only and without an account, on CC BY 4.0 data whose figures are reported by the linked sources and not independently verified.",
+      "use_case": "Finding AI-enabled results in materials science from 2024, looking up a CVE ID in the global vulnerability dataset, reading the evidence notes and caveats on a climate result."
     }
   ],
   "held": [
@@ -111507,6 +111451,41 @@
       "name": "Abency Ads: Google Ads & Meta Ads reports for agencies",
       "catalog_description": "Google Ads and Meta Ads (Facebook & Instagram ads) reporting for every client brand: spend, conversions, ROAS, campaigns and wasted search terms.",
       "why_held": "shares vendor URL abency.com with a listed entry; needs its own product page (2026-11-25)"
+    },
+    {
+      "name": "GoPlus AgentGuard",
+      "catalog_description": "Security guard for AI agents — blocks malicious skills, prevents data leaks, protects secrets.",
+      "why_held": "vendor subdomain agentguard.gopluslabs.io had no DNS record across five weekly link checks (#39, #43, #48, #52, #77) and direct lookup, and the feed's GitHub docs URL returned 404 (2026-12-02)"
+    },
+    {
+      "name": "Autonoma",
+      "catalog_description": "Agentic QA to find all your bugs before deploying to production",
+      "why_held": "vendor site getautonoma.com returned 404 across four weekly link checks (#32, #36, #62, #77) and direct fetch, and feed docs docs.autonoma.app/mcp/ also returned 404 (2026-12-02)"
+    },
+    {
+      "name": "Capi Agent for Merchants",
+      "catalog_description": "Run your Capi store from Claude: sales, customer service, and your AI sales agent's setup.",
+      "why_held": "vendor site capiagent.com returned a hosting notice (Deployment Paused, HTTP 402) across five weekly link checks (#43, #48, #52, #62, #77) and direct fetch (2026-12-02)"
+    },
+    {
+      "name": "Capi Agent",
+      "catalog_description": "Find products from independent online stores in Saudi Arabia, the Gulf and Türkiye",
+      "why_held": "vendor page capiagent.com/en/capi-app returned a hosting notice (Deployment Paused, HTTP 402) in two weekly link checks (#62, #77) and direct fetch (2026-12-02)"
+    },
+    {
+      "name": "NameFlow",
+      "catalog_description": "Find available domain names for any idea, with real first-year and renewal prices and a link to buy. No account needed.",
+      "why_held": "vendor domain nameflow.dev had no DNS record in two weekly link checks (#62, #77) and on a direct lookup (2026-12-02)"
+    },
+    {
+      "name": "RecallLens",
+      "catalog_description": "Check US recalls from Claude: NHTSA vehicle recalls by make/model/year, VIN or campaign number; FDA food, drug and device recalls; CPSC consumer product recalls, with official links.",
+      "why_held": "vendor site recalls.trystarrynightops.com returned HTTP 410 Gone (RecallLens has been retired) in #77 and on a direct fetch (2026-12-02)"
+    },
+    {
+      "name": "Sanctions & Tariff Lookup",
+      "catalog_description": "Screen people, companies, vessels and aircraft against U.S. sanctions and export lists (OFAC SDN, BIS Entity List and more) and look up U.S. HTS tariff codes and duty rates.",
+      "why_held": "vendor site tradecheck.trystarrynightops.com returned HTTP 410 Gone (Sanctions & Tariff Lookup has been retired) in #77 and on a direct fetch (2026-12-02)"
     }
   ]
 }
