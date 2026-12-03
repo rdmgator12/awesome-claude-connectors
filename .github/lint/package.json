@@ -1,0 +1,8 @@
+{
+  "name": "awesome-claude-connectors-lint",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "awesome-lint": "2.3.0"
+  }
+}

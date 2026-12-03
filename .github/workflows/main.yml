@@ -23,7 +23,11 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24
-      - run: npx awesome-lint@2.3.0
+          cache: npm
+          cache-dependency-path: .github/lint/package-lock.json
+      - name: Install integrity-locked awesome-lint
+        run: npm ci --prefix .github/lint --ignore-scripts
+      - run: .github/lint/node_modules/.bin/awesome-lint
       - name: awesome-lint entry rules on every category page
         run: bash scripts/lint_category_pages.sh
 
@@ -47,3 +51,5 @@ jobs:
         run: python3 scripts/export_site_data.py --selftest
       - name: No listed URL may look like a misspelling of its own name
         run: python3 scripts/name_url_check.py --selftest
+      - name: Prove the directory feed matcher and report sanitization
+        run: python3 scripts/feed_diff.py --selftest

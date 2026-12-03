@@ -1,3 +1,4 @@
 claude-connectors-audit.xlsx
 .DS_Store
 __pycache__/
+.github/lint/node_modules/

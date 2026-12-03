@@ -10,6 +10,10 @@
 set -uo pipefail
 
 cd "$(dirname "$0")/.."
+if [ -f ".github/lint/node_modules/awesome-lint/index.js" ]; then
+  exec node scripts/lint_category_pages.mjs
+fi
+
 shopt -s nullglob
 pages=(categories/*.md)
 if [ ${#pages[@]} -eq 0 ]; then

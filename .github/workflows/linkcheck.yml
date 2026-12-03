@@ -35,6 +35,7 @@ jobs:
             --user-agent "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/126.0 Safari/537.36"
             README.md
             'categories/*.md'
+            'docs/stacks/*.md'
           fail: false
       - name: Open issue on failures
         if: steps.lychee.outputs.exit_code != 0

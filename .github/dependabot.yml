@@ -9,3 +9,10 @@ updates:
     groups:
       actions:
         patterns: ["*"]
+  - package-ecosystem: npm
+    directory: /.github/lint
+    schedule:
+      interval: monthly
+    groups:
+      lint:
+        patterns: ["*"]
