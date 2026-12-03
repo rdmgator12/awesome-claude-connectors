@@ -2,6 +2,12 @@
 
 Counting convention: **listed** = entries in category sections; **held** = rows in Held for Verification; **tracked** = listed + held. Sweep deltas are stated as the net change in listed entries; gross additions are called out separately where they differ (renames and variant merges make a naive name-diff overcount).
 
+## 2026-12-02 — mark Read and Send iMessages as Anthropic-built (`A`) (13,133 listed and 144 held, unchanged)
+
+Maintainer `ANTHROPIC_BUILT` update (apart from data sweeps, per `CONTRIBUTING.md`): **Read and Send iMessages** (`Desktop Automation`) is authored by Anthropic (`author.name = "Anthropic"`, `author.url = "https://www.claude.ai"` in the live 2026-12-02 directory feed, and `https://claude.com/plugins/imessage` redirects to `https://claude.com/marketplace/plugins/imessage` titled `"iMessage | Claude by Anthropic"`), filed under the feed's `partner` tier like the four Anthropic quickstart extensions. Added to `ANTHROPIC_BUILT` in `scripts/generate_readme.py` and updated to marker `A` in `data/connectors.json` + regenerated `categories/desktop-automation.md`, `site-data/categories/desktop-automation.json`, and `site-data/search.json`.
+
+**Checked.** `generate_readme.py --selftest` and `--check`, `export_site_data.py --check`, and `bash scripts/lint_category_pages.sh` pass.
+
 ## 2026-12-02 — CI, linter lockfile, `.lycheeignore` anchors and docs (13,133 listed and 144 held, unchanged)
 
 Not a catalog sweep and no change to the data: only `.github/`, `scripts/lint_category_pages.*`, `.lycheeignore`, `.editorconfig`, `.gitignore`, `SECURITY.md`, and `CONTRIBUTING.md` changed.

@@ -3733,7 +3733,7 @@
     {
       "name": "Read and Send iMessages",
       "url": "https://claude.com/plugins/imessage",
-      "marker": null,
+      "marker": "A",
       "category": "Desktop Automation",
       "description": "Reads recent and unread messages in the macOS Messages app, searches contacts and sends iMessages, once access to Messages and Contacts is granted through macOS security prompts.",
       "use_case": "Summarizing unread messages, finding a contact and sending a quick reply."
