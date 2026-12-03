@@ -155,8 +155,8 @@ SUBCATEGORIES = {
     ),
 }
 # The names that carry marker "A": the directory feed's `anthropic` tier, plus the
-# four Anthropic quickstart extensions (github.com/anthropics) that the feed files
-# under its partner tier.
+# five Anthropic-authored extensions (github.com/anthropics and claude.com/plugins/imessage)
+# that the feed files under its partner tier.
 ANTHROPIC_BUILT = {
     "Anthropic Economic Index",
     "bioRxiv",
@@ -171,6 +171,7 @@ ANTHROPIC_BUILT = {
     "pdf-viewer",
     "PowerPoint (By Anthropic)",
     "PubMed",
+    "Read and Send iMessages",
     "Word (By Anthropic)",
 }
 
