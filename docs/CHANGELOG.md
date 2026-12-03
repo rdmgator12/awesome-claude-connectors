@@ -2,6 +2,17 @@
 
 Counting convention: **listed** = entries in category sections; **held** = rows in Held for Verification; **tracked** = listed + held. Sweep deltas are stated as the net change in listed entries; gross additions are called out separately where they differ (renames and variant merges make a naive name-diff overcount).
 
+## 2026-12-02 — CI, linter lockfile, `.lycheeignore` anchors and docs (13,133 listed and 144 held, unchanged)
+
+Not a catalog sweep and no change to the data: only `.github/`, `scripts/lint_category_pages.*`, `.lycheeignore`, `.editorconfig`, `.gitignore`, `SECURITY.md`, and `CONTRIBUTING.md` changed.
+
+- **Locked `awesome-lint` & single-process category linting:** Added `.github/lint/package.json` and `.github/lint/package-lock.json` locking `awesome-lint@2.3.0` and its 328 transitive npm packages with SHA-512 integrity hashes, installed in CI with `npm ci --prefix .github/lint --ignore-scripts` and maintained monthly via `.github/dependabot.yml`. Added `scripts/lint_category_pages.mjs` (invoked automatically by `scripts/lint_category_pages.sh` when `.github/lint/node_modules` is present, with the existing `npx` fallback preserved for zero-setup local runs), cutting 71 category-page lints from 71 serial `npx` spawns to one Node process (~7 s) while preserving the `awesome-contributing` vacuous-pass proof.
+- **CI coverage:** Added `python3 scripts/feed_diff.py --selftest` to `.github/workflows/main.yml` (`generated-in-sync`) to match `CLAUDE.md`, and added `docs/stacks/*.md` to `.github/workflows/linkcheck.yml`.
+- **`.lycheeignore` & `.editorconfig`:** Anchored all 20 existing `.lycheeignore` patterns (`^...(/|$)`) with escaped literal dots, and added `biblemcp.org` and `sittr.se` (both returned 401 to the runner in #62 and #77 while answering 200 on direct fetch 2026-12-02). Added `[*.py]`, `[*.json]`, and `[*.{sh,mjs}]` space-indentation overrides to `.editorconfig`.
+- **Docs:** Updated `SECURITY.md` to reflect the `docs/stacks/*.md` and `data/changes.json` guards and `docs/stacks/` link checking, and updated `CONTRIBUTING.md` to include `claude.com` alongside `anthropic.com` and `github.com/anthropics` for `A` provenance.
+
+**Checked.** `.github/lint/node_modules/.bin/awesome-lint` (0.6 s), `bash scripts/lint_category_pages.sh` (7.3 s, 71 pages, 0 errors; adversarially verified exit 1 on a planted punctuation violation in `categories/sap.md`), `.lycheeignore` regex audit (27 matched URLs, 0 stale, 0 spoof matches), and all Python checks/selftests pass.
+
 ## 2026-12-02 — tooling hardening: site-data guards, multi-part TLD check, and 1-to-1 feed matching (13,133 listed and 144 held, unchanged)
 
 Not a catalog sweep and no change to the data: only `scripts/` changed. Every generated file is byte-identical.
