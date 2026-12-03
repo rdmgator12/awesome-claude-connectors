@@ -19,12 +19,14 @@ data even when render-suppressed: awesome-lint 2.3.0 rejects a bold-code marker
 before a description that does not start with an uppercase Latin letter.
 """
 
+import datetime
 import json
 import re
 import sys
 import unicodedata
 from collections import Counter
 from pathlib import Path
+from urllib.parse import urlsplit
 
 REPO = Path(__file__).resolve().parent.parent
 DATA = REPO / "data" / "connectors.json"
@@ -213,6 +215,8 @@ def url_problem(url):
         return "host is not lowercase ASCII"
     if "" in host.split("."):
         return "host has an empty label (a leading, trailing or doubled dot)"
+    if any(lbl.startswith("-") or lbl.endswith("-") for lbl in host.split(".")):
+        return "host has a label starting or ending with a hyphen"
     if host.startswith("xn--") or ".xn--" in host:
         return "host is punycode (an internationalized domain needs a deliberate exception here)"
     # A browser reads a host whose last label is a number as an IP address, and it
@@ -220,6 +224,47 @@ def url_problem(url):
     if "." not in host or not re.fullmatch(r"[a-z]+", host.rsplit(".", 1)[1]):
         return "host is not a domain name"
     return None
+
+
+def url_errors(url):
+    """Why a link URL is refused (single reason string), or None. Shared by export_site_data."""
+    if not isinstance(url, str) or not url.startswith("https://"):
+        return "url must start with https://"
+    if ")" in url or " " in url or "\n" in url or "\r" in url:
+        return "url must not contain ')', spaces, or newlines"
+    if any(c in url for c in URL_UNSAFE):
+        return f"url must not contain any of {' '.join(URL_UNSAFE)}: {url}"
+    if ENTITY.search(url):
+        return f"url must not contain a character reference: {url}"
+    prob = url_problem(url)
+    if prob:
+        return f"url {prob}: {url}"
+    return None
+
+
+def normalized_url(url):
+    """Canonical key for cross-category duplicate checks (ignores www. and trailing '/')."""
+    sp = urlsplit(url)
+    host = sp.netloc.lower()
+    if host.startswith("www."):
+        host = host[4:]
+    return (host, sp.path.rstrip("/"), sp.query, sp.fragment)
+
+
+def valid_calendar_date(key, value):
+    """True if value is a real calendar date matching the meta.<key> display format."""
+    if key == "last_updated":
+        try:
+            parsed = datetime.datetime.strptime(value, "%B %d, %Y")
+        except ValueError:
+            return False
+        return parsed.strftime("%B %d, %Y").replace(" 0", " ") == value
+    if key == "capture_date":
+        try:
+            return datetime.date.fromisoformat(value).isoformat() == value
+        except ValueError:
+            return False
+    return False
 
 
 def slugify(title):
@@ -458,7 +503,11 @@ def validate(data, template):
             ("last_updated", LAST_UPDATED, "November 23, 2026"),
             ("capture_date", CAPTURE_DATE, "2026-11-23"),
         ):
-            if not isinstance(meta[k], str) or not shape.fullmatch(meta[k]):
+            if (
+                not isinstance(meta[k], str)
+                or not shape.fullmatch(meta[k])
+                or not valid_calendar_date(k, meta[k])
+            ):
                 add(f"meta.{k} must read like {like!r}, got {meta[k]!r}")
         render = meta["render"]
         if not isinstance(render, dict) or set(render) != {
@@ -526,18 +575,11 @@ def validate(data, template):
         else:
             names.setdefault(name.lower(), []).append(name)
         url = e.get("url")
-        if not isinstance(url, str) or not url.startswith("https://"):
-            add(f"{label}: url must start with https://")
-        elif ")" in url or " " in url or "\n" in url or "\r" in url:
-            add(f"{label}: url must not contain ')', spaces, or newlines")
-        elif any(c in url for c in URL_UNSAFE):
-            add(f"{label}: url must not contain any of {' '.join(URL_UNSAFE)}: {url}")
-        elif ENTITY.search(url):
-            add(f"{label}: url must not contain a character reference: {url}")
-        elif url_problem(url):
-            add(f"{label}: url {url_problem(url)}: {url}")
+        uerr = url_errors(url)
+        if uerr:
+            add(f"{label}: {uerr}")
         else:
-            urls.setdefault(url, []).append(label)
+            urls.setdefault(normalized_url(url), []).append((label, url))
         if e.get("marker") not in ("A", "C", None):
             add(
                 f"{label}: marker must be \"A\", \"C\", or null, got {e.get('marker')!r}"
@@ -594,9 +636,11 @@ def validate(data, template):
     for low, group in _grouped_dict(names):
         if len(group) > 1:
             add(f"duplicate connector name (case-insensitive): {group}")
-    for url, group in urls.items():
+    for _norm, group in urls.items():
         if len(group) > 1:
-            add(f"duplicate URL {url}: {group}")
+            shown_url = group[0][1]
+            labels = [lbl for lbl, _ in group]
+            add(f"duplicate URL {shown_url}: {labels}")
     listed_names = {n for group in names.values() for n in group}
     for stale in sorted(ANTHROPIC_BUILT - listed_names):
         add(f"ANTHROPIC_BUILT names no listed entry: {stale!r}")
@@ -973,6 +1017,38 @@ def selftest():
             "empty label",
         ),
         (
+            "a URL host label starting with a hyphen",
+            probe(url="https://-evil.example/x"),
+            "starting or ending with a hyphen",
+        ),
+        (
+            "a URL host label ending with a hyphen",
+            probe(url="https://evil-.example/x"),
+            "starting or ending with a hyphen",
+        ),
+        (
+            "a duplicate URL differing only by trailing slash across categories",
+            lambda d: d["connectors"][-1].update(url=d["connectors"][0]["url"] + "/"),
+            "duplicate URL",
+        ),
+        (
+            "a duplicate URL differing only by www. prefix across categories",
+            lambda d: d["connectors"][-1].update(
+                url=d["connectors"][0]["url"].replace("https://", "https://www.", 1)
+            ),
+            "duplicate URL",
+        ),
+        (
+            "a last-updated date that is not a real calendar date",
+            meta("last_updated", "February 30, 2026"),
+            "meta.last_updated must read like",
+        ),
+        (
+            "a capture date that is not a real calendar date",
+            meta("capture_date", "2026-02-30"),
+            "meta.capture_date must read like",
+        ),
+        (
             "a URL whose host is an IP address written in hex",
             probe(url="https://0x7f.0.0.1/x"),
             "host is not a domain name",
@@ -1088,6 +1164,13 @@ def selftest():
         ),
         ("a price in a description", probe(description="Costs $5 a month."), None),
         ("R&D in a use case", probe(use_case="Planning R&D budgets; and more."), None),
+        (
+            "same base URL with a distinct fragment anchor",
+            lambda d: d["connectors"][-1].update(
+                url=d["connectors"][0]["url"] + "#distinct"
+            ),
+            None,
+        ),
     ]
     failed = 0
     for why, plant, want in cases:

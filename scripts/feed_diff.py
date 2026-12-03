@@ -29,11 +29,14 @@ import datetime as dt
 import json
 import re
 import sys
+import unicodedata
 import urllib.error
 import urllib.request
 from collections import Counter, defaultdict
 from pathlib import Path
 from urllib.parse import quote, urlsplit
+
+from generate_readme import BLANK, IGNORABLE
 
 REPO = Path(__file__).resolve().parent.parent
 DATA = REPO / "data" / "connectors.json"
@@ -127,7 +130,7 @@ def load_feed(path=None, retry=True):
         if pages > MAX_FEED_PAGES:
             raise ValueError(f"feed did not end within {MAX_FEED_PAGES} pages")
         page = json.loads(fetch(f"{FEED_URL}&cursor={quote(str(cursor), safe='')}"))
-        if not page.get("servers"):
+        if not isinstance(page, dict) or not isinstance(page.get("servers"), list) or not page["servers"]:
             raise ValueError(f"feed page at cursor {cursor} has no 'servers' list")
         servers.extend(page["servers"])
         cursor = page.get("next_cursor")
@@ -262,12 +265,14 @@ def match_feed_to_list(servers, listed):
             matched[j] = (exact[0], "exact")
         else:
             pending.append(j)
-    has_exact = {i for i, _ in matched.values()}
+    claimed = {i for i, _ in matched.values()}
 
-    unmatched = []
+    # Pass 2: unique loose matches (1-to-1; highest token overlap wins if two feed
+    # records map to the same unclaimed listed entry).
+    loose_candidates = defaultdict(list)
+    still_pending = []
     for j in pending:
         server = servers[j]
-        hit = None
         loose = sorted(
             {
                 i
@@ -275,17 +280,66 @@ def match_feed_to_list(servers, listed):
                 for i in by_loose.get(k, [])
             }
         )
-        if len(loose) == 1:
-            hit = (loose[0], "loose")
+        if len(loose) == 1 and loose[0] not in claimed:
+            loose_candidates[loose[0]].append(j)
         else:
-            dom = domain(author_url(server))
-            if dom and len(by_domain.get(dom, [])) == 1:
-                hit = (by_domain[dom][0], "domain")
-        if hit and hit[0] not in has_exact:
-            matched[j] = hit
+            still_pending.append(j)
+    for i, js in loose_candidates.items():
+        lt = content_tokens(listed[i]["name"])
+        js.sort(
+            key=lambda j: (
+                -len(content_tokens(clean(servers[j].get("name"))) & lt),
+                clean(servers[j].get("name")).casefold(),
+                j,
+            )
+        )
+        matched[js[0]] = (i, "loose")
+        claimed.add(i)
+        still_pending.extend(js[1:])
+
+    # Pass 3: unique domain matches (1-to-1; prevents multiple sibling connectors on a
+    # shared vendor domain from all swallowing one listed entry when names differ).
+    domain_candidates = defaultdict(list)
+    unmatched = []
+    for j in still_pending:
+        dom = domain(author_url(servers[j]))
+        if dom and len(by_domain.get(dom, [])) == 1 and by_domain[dom][0] not in claimed:
+            domain_candidates[by_domain[dom][0]].append(j)
         else:
             unmatched.append(j)
+    for i, js in domain_candidates.items():
+        lt = content_tokens(listed[i]["name"])
+        js.sort(
+            key=lambda j: (
+                -len(content_tokens(clean(servers[j].get("name"))) & lt),
+                clean(servers[j].get("name")).casefold(),
+                j,
+            )
+        )
+        matched[js[0]] = (i, "domain")
+        claimed.add(i)
+        unmatched.extend(js[1:])
     return matched, sorted(unmatched)
+
+
+def _slug_matches_name_tokens(slug_tokens, name_variants):
+    """True when a sitemap slug's content tokens identify a connector name without letting
+    a short generic token (e.g. 'plus', 'box') swallow unrelated names."""
+    if not slug_tokens:
+        return False
+    if len(slug_tokens) >= 2:
+        return any(slug_tokens <= set(v) for v in name_variants)
+    tok = next(iter(slug_tokens))
+    if len(tok) < 5:
+        return False
+    for v in name_variants:
+        content = [t for t in v if t not in NOISE_TOKENS]
+        if content and content[0] == tok:
+            return True
+        for k in range(len(v) - 1):
+            if v[k] == "by" and v[k + 1] == tok:
+                return True
+    return False
 
 
 def on_web(name, slugs, slug_keys, slug_loose):
@@ -294,12 +348,28 @@ def on_web(name, slugs, slug_keys, slug_loose):
     'Cortellis Regulatory Intelligence') — the drift cases CONTRIBUTING warns about."""
     if keys(name) & slug_keys or loose_keys(name) & slug_loose:
         return True
-    name_tokens = content_tokens(name)
+    variants = token_variants(name)
     for slug in slugs:
-        st = content_tokens(slug)
-        if st and st <= name_tokens:
+        if _slug_matches_name_tokens(content_tokens(slug), variants):
             return True
     return False
+
+
+def _strip_unsafe(text):
+    """Drop control, format (zero-width/BiDi), private-use, surrogate, unassigned, and
+    ignorable/blank code points before embedding untrusted text in a public GitHub issue."""
+    out = []
+    for c in text:
+        cat = unicodedata.category(c)
+        if (
+            cat in ("Cc", "Cf", "Co", "Cs", "Cn", "Zl", "Zp")
+            or (cat == "Zs" and c != " ")
+            or ord(c) in BLANK
+            or any(lo <= ord(c) <= hi for lo, hi in IGNORABLE)
+        ):
+            continue
+        out.append(c)
+    return "".join(out)
 
 
 # ---------------------------------------------------------------- report
@@ -309,8 +379,8 @@ def md_cell(text, limit=100):
     # Feed-supplied text lands in a public issue, so every cell is one inline code span: inside
     # it nothing autolinks, formats, mentions a user or references an issue (checked on GitHub's
     # renderer, 2026-11-24). A backtick would close the span and a bare pipe would end the cell.
-    # No cell is unbounded: a value is cut at `limit` characters.
-    text = clean(text).replace("`", "'")
+    # Control/BiDi/invisible characters are stripped, and no cell is unbounded.
+    text = _strip_unsafe(clean(text)).replace("`", "'")
     if limit and len(text) > limit:
         text = text[: limit - 1] + "…"
     return "`" + text.replace("|", "\\|") + "`" if text else ""
@@ -493,9 +563,10 @@ def build_report(servers, meta, slugs, data, cap, roster_names=None, today=None)
         "",
     ]
     lines += table(("name", "listed url", "feed author url"), url_rows, cap)
+    capture_date = (data.get("meta") or {}).get("capture_date") or "the last sweep"
     lines += [f"## 6. Marker disagrees with the feed tier — {len(marker_rows)}", ""]
     lines += [
-        "community → `C`, anthropic → `A`, partner → null. Markers were synced to the feed tier on 2026-09-14 for exact-name matches; loose and domain matches are left for review.",
+        f"community → `C`, anthropic → `A`, partner → null. Markers reflect the {capture_date} capture for exact-name matches; loose and domain matches are left for review.",
         "",
     ]
     lines += table(("name", "feed tier", "listed marker", "expected"), marker_rows, cap)
@@ -504,14 +575,16 @@ def build_report(servers, meta, slugs, data, cap, roster_names=None, today=None)
 
     # 8. Sitemap slugs unmatched by any name
     all_names = [e["name"] for e in listed] + [h["name"] for h in held]
-    all_tokens = [content_tokens(n) for n in all_names]
+    all_variants = [token_variants(n) for n in all_names]
     all_keys = set().union(*(keys(n) for n in all_names))
     all_loose = set().union(*(loose_keys(n) for n in all_names))
     orphan_slugs = sorted(
         s
         for s in slugs
         if not (keys(s) & all_keys or loose_keys(s) & all_loose)
-        and not any(content_tokens(s) and content_tokens(s) <= t for t in all_tokens)
+        and not any(
+            _slug_matches_name_tokens(content_tokens(s), vs) for vs in all_variants
+        )
     )
     lines += [
         f"## 8. Sitemap slugs matching no list name — {len(orphan_slugs)} (web-only candidate adds or naming drift)",
@@ -680,6 +753,27 @@ def selftest():
             ),
             ({"MCP Memory": ("MCP Memory", "exact")}, ["#memory"]),
         ),
+        (
+            "multiple siblings on one domain claim a renamed listed entry 1-to-1 by token overlap",
+            run(
+                [
+                    ("QuickStart", "https://oracle.example/"),
+                    ("NetSuite", "https://oracle.example/"),
+                ],
+                [("Oracle NetSuite", "https://oracle.example")],
+            ),
+            ({"NetSuite": ("Oracle NetSuite", "domain")}, ["QuickStart"]),
+        ),
+        (
+            "on_web accepts brand-led and 'by <brand>' single-token slugs, refuses short/unrelated words",
+            (
+                on_web("Computer by DevRev", {"devrev"}, {"devrev"}, {"devrev"}),
+                on_web("ElevenLabs Player", {"elevenlabs"}, {"elevenlabs"}, {"elevenlabs"}),
+                on_web("www.hofmanager.plus", {"plus-ai-mcp"}, {"plus-ai-mcp"}, {"plus"}),
+                on_web("Totally Unrelated Linear Tool", {"linear"}, {"linear"}, {"linear"}),
+            ),
+            (True, True, False, False),
+        ),
     ]
     for why, text, want in [
         ("a URL", "https://evil.example/login", "`https://evil.example/login`"),
@@ -697,8 +791,29 @@ def selftest():
         ("a backtick, which would close the span,", "tick`tick", "`tick'tick`"),
         ("a pipe, which would end the cell,", "a|b", "`a\\|b`"),
         ("a line break", "two\nlines", "`two lines`"),
+        ("a BiDi override and ANSI escape", "ok\u202e\x1b[31mred", "`ok[31mred`"),
     ]:
         cases.append((f"{why} becomes one inert code span", md_cell(text), want))
+
+    def non_dict_page():
+        """load_feed against a non-dict second page raises ValueError, not AttributeError."""
+        calls = [0]
+
+        def bad_page(url, timeout=60):
+            calls[0] += 1
+            if calls[0] == 1:
+                return json.dumps({"servers": [{"name": "x"}], "next_cursor": "p2"})
+            return json.dumps(["not-a-dict"])
+
+        real = globals()["fetch"]
+        globals()["fetch"] = bad_page
+        try:
+            load_feed()
+        except ValueError:
+            return "ValueError"
+        finally:
+            globals()["fetch"] = real
+        return "no error"
 
     def paged():
         """load_feed against a feed that never ends: pages asked for, the cursor sent, the error."""
@@ -872,6 +987,11 @@ def selftest():
             "a response that never ends stops at the size cap",
             oversized(),
             "response from feed.example is over 1,000 bytes",
+        ),
+        (
+            "a non-dict paginated response raises ValueError cleanly",
+            non_dict_page(),
+            "ValueError",
         ),
     ]
     failed = 0

@@ -56,7 +56,7 @@ import sys
 import unicodedata
 from pathlib import Path
 
-from generate_readme import text_problems, unsafe_chars
+from generate_readme import normalized_url, text_problems, unsafe_chars, url_errors
 
 REPO = Path(__file__).resolve().parent.parent
 DATA = REPO / "data" / "connectors.json"
@@ -146,41 +146,85 @@ def selftest():
         sys.exit("id self-test failed -- a mark with no rule must stop the export")
     selftest_changes()
     selftest_editorial()
+    selftest_stacks()
     print("  self-test passed")
+
+
+VALID_ID = re.compile(r"[\w]+(?:-[\w]+)*", re.UNICODE)
+
+
+def check_id(value, where):
+    """Refuse any id carrying markup, whitespace, path separators or invisible characters."""
+    if (
+        not isinstance(value, str)
+        or not value
+        or "_" in value
+        or value != value.lower()
+        or value != unicodedata.normalize("NFC", value)
+        or not VALID_ID.fullmatch(value)
+        or text_problems(value)
+        or unsafe_chars(value)
+    ):
+        raise SystemExit(f"{where}: invalid entry id {value!r}")
+
+
+def check_iso_date(value, where):
+    try:
+        iso = isinstance(value, str) and datetime.date.fromisoformat(value).isoformat() == value
+    except ValueError:
+        iso = False
+    if not iso:
+        raise SystemExit(f"{where}: date must be YYYY-MM-DD, got {value!r}")
 
 
 def replay(changes):
     """data/changes.json -> {id: first date} for the ids listed after the last change.
     Stops on a record that cannot have happened, so a bad hand edit never reaches the site."""
+    if not isinstance(changes, list):
+        raise SystemExit("data/changes.json: 'changes' must be a list")
     first, retired, last = {}, {}, ""
     for n, ch in enumerate(changes, 1):
-        where = f"data/changes.json change {n} ({ch.get('date')})"
-        if set(ch) != {"date", "added", "removed", "renamed"}:
+        where = f"data/changes.json change {n} ({ch.get('date') if isinstance(ch, dict) else '?'})"
+        if not isinstance(ch, dict) or set(ch) != {"date", "added", "removed", "renamed"}:
             raise SystemExit(f"{where}: keys must be exactly date/added/removed/renamed")
         date = ch["date"]
-        try:
-            iso = datetime.date.fromisoformat(date).isoformat() == date
-        except (TypeError, ValueError):
-            iso = False
-        if not iso:
-            raise SystemExit(f"{where}: date must be YYYY-MM-DD")
+        check_iso_date(date, where)
         if date < last:
             raise SystemExit(f"{where}: dates must not go backwards")
         last = date
+        for key in ("added", "removed", "renamed"):
+            if not isinstance(ch[key], list):
+                raise SystemExit(f"{where}: {key} must be a list")
+        if not (ch["added"] or ch["removed"] or ch["renamed"]):
+            raise SystemExit(f"{where}: empty change record (nothing added, removed, or renamed)")
+        if len(set(ch["removed"])) != len(ch["removed"]):
+            raise SystemExit(f"{where}: duplicate id in removed")
         for i in ch["removed"]:
+            check_id(i, f"{where} removed")
             if i not in first:
                 raise SystemExit(f"{where}: removes {i!r}, which is not listed at that point")
             retired[i] = first.pop(i)
         moved = {}
         for r in ch["renamed"]:
+            if not isinstance(r, dict) or set(r) != {"from", "to"}:
+                raise SystemExit(f"{where}: rename item must have keys 'from' and 'to'")
+            check_id(r["from"], f"{where} renamed.from")
+            check_id(r["to"], f"{where} renamed.to")
+            if r["from"] == r["to"]:
+                raise SystemExit(f"{where}: self-rename {r['from']!r} -> {r['to']!r}")
             if r["from"] not in first:
                 raise SystemExit(f"{where}: renames {r['from']!r}, which is not listed at that point")
+            if r["to"] in moved:
+                raise SystemExit(f"{where}: two renames share target {r['to']!r}")
             moved[r["to"]] = first.pop(r["from"])
         for i, d in moved.items():
             if i in first:
                 raise SystemExit(f"{where}: renames onto {i!r}, which is already listed")
             first[i] = d
+        if len(set(ch["added"])) != len(ch["added"]):
+            raise SystemExit(f"{where}: duplicate id in added")
         for i in ch["added"]:
+            check_id(i, f"{where} added")
             if i in first:
                 raise SystemExit(f"{where}: adds {i!r}, which is already listed")
             first[i] = retired.pop(i, date)
@@ -236,6 +280,15 @@ def selftest_changes():
         ("dates that go backwards", [ch(2, ["a"]), ch(1, ["b"])]),
         ("a rename onto a listed id", [ch(1, ["a", "b"]), ch(2, renamed=[("a", "b")])]),
         ("a date that is not a date", [{**ch(1, ["a"]), "date": "2026-13-01"}]),
+        ("two renames sharing the same target", [ch(1, ["a", "b"]), ch(2, renamed=[("a", "x"), ("b", "x")])]),
+        ("a self-rename", [ch(1, ["a"]), ch(2, renamed=[("a", "a")])]),
+        ("an empty change record", [ch(1, ["a"]), ch(2)]),
+        (
+            "a historical add+remove hiding HTML markup",
+            [ch(1, ["<script>alert(1)</script>"]), ch(2, removed=["<script>alert(1)</script>"])],
+        ),
+        ("a historical id carrying a path traversal", [ch(1, ["../evil"]), ch(2, removed=["../evil"])]),
+        ("a historical id carrying a zero-width space", [ch(1, ["a\u200bb"]), ch(2, removed=["a\u200bb"])]),
     ]:
         try:
             replay(bad)
@@ -274,6 +327,11 @@ def selftest_editorial():
         ("a key carrying markup", ed(**{"<b>note</b>": "x"})),
         ("a collection intro hiding a link in a character reference", ed(intro="See https&#58;//evil.example now.")),
         ("a pick that is not listed", ed(sections=[{"title": "Picks", "ids": ["zz"]}])),
+        ("an unexpected top-level key", {**ed(), "extra": []}),
+        ("duplicate collection slugs", {"featured": [], "collections": [ed()["collections"][0], ed()["collections"][0]]}),
+        ("duplicate featured ids", {"featured": [ed()["featured"][0], ed()["featured"][0]], "collections": []}),
+        ("an invalid since date on a collection", ed(since="2026-02-30")),
+        ("duplicate ids within one collection", ed(sections=[{"title": "Picks", "ids": ["a", "a"]}])),
     ]:
         try:
             check_editorial(bad, {"a"})
@@ -283,58 +341,192 @@ def selftest_editorial():
             sys.exit(f"editorial self-test failed -- {why} must stop the export")
 
 
-ORDINALS = {"debut": 1, "first": 1, "second": 2, "third": 3, "fourth": 4, "fifth": 5,
-            "sixth": 6, "seventh": 7, "eighth": 8, "ninth": 9, "tenth": 10}
+def selftest_stacks():
+    """Stack parser on planted cases: hostile text, URLs, slugs, ordinals and unknown entries."""
+    by_name = {"alpha": ("alpha", "https://alpha.example")}
+    clean = (
+        "# Splice — Clean test\n\n"
+        "*2026-12-01 · eleventh Splice*\n\n"
+        "**[Alpha](https://alpha.example)** *(new)* — running in **Claude**\n\n"
+        "A clean summary sentence.\n\n"
+        "*Status: composed.*\n"
+    )
+    got = parse_stack_text("2026-12-01-clean-test.md", clean, by_name)
+    if got["number"] != 11 or got["slug"] != "clean-test" or got["connectors"][0]["id"] != "alpha":
+        sys.exit(f"stack self-test failed -- clean stack parsed wrongly: {got}")
+    print("  ok  a clean eleventh Splice parses and resolves its entry")
+    for why, fname, text in [
+        ("a stack title carrying HTML", "2026-12-01-bad.md", clean.replace("Clean test", "Bad <b>x</b>")),
+        ("a stack summary carrying a bare URL", "2026-12-01-bad.md", clean.replace("A clean summary", "See https://evil.example")),
+        ("a stack summary carrying a BiDi override", "2026-12-01-bad.md", clean.replace("summary", "sum\u202emary")),
+        ("a stack filename with an invalid slug", "2026-12-01-evil..slug.md", clean),
+        ("a stack whose filename date disagrees with its header", "2026-12-02-clean-test.md", clean),
+        ("a stack connector not on the list", "2026-12-01-bad.md", clean.replace("Alpha", "Ghost")),
+        ("a stack connector whose URL disagrees with the list", "2026-12-01-bad.md", clean.replace("https://alpha.example", "https://evil.example")),
+        ("a stack connector with a hostile URL", "2026-12-01-bad.md", clean.replace("https://alpha.example", "https://user:pass@127.0.0.1:8080/x")),
+        ("a stack with an unknown ordinal", "2026-12-01-bad.md", clean.replace("eleventh", "umpteenth")),
+        ("a truncated stack file", "2026-12-01-bad.md", "# Splice — Short\n"),
+    ]:
+        try:
+            parse_stack_text(fname, text, by_name)
+        except SystemExit:
+            print(f"  ok  {why} stops the export")
+        else:
+            sys.exit(f"stack self-test failed -- {why} must stop the export")
+
+
+ORDINALS = {
+    "debut": 1, "first": 1, "second": 2, "third": 3, "fourth": 4, "fifth": 5,
+    "sixth": 6, "seventh": 7, "eighth": 8, "ninth": 9, "tenth": 10,
+    "eleventh": 11, "twelfth": 12, "thirteenth": 13, "fourteenth": 14, "fifteenth": 15,
+    "sixteenth": 16, "seventeenth": 17, "eighteenth": 18, "nineteenth": 19, "twentieth": 20,
+    "twenty-first": 21, "twenty-second": 22, "twenty-third": 23, "twenty-fourth": 24,
+    "twenty-fifth": 25, "twenty-sixth": 26, "twenty-seventh": 27, "twenty-eighth": 28,
+    "twenty-ninth": 29, "thirtieth": 30,
+}
+NUMERIC_ORDINAL = re.compile(r"([1-9][0-9]*)(?:st|nd|rd|th)")
+STACK_FILENAME = re.compile(r"(\d{4}-\d{2}-\d{2})-([a-z0-9-]+)\.md")
 STACK_LINK = re.compile(r"\*\*\[([^\]]+)\]\((https://[^)]+)\)\*\*( \*\(new\)\*)?")
 
 
-def parse_stack(path, ids_by_name):
-    """One docs/stacks/*.md file -> a stack record. Fails loud on an unexpected shape."""
-    lines = path.read_text(encoding="utf-8").splitlines()
+def parse_ordinal(word):
+    low = word.lower()
+    if low in ORDINALS:
+        return ORDINALS[low]
+    m = NUMERIC_ORDINAL.fullmatch(low)
+    return int(m.group(1)) if m else None
+
+
+def parse_stack_text(filename, raw_text, listed_by_name):
+    """Parse and validate one docs/stacks/*.md file. Fails loud on any bad shape, text, or URL."""
+    fm = STACK_FILENAME.fullmatch(filename)
+    if not fm:
+        raise SystemExit(f"{filename}: stack filename must be YYYY-MM-DD-<slug>.md")
+    file_date, stack_slug = fm.group(1), fm.group(2)
+    check_iso_date(file_date, filename)
+    lines = raw_text.splitlines()
+    if len(lines) < 5:
+        raise SystemExit(f"{filename}: unexpected stack length ({len(lines)} lines)")
     m = re.match(r"# Splice — (.+)$", lines[0])
-    meta = re.match(r"\*(\d{4}-\d{2}-\d{2}) · (\w+) Splice\*$", lines[2])
+    meta = re.match(r"\*(\d{4}-\d{2}-\d{2}) · ([A-Za-z0-9-]+) Splice\*$", lines[2])
     if not (m and meta):
-        raise SystemExit(f"{path.name}: unexpected stack header")
+        raise SystemExit(f"{filename}: unexpected stack header")
+    if meta.group(1) != file_date:
+        raise SystemExit(f"{filename}: header date {meta.group(1)!r} disagrees with filename date {file_date!r}")
+    num = parse_ordinal(meta.group(2))
+    if num is None:
+        raise SystemExit(f"{filename}: unrecognized Splice ordinal {meta.group(2)!r}")
     combo = lines[4]
     client = re.search(r"— running in \*\*([^*]+)\*\*\s*$", combo)
     links = STACK_LINK.findall(combo)
     if not (client and links):
-        raise SystemExit(f"{path.name}: unexpected connector line")
+        raise SystemExit(f"{filename}: unexpected connector line")
     body = [l for l in lines[5:] if l.strip()]
     status = body[-1].strip("*") if body and body[-1].startswith("*Status:") else None
     prose = " ".join(l for l in body if not l.startswith("*Status:"))
+    title = m.group(1).strip()
+    client_name = client.group(1).strip()
+    for field, val in (("title", title), ("client", client_name), ("summary", prose), ("status", status)):
+        if val is None:
+            continue
+        bad = text_problems(val) + unsafe_chars(val)
+        if bad:
+            raise SystemExit(f"{filename} {field} must not contain {', '.join(bad)}: {val[:60]!r}")
+    connectors = []
+    for n, u, new in links:
+        bad_name = text_problems(n) + unsafe_chars(n)
+        if bad_name:
+            raise SystemExit(f"{filename} connector name {n!r} must not contain {', '.join(bad_name)}")
+        uerr = url_errors(u)
+        if uerr:
+            raise SystemExit(f"{filename} connector {n!r}: {uerr}")
+        if unsafe_chars(u):
+            raise SystemExit(f"{filename} connector {n!r} url contains unsafe characters {unsafe_chars(u)}")
+        hit = listed_by_name.get(n.lower())
+        if hit is None:
+            raise SystemExit(f"{filename}: connector {n!r} is not a listed entry")
+        entry_slug, listed_url = hit
+        if normalized_url(u) != normalized_url(listed_url):
+            raise SystemExit(
+                f"{filename}: connector {n!r} url {u!r} disagrees with listed url {listed_url!r}"
+            )
+        connectors.append({"name": n, "url": u, "new": bool(new), "id": entry_slug})
     return {
-        "slug": path.stem[11:],
-        "title": m.group(1),
+        "slug": stack_slug,
+        "title": title,
         "date": meta.group(1),
-        "number": ORDINALS.get(meta.group(2).lower()),
-        "client": client.group(1),
-        "connectors": [
-            {"name": n, "url": u, "new": bool(new), "id": ids_by_name.get(n.lower())}
-            for n, u, new in links
-        ],
+        "number": num,
+        "client": client_name,
+        "connectors": connectors,
         "summary": prose,
         "status": status,
-        "source": f"docs/stacks/{path.name}",
+        "source": f"docs/stacks/{filename}",
     }
 
 
+def parse_stack(path, listed_by_name):
+    """One docs/stacks/*.md file -> a stack record. Fails loud on an unexpected shape."""
+    return parse_stack_text(path.name, path.read_text(encoding="utf-8"), listed_by_name)
+
+
 EDITORIAL_SLUG = re.compile(r"[a-z0-9-]+")
+FEATURED_KEYS = {"id", "label", "since", "note"}
+COLLECTION_KEYS = {"slug", "title", "intro", "since", "sections"}
+SECTION_KEYS = {"title", "ids"}
 
 
 def check_editorial(ed, listed_ids):
-    """Stops on a pick that is not listed, a slug that is not URL-plain, or text that would
+    """Stops on a bad schema, unlisted pick, non-plain slug, or text that would
     render as a link or markup: this file reaches the site as it stands."""
-    for f in ed["featured"]:
+    if not isinstance(ed, dict) or set(ed) != {"featured", "collections"}:
+        raise SystemExit("data/editorial.json top-level keys must be exactly featured/collections")
+    if not isinstance(ed["featured"], list) or not isinstance(ed["collections"], list):
+        raise SystemExit("data/editorial.json featured and collections must be lists")
+    seen_featured = set()
+    for n, f in enumerate(ed["featured"], 1):
+        where = f"data/editorial.json featured[{n}]"
+        if not isinstance(f, dict) or set(f) != FEATURED_KEYS:
+            raise SystemExit(f"{where}: keys must be exactly {sorted(FEATURED_KEYS)}")
+        for k in ("id", "label", "note"):
+            if not isinstance(f[k], str) or not f[k] or f[k] != f[k].strip():
+                raise SystemExit(f"{where}.{k} must be a non-empty stripped string")
+        check_iso_date(f["since"], f"{where}.since")
         if f["id"] not in listed_ids:
             raise SystemExit(f"editorial featured id {f['id']!r} is not a listed entry")
-    for c in ed["collections"]:
+        if f["id"] in seen_featured:
+            raise SystemExit(f"duplicate editorial featured id {f['id']!r}")
+        seen_featured.add(f["id"])
+    seen_slugs = set()
+    for n, c in enumerate(ed["collections"], 1):
+        where = f"data/editorial.json collections[{n}]"
+        if not isinstance(c, dict) or set(c) != COLLECTION_KEYS:
+            raise SystemExit(f"{where}: keys must be exactly {sorted(COLLECTION_KEYS)}")
         if not isinstance(c["slug"], str) or not EDITORIAL_SLUG.fullmatch(c["slug"]):
             raise SystemExit(f"collection slug {c['slug']!r} must be lowercase letters, digits and hyphens")
-        for sec in c["sections"]:
+        if c["slug"] in seen_slugs:
+            raise SystemExit(f"duplicate collection slug {c['slug']!r}")
+        seen_slugs.add(c["slug"])
+        for k in ("title", "intro"):
+            if not isinstance(c[k], str) or not c[k] or c[k] != c[k].strip():
+                raise SystemExit(f"{where}.{k} must be a non-empty stripped string")
+        check_iso_date(c["since"], f"{where}.since")
+        if not isinstance(c["sections"], list) or not c["sections"]:
+            raise SystemExit(f"{where}.sections must be a non-empty list")
+        seen_in_coll = set()
+        for sn, sec in enumerate(c["sections"], 1):
+            swhere = f"{where}.sections[{sn}]"
+            if not isinstance(sec, dict) or set(sec) != SECTION_KEYS:
+                raise SystemExit(f"{swhere}: keys must be exactly {sorted(SECTION_KEYS)}")
+            if not isinstance(sec["title"], str) or not sec["title"] or sec["title"] != sec["title"].strip():
+                raise SystemExit(f"{swhere}.title must be a non-empty stripped string")
+            if not isinstance(sec["ids"], list) or not sec["ids"]:
+                raise SystemExit(f"{swhere}.ids must be a non-empty list")
             for i in sec["ids"]:
                 if i not in listed_ids:
                     raise SystemExit(f"collection {c['slug']!r} id {i!r} is not a listed entry")
+                if i in seen_in_coll:
+                    raise SystemExit(f"collection {c['slug']!r} lists id {i!r} more than once")
+                seen_in_coll.add(i)
 
     def walk(x, path):
         if isinstance(x, str):
@@ -354,7 +546,7 @@ def check_editorial(ed, listed_ids):
 
 def build_editorial(listed_ids):
     if not EDITORIAL.exists():
-        return {"schema_version": SCHEMA_VERSION, "featured": [], "collections": []}
+        raise SystemExit(f"missing {EDITORIAL.relative_to(REPO)}")
     ed = json.loads(EDITORIAL.read_text(encoding="utf-8"))
     ed.pop("_comment", None)
     check_editorial(ed, listed_ids)
@@ -448,8 +640,8 @@ def build(data, changes):
     files["held.json"] = {"schema_version": SCHEMA_VERSION, "count": len(held), "held": held}
     listed_ids = {r["id"] for r in search}
     files["editorial.json"] = build_editorial(listed_ids)
-    ids_by_name = {e["name"].lower(): entry_id(e["name"]) for e in data["connectors"]}
-    stacks = [parse_stack(p, ids_by_name) for p in sorted(STACKS.glob("*.md"))] if STACKS.exists() else []
+    listed_by_name = {e["name"].lower(): (entry_id(e["name"]), e["url"]) for e in data["connectors"]}
+    stacks = [parse_stack(p, listed_by_name) for p in sorted(STACKS.glob("*.md"))] if STACKS.exists() else []
     stacks.sort(key=lambda s: s["date"], reverse=True)
     files["stacks.json"] = {"schema_version": SCHEMA_VERSION, "count": len(stacks), "stacks": stacks}
     files["changes.json"] = {"schema_version": SCHEMA_VERSION, "count": len(changes),
@@ -483,7 +675,8 @@ def main():
         for p in OUT.rglob("*.json")
     } if OUT.exists() else {}
     check = "--check" in sys.argv
-    if not check and record(log["changes"], data, have, datetime.date.today().isoformat()):
+    today_utc = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+    if not check and record(log["changes"], data, have, today_utc):
         CHANGES.write_text(json.dumps(log, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         ch = log["changes"][-1]
         print(

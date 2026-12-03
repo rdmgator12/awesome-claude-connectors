@@ -113,9 +113,31 @@ def lev(a: str, b: str) -> int:
     return prev[-1]
 
 
+# Multi-part public suffixes and shared PaaS hosting domains whose trailing two
+# labels are not the vendor's brand label (sorted longest-first at match time).
+MULTI_PART_SUFFIXES = (
+    ".co.uk", ".org.uk", ".ac.uk", ".gov.uk",
+    ".com.au", ".net.au", ".org.au",
+    ".com.br", ".org.br", ".net.br",
+    ".co.jp", ".ne.jp", ".or.jp",
+    ".co.kr", ".or.kr",
+    ".co.in", ".co.nz", ".co.za", ".co.il", ".co.id", ".co.th",
+    ".com.sg", ".com.tw", ".com.hk", ".com.mx", ".com.tr", ".com.ar",
+    ".com.co", ".com.pl", ".com.ua", ".com.vn", ".com.my", ".com.ph",
+    ".com.cn", ".com.es", ".com.pe", ".com.sa", ".com.eg",
+    ".vercel.app", ".netlify.app", ".pages.dev", ".github.io",
+    ".workers.dev", ".onrender.com", ".fly.dev", ".herokuapp.com",
+    ".web.app", ".firebaseapp.com", ".railway.app", ".replit.app",
+    ".lovable.app", ".azurewebsites.net", ".run.app", ".streamlit.app",
+)
+
+
 def domain_root(host: str) -> str:
-    """Registrable-ish label: drop www., the TLD, and any leading subdomains."""
-    host = re.sub(r"^www\.", "", host)
+    """Registrable-ish label: drop www., multi-part suffixes/PaaS hosts or TLD, and leading subdomains."""
+    host = re.sub(r"^www\.", "", host.lower())
+    for suf in MULTI_PART_SUFFIXES:
+        if host.endswith(suf) and len(host) > len(suf):
+            return host[: -len(suf)].split(".")[-1]
     return host.rsplit(".", 1)[0].split(".")[-1]
 
 
@@ -138,6 +160,8 @@ def selftest() -> None:
         ("Datadog", "www.datadoghq.com", None, "brand + hq"),
         ("Kinetik", "kineto.app", 2, "genuine near-miss that is NOT a typo -- needs a human"),
         ("Square", "squareup.com", None, "brand + up"),
+        ("BirdSift", "www.birsift.co.uk", 1, "typo under a multi-part ccTLD"),
+        ("BirdSift", "birsift.vercel.app", 1, "typo under a shared PaaS hosting suffix"),
     ]
     for name, host, want, why in cases:
         got = suspicious(name, host)
@@ -161,16 +185,20 @@ def main() -> int:
     items = data if isinstance(data, list) else data.get("connectors", data.get("items", []))
 
     hits = []
+    flagged_keys = set()
     for c in items:
-        m = re.match(r"https?://([^/]+)", c.get("url") or "")
+        m = re.match(r"https?://([^/?#]+)", c.get("url") or "")
         if not m:
             continue
         host = m.group(1)
         d = suspicious(c.get("name", ""), host)
         if not d:
             continue
-        note = VERIFIED.get((c.get("name"), host))
+        key = (c.get("name"), host)
+        flagged_keys.add(key)
+        note = VERIFIED.get(key)
         hits.append((d, c.get("name"), c.get("url"), note))
+    stale_verified = sorted(set(VERIFIED) - flagged_keys)
     hits.sort(key=lambda h: (h[3] is not None, h[0], h[1]))
     new_hits = [h for h in hits if h[3] is None]
 
@@ -183,11 +211,15 @@ def main() -> int:
         for d, name, url, note in hits:
             if note is not None:
                 print(f"  ok     d={d}  {name:34s} {url}\n           verified: {note}")
+        if stale_verified:
+            print("\nSTALE VERIFIED entries (no longer listed or no longer flagged):")
+            for name, host in stale_verified:
+                print(f"  STALE  {name:34s} {host}")
         if new_hits:
             print("\nEach hit needs a human to open the site and read it. A near-miss is not")
             print("proof of a typo: Kinetik is correctly at kineto.app, and kinetik.com is an")
             print("unrelated NYSE-listed pipeline company.")
-    return 1 if new_hits else 0
+    return 1 if (new_hits or stale_verified) else 0
 
 
 if __name__ == "__main__":
