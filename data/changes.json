@@ -16985,6 +16985,21 @@
           "to": "quoqo-aml"
         }
       ]
+    },
+    {
+      "date": "2026-12-08",
+      "added": [
+        "legal-lexflow",
+        "nxtl-esim",
+        "podatek-giełdy",
+        "rapid-reports",
+        "relic-ai",
+        "schedule-chill",
+        "ustayakın",
+        "warmepumpen-vorcheck"
+      ],
+      "removed": [],
+      "renamed": []
     }
   ]
 }

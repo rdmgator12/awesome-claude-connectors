@@ -2,6 +2,12 @@
 
 Counting convention: **listed** = entries in category sections; **held** = rows in Held for Verification; **tracked** = listed + held. Sweep deltas are stated as the net change in listed entries; gross additions are called out separately where they differ (renames and variant merges make a naive name-diff overcount).
 
+## 2026-12-08 — verify 8 near-miss domains in `name_url_check.py` and add entries (16,243 → 16,251 listed; held 294, unchanged)
+
+Maintainer `name_url_check.py` `VERIFIED` update (kept separate from the data-only ninth sweep PR #92 per `CLAUDE.md`): added eight directly read, independently reviewed connectors from the 2026-12-08 capture whose legitimate vendor domains differ from their display names by 1–2 characters (transliterations, dropped vowels, `&` → `n`, or `-app`): **Legal LexFlow** (`legalexflow.com`), **NXTL eSIM** (`nxtlsim.com`), **Podatek Giełdy** (`podatekgieldy.pl`), **Rapid Reports** (`rpdreports.com`), **Relic AI** (`relic-app.com`), **Schedule & Chill** (`schedulenchill.com`), **UstaYakın** (`ustayakin.com`), and **Wärmepumpen-Vorcheck** (`waermepumpen-vorcheck.de`).
+
+**Checked.** `generate_readme.py --selftest` and `--check`, `export_site_data.py --selftest` and `--check`, `name_url_check.py --selftest` (`33` verified pairs, `0` unverified, `0` stale), `feed_diff.py --selftest`, `.github/lint/node_modules/.bin/awesome-lint`, and `bash scripts/lint_category_pages.sh` (`71` pages, `0` errors) all pass. `data/changes.json` records `8 added, 0 removed, 0 renamed`, dated `2026-12-08`.
+
 ## 2026-12-08 — ninth feed-era sweep (13,119 → 16,243 listed; held 161 → 294)
 
 Built against the live directory feed captured at sweep time, **16,570 servers** (`anthropic` 10, `community` 15,282, `partner` 1,278), and a **1,290-slug** web sitemap (superseding feed-diff issues [#74](https://github.com/rdmgator12/awesome-claude-connectors/issues/74) and [#85](https://github.com/rdmgator12/awesome-claude-connectors/issues/85)). Data-only update (no script, workflow or template changes). Catalog capture date moves to `2026-12-08`; `last_updated` stays `December 8, 2026`.

@@ -90,6 +90,22 @@ VERIFIED = {
         "site title is 'SAL - AI | ...'; the catalog name runs 'SAL' and 'app' together (verified 2026-11-22)",
     ("Yuno MCP", "yunoapp.eu"):
         "site title is 'Yuno ... Tickets, VIP Tables & Drinks for Nightlife'; the domain adds 'app' and 'MCP' is the connector suffix (verified 2026-11-22)",
+    ("Legal LexFlow", "legalexflow.com"):
+        "site title is 'Legal LexFlow — atendimento 24h no WhatsApp do seu escritório'; the domain collapses the doubled 'l' (verified 2026-12-08)",
+    ("NXTL eSIM", "nxtlsim.com"):
+        "site title is 'NXTL eSIM — Global Pay-As-You-Go Data eSIM for 180+ Countries'; the domain drops the 'e' of 'eSIM' (verified 2026-12-08)",
+    ("Podatek Giełdy", "podatekgieldy.pl"):
+        "site title is 'Darmowy kalkulator giełdowy — podatek giełdowy PIT-38 | Podatek Giełdy'; the domain transliterates Polish 'ł' to 'l' (verified 2026-12-08)",
+    ("Rapid Reports", "rpdreports.com"):
+        "site title is '3D Roof Measurement, Roof Designer & Solar Reports, $10 a Roof | Rapid Reports'; the domain drops the vowels of 'Rapid' (verified 2026-12-08)",
+    ("Relic AI", "relic-app.com"):
+        "site title is 'Relic AI: AI Second Brain for Links, PDFs & YouTube'; the domain adds '-app' and 'AI' is a descriptor (verified 2026-12-08)",
+    ("Schedule & Chill", "schedulenchill.com"):
+        "site title is 'Free Social Media Scheduler + MCP Server | Schedule & Chill'; the domain spells '&' as 'n' (verified 2026-12-08)",
+    ("UstaYakın", "ustayakin.com"):
+        "site title is 'Usta bul: tesisat, elektrik, kombi, çilingir · UstaYakın'; the domain transliterates Turkish 'ı' to 'i' (verified 2026-12-08)",
+    ("Wärmepumpen-Vorcheck", "waermepumpen-vorcheck.de"):
+        "site title is 'Wärmepumpen-Check kostenlos: ca. 1 Minute, ohne Anmeldung'; the domain transliterates German 'ä' as 'ae' (verified 2026-12-08)",
 
 }
 
