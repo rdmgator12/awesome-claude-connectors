@@ -1,6 +1,6 @@
 {
   "meta": {
-    "last_updated": "December 2, 2026",
+    "last_updated": "December 8, 2026",
     "capture_date": "2026-11-25",
     "render": {
       "category_counts": true,
@@ -19772,7 +19772,7 @@
     },
     {
       "name": "Agility PR Solutions",
-      "url": "https://www.agilitypr.com",
+      "url": "https://developer.agilitypr.com",
       "marker": "C",
       "category": "Marketing and Sales",
       "description": "Searches media coverage across online, print, broadcast, podcast, radio, and social sources, with sentiment, share of voice, and coverage trends.",
@@ -28941,14 +28941,6 @@
       "use_case": "Deciding whether a task belongs in a skill or a subagent, placing a verification step in a long-running workflow, reviewing a plugin's hook design."
     },
     {
-      "name": "AgentTrust",
-      "url": "https://getagenttrust.com",
-      "marker": "C",
-      "category": "AI and ML",
-      "description": "Checks an AI agent endpoint URL against observed monitoring data, returning health status, ownership verification, reliability score and a trust decision with confidence and reasons, without contacting the endpoint.",
-      "use_case": "Vetting an MCP server URL before adding it to a workflow, checking whether an agent endpoint's ownership is verified, comparing the reliability of two candidate agents."
-    },
-    {
       "name": "AIScan",
       "url": "https://aiscan.site",
       "marker": "C",
@@ -32239,14 +32231,6 @@
       "category": "Legal",
       "description": "Calculates Dutch Buma/Stemra and Sena background-music fees by business type and location from 2026 tariffs, checks whether a licence is needed per music source, compares yearly costs of music options, and gives music advice for 34 business types.",
       "use_case": "Estimating yearly music licence fees for a café with two locations, checking whether playing Spotify in a hair salon needs a licence, comparing radio against a business music service on cost."
-    },
-    {
-      "name": "RAGJur",
-      "url": "https://ragjur.ai",
-      "marker": "C",
-      "category": "Legal",
-      "description": "Searches over 113 million decisions from more than 90 Brazilian courts by text or meaning with court, class and date filters, analyzes outcome rates, panel divergence, judge profiles and judgment times, verifies citations, and drafts pleadings grounded only in corpus precedents.",
-      "use_case": "Finding state court rulings on airline delay damages from the past year, comparing how two STJ panels decide a tax question, checking citations in a draft appeal before filing."
     },
     {
       "name": "Redra",
@@ -42136,15 +42120,6 @@
       "category": "Customer Support",
       "description": "Reports AI support chatbot performance, unanswered questions and content gaps, lists and searches conversations, leads and visitor insights, adds or removes knowledge and crawl URLs, creates, updates or deletes forms, flows and custom tools, and updates widget and chatbot settings.",
       "use_case": "Finding the questions the chatbot failed to answer this week, uploading a pricing PDF as new knowledge, updating the chat widget's colors."
-    },
-    {
-      "name": "비즈파일럿 (BizPilot)",
-      "url": "https://bizpilot.kr",
-      "marker": "C",
-      "category": "Data and Analytics",
-      "description": "Searches Korean public business licence records for long-running restaurants, cafes, bakeries and hair salons in a neighborhood, returns past shop history at a commercial address, and calculates break-even daily customers and monthly profit from rent, staff and average spend.",
-      "use_case": "Finding the longest-running hair salons in Mangwon-dong, checking which shops previously occupied a storefront, estimating break-even customers for a cafe at a given rent.",
-      "subcategory": "Geospatial and Industry Data"
     },
     {
       "name": "MonkeyPay",
@@ -53527,14 +53502,6 @@
       "use_case": "Scheduling a week of Instagram and LinkedIn posts in a brand's voice, sending a client's post back with a change request, answering new comments from the inbox."
     },
     {
-      "name": "BisBisLive",
-      "url": "https://www.bisbislive.com",
-      "marker": "C",
-      "category": "Ticketing and Events",
-      "description": "Searches concerts and live music near any place in Europe for tonight, the weekend or the next 30 days, filtering by free entry, small venues, music style and distance, and lists an artist's upcoming European dates with venue, price and listing links.",
-      "use_case": "Finding free jazz gigs in Bilbao this weekend, checking when a favorite band next plays in Europe."
-    },
-    {
       "name": "LocalGift",
       "url": "https://www.localgift.co.uk",
       "marker": "C",
@@ -59276,15 +59243,6 @@
       "category": "Market Data and Investment Research",
       "description": "Returns fair-value estimates, margin of safety, valuation methods and fundamentals such as income statements, balance sheets, cash flow and forward EPS consensus, compares 2 to 6 stocks, screens NYSE and NASDAQ stocks with presets, and reads a linked portfolio, watchlist and Smart Alerts.",
       "use_case": "Asking what drives Microsoft's fair value, comparing MSFT and AMZN on margin of safety, checking where a portfolio is concentrated."
-    },
-    {
-      "name": "Echonews News Intelligence from Telegram, X (Twitter), and RSS",
-      "url": "https://echonews.io/news-mcp",
-      "marker": "C",
-      "category": "Data and Analytics",
-      "description": "Searches and browses deduplicated news stories clustered from monitored Telegram channels, X (Twitter) accounts and RSS feeds worldwide, with keyword, semantic and hybrid search, filters by date, category, source, language and verification status, trending stories, and the underlying posts with original text and English translations.",
-      "use_case": "Tracking how a breaking ceasefire story spread across Telegram channels, pulling the original-language posts behind a story, listing today's trending stories in one category.",
-      "subcategory": "Company and Market Intelligence"
     },
     {
       "name": "Strum",
@@ -75899,15 +75857,6 @@
       "use_case": "Finding last night's water damage calls, checking who gets a call at 2 a.m. on Sunday, adding holiday office hours."
     },
     {
-      "name": "DialogPlus AI",
-      "url": "https://dialogplus.ai",
-      "marker": "C",
-      "category": "Marketing and Sales",
-      "description": "Checks WhatsApp message deliveries and failures in DialogPlus AI, reads and replies to inbox conversations, manages contacts and templates, and previews and sends campaigns and event-triggered messages.",
-      "use_case": "Finding why 30 order confirmations failed yesterday, replying to a customer's delivery question, previewing a Diwali campaign's cost.",
-      "subcategory": "Email SMS and Lifecycle Marketing"
-    },
-    {
       "name": "Diavgis",
       "url": "https://diavgis.gr",
       "marker": "C",
@@ -81059,14 +81008,6 @@
       "use_case": "Finding slow requests in the checkout service over the last hour, creating an incident and annotating the dashboard."
     },
     {
-      "name": "graftfork",
-      "url": "https://graftfork.com",
-      "marker": "C",
-      "category": "Development Tools",
-      "description": "Moves a changed copy of an open-source project onto each upstream release after testing in a sandbox, explains stays, resolves conflicts, and runs blind rebuilds of programs from a written spec.",
-      "use_case": "Moving a patched fork onto the latest upstream release, resolving the one conflict file it reports."
-    },
-    {
       "name": "Graiden",
       "url": "https://www.graiden.xyz",
       "marker": "C",
@@ -82708,7 +82649,7 @@
     },
     {
       "name": "IMG Monitoring Assistant",
-      "url": "https://img.uz",
+      "url": "https://ai.img.uz/docs",
       "marker": "C",
       "category": "Data and Analytics",
       "description": "Reads a Wialon Local fleet on International Monitoring Group servers, showing vehicles online, moving or parked, offline diagnostics, maintenance due, trip and fuel reports, notifications and vehicles inside geofences.",
@@ -84558,14 +84499,6 @@
       "use_case": "Finding an intermediate Romantic piece in a minor key, checking the difficulty grade of a Schubert impromptu."
     },
     {
-      "name": "KleisUp",
-      "url": "https://kleisup.com",
-      "marker": "C",
-      "category": "Research and Academic",
-      "description": "Searches KleisUp professional knowledge keys, returns documents and citations with source and currency for each answer, and lists the keys a subscriber can use, in Spanish.",
-      "use_case": "Checking an answer against the exact text of a cited source, listing which knowledge keys are active on an account."
-    },
-    {
       "name": "Klokka",
       "url": "https://klokka.se",
       "marker": "C",
@@ -85675,14 +85608,6 @@
       "description": "Creates SalesLab practice sales calls with AI buyer personas built from a product, sends start links, and returns call debriefs, transcripts, progress and team training results.",
       "use_case": "Practicing a discovery call with a CFO persona, reviewing where a rep lost the deal in yesterday's call.",
       "subcategory": "Sales Prospecting and Engagement"
-    },
-    {
-      "name": "Slyd",
-      "url": "https://tryslyd.vercel.app",
-      "marker": "C",
-      "category": "Social Media and Influencer Marketing",
-      "description": "Creates editable Instagram and LinkedIn carousels from a prompt with slide text, a template and stock photos, and returns an editor link for export.",
-      "use_case": "Making a five-slide LinkedIn carousel on remote work tips, editing a carousel from its link."
     },
     {
       "name": "وظائف السعودية | Saudi Jobs",
@@ -89239,7 +89164,7 @@
     },
     {
       "name": "Novie Control",
-      "url": "https://novie.novamind-labs.co.nz/platform/novie-control",
+      "url": "https://novamindlabs.ai/platform/novie-control",
       "marker": "C",
       "category": "AI and ML",
       "description": "Reads Novie Control organizations, projects, budgets, approvals, API keys, provider configurations, subscriptions, devices, catalog and usage analytics that the user's role allows.",
@@ -98404,14 +98329,6 @@
       "description": "Creates UTM links and short codes from a client's approved Tag Docket values, checks links and URLs, finds and previews links, reads taxonomies and returns QR codes.",
       "use_case": "Minting UTM links for a client's spring campaign across three channels, checking a link before print.",
       "subcategory": "Marketing Analytics and Consumer Insights"
-    },
-    {
-      "name": "TagTroniX",
-      "url": "https://tagtronix.com",
-      "marker": "C",
-      "category": "Ecommerce and Marketplace Selling",
-      "description": "Manages TagTroniX electronic shelf label stores, devices, gateways and templates, upserts products and images, assigns label templates and checks and retries sync.",
-      "use_case": "Updating the price of a product on its shelf label, finding labels that failed to sync overnight."
     },
     {
       "name": "TailorTalk",
@@ -110738,6 +110655,22 @@
       "subcategory": "Fitness Sports and Outdoors",
       "description": "Builds structured workouts and multi-week training plans from a plain-language description, sends them to Apple Watch through the Workouter iPhone app, and lists, reschedules and emails saved workouts.",
       "use_case": "Turning \"6 x 800m at 7:00/mile with 90-second jog recoveries\" into an Apple Watch workout, building a 4-week 10K plan, moving Thursday's tempo run to Saturday."
+    },
+    {
+      "name": "Ahem",
+      "url": "https://useahem.com",
+      "marker": "C",
+      "category": "Development Tools",
+      "description": "Lists and searches developer application events in an Ahem inbox by project, channel, level, event type, person or metadata key, looks up customer details and timelines, marks events read, unread, starred or archived without deleting them, and sends events, creates channels or saves people (free plan includes 2 projects and 3,000 events a month; supports read-only and project-scoped connections).",
+      "use_case": "Reviewing payment errors since yesterday, checking a customer's recent sign-up and billing timeline, starring a failed background job and sending a test event to an alerts channel."
+    },
+    {
+      "name": "Muninn",
+      "url": "https://munn.is",
+      "marker": "C",
+      "category": "AI and ML",
+      "description": "Stores, searches by meaning or tag, updates and deletes persistent memories in an encrypted user-owned account, manages tasks with due dates and snoozes, structured tables, publishable document artifacts, saved conversation summaries, skills and project context bundles, and exports data or mirrors a copy to Google Drive on paid plans (free tier holds 150 items).",
+      "use_case": "Checking what was decided on a project last month, saving a conversation checkpoint before starting a new chat, tracking tasks with due dates and snoozes, or publishing a structured table as an artifact."
     }
   ],
   "held": [
@@ -111495,6 +111428,56 @@
       "name": "Sanctions & Tariff Lookup",
       "catalog_description": "Screen people, companies, vessels and aircraft against U.S. sanctions and export lists (OFAC SDN, BIS Entity List and more) and look up U.S. HTS tariff codes and duty rates.",
       "why_held": "vendor site tradecheck.trystarrynightops.com returned HTTP 410 Gone (Sanctions & Tariff Lookup has been retired) in #77 and on a direct fetch (2026-12-02)"
+    },
+    {
+      "name": "AgentTrust",
+      "catalog_description": "Check an AI agent endpoint before you call it: see AgentTrust's observed reliability, endpoint-ownership verification and trust decision for that URL. Read-only; no account needed.",
+      "why_held": "vendor site getagenttrust.com returned a hosting notice (Deployment Paused, HTTP 402) in two weekly link checks (#77, #88) and on a direct fetch, and its docs page returned 402 (2026-12-08)"
+    },
+    {
+      "name": "Echonews News Intelligence from Telegram, X (Twitter), and RSS",
+      "catalog_description": "Explore deduplicated news from Telegram, X (Twitter), and RSS. Search topics, track breaking stories, and inspect original sources and translations.",
+      "why_held": "vendor page echonews.io/news-mcp failed TLS verification (expired or self-signed certificate) in two weekly link checks (#77, #88) and on a direct fetch, and the domain root failed TLS verification as well (2026-12-08)"
+    },
+    {
+      "name": "비즈파일럿 (BizPilot)",
+      "catalog_description": "한국 공공 인허가 기록으로 동네에서 오래 영업 중인 음식점·카페·미용실을 찾고, 상가 주소의 예전 가게 이력과 가게 본전 손님 수를 계산합니다.",
+      "why_held": "vendor site bizpilot.kr returned 404 (deployment not found) in two weekly link checks (#77, #88) and on a direct fetch, and its ai-tools page returned 404 (2026-12-08)"
+    },
+    {
+      "name": "graftfork",
+      "catalog_description": "Keep your changes to open-source projects on every new release, tested in a sandbox, and rebuild code blind from its spec.",
+      "why_held": "vendor site graftfork.com returned HTTP 503 (Under construction — Graft isn't open yet) in two weekly link checks (#77, #88) and on a direct fetch, and its docs/agents page returned 503 (2026-12-08)"
+    },
+    {
+      "name": "RAGJur",
+      "catalog_description": "Pesquisa jurídica com IA: 113M+ decisões de 90+ tribunais brasileiros, jurimetria e verificação de citações anti-alucinação.",
+      "why_held": "vendor site ragjur.ai returned HTTP 522 in two weekly link checks (#77, #88) and timed out on direct fetches of both the homepage and docs page (2026-12-08)"
+    },
+    {
+      "name": "KleisUp",
+      "catalog_description": "KleisUp es un conector que le da a tu IA llaves de conocimiento profesional. Cada llave suma un área nueva y el catálogo crece todo el tiempo.",
+      "why_held": "vendor site kleisup.com returned HTTP 522 in two weekly link checks (#77, #88) and timed out on direct fetches of both the homepage and conectar page (2026-12-08)"
+    },
+    {
+      "name": "Slyd",
+      "catalog_description": "Create designed, editable Instagram and LinkedIn carousels from a prompt. Free, no API key.",
+      "why_held": "vendor site tryslyd.vercel.app returned a hosting notice (Deployment Paused, HTTP 402) in two weekly link checks (#77, #88) and on a direct fetch, and its agents page returned 402 (2026-12-08)"
+    },
+    {
+      "name": "BisBisLive",
+      "catalog_description": "Find live music and gigs anywhere in Europe, from bars to stadiums.",
+      "why_held": "vendor site bisbislive.com timed out in #62 and returned a hosting notice (Deployment Paused, HTTP 503) in #88 and on direct fetches of both the homepage and conector page (2026-12-08)"
+    },
+    {
+      "name": "DialogPlus AI",
+      "catalog_description": "Check WhatsApp deliveries, catch up on your inbox and send updates from your DialogPlus AI workspace.",
+      "why_held": "vendor site dialogplus.ai timed out in two weekly link checks (#62, #88) and on direct fetches of both the homepage and docs host (2026-12-08)"
+    },
+    {
+      "name": "TagTroniX",
+      "catalog_description": "Manage your store's electronic shelf labels, prices, catalog and label templates from Claude.",
+      "why_held": "vendor site tagtronix.com returned HTTP 410 Gone (This website is no longer available) in #88 and on direct fetches of both the homepage and /mcp/ docs page (2026-12-08)"
     }
   ]
 }

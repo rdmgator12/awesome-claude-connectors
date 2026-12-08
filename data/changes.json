@@ -13820,6 +13820,26 @@
       ],
       "removed": [],
       "renamed": []
+    },
+    {
+      "date": "2026-12-08",
+      "added": [
+        "ahem",
+        "muninn"
+      ],
+      "removed": [
+        "agenttrust",
+        "bisbislive",
+        "dialogplus-ai",
+        "echonews-news-intelligence-from-telegram-x-twitter-and-rss",
+        "graftfork",
+        "kleisup",
+        "ragjur",
+        "slyd",
+        "tagtronix",
+        "비즈파일럿-bizpilot"
+      ],
+      "renamed": []
     }
   ]
 }
