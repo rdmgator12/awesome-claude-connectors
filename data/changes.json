@@ -13812,6 +13812,14 @@
         "sanctions-tariff-lookup"
       ],
       "renamed": []
+    },
+    {
+      "date": "2026-12-06",
+      "added": [
+        "workouter"
+      ],
+      "removed": [],
+      "renamed": []
     }
   ]
 }
