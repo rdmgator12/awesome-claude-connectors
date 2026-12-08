@@ -4,9 +4,9 @@
   <img src="media/banner.svg" alt="Awesome Claude Connectors" width="800">
 </p>
 
-> A comprehensive directory of the connectors in Anthropic's [Claude Connectors catalog](https://www.anthropic.com/partners/mcp) — 16,243 MCP integrations across both catalog surfaces (the curated web directory and the in-app catalog, which additionally surfaces community-built and desktop-extension connectors), plus 294 held pending vendor verification, organized by category with descriptions and use cases.
+> A comprehensive directory of the connectors in Anthropic's [Claude Connectors catalog](https://www.anthropic.com/partners/mcp) — 16,251 MCP integrations across both catalog surfaces (the curated web directory and the in-app catalog, which additionally surfaces community-built and desktop-extension connectors), plus 294 held pending vendor verification, organized by category with descriptions and use cases.
 
-**Last updated:** December 8, 2026 | **Connectors tracked:** 16,243 listed + 294 held | **Categories:** 33
+**Last updated:** December 8, 2026 | **Connectors tracked:** 16,251 listed + 294 held | **Categories:** 33
 
 If this list saved you a search, [star it](https://github.com/rdmgator12/awesome-claude-connectors) so the next person can find it.
 
@@ -60,24 +60,24 @@ Each category has its own page; the list outgrew what GitHub will render as a si
 | [Ecommerce and Marketplace Selling](categories/ecommerce-and-marketplace-selling.md)         | 401        |
 | [Education](categories/education.md)                                                         | 391        |
 | [Entertainment](categories/entertainment.md)                                                 | 292        |
-| [Finance and Trading](categories/finance-and-trading.md)                                     | 1,346      |
+| [Finance and Trading](categories/finance-and-trading.md)                                     | 1,347      |
 | [Government and Nonprofit](categories/government-and-nonprofit.md)                           | 189        |
 | [Healthcare and Life Sciences](categories/healthcare-and-life-sciences.md)                   | 320        |
 | [Jobs](categories/jobs.md)                                                                   | 312        |
-| [Legal](categories/legal.md)                                                                 | 609        |
-| [Lifestyle and Local](categories/lifestyle-and-local.md)                                     | 1,502      |
+| [Legal](categories/legal.md)                                                                 | 610        |
+| [Lifestyle and Local](categories/lifestyle-and-local.md)                                     | 1,504      |
 | [Market Data and Investment Research](categories/market-data-and-investment-research.md)     | 367        |
 | [Marketing and Sales](categories/marketing-and-sales.md)                                     | 1,471      |
 | [Observability and Monitoring](categories/observability-and-monitoring.md)                   | 159        |
-| [Productivity](categories/productivity.md)                                                   | 1,549      |
+| [Productivity](categories/productivity.md)                                                   | 1,551      |
 | [Project Management](categories/project-management.md)                                       | 438        |
 | [Research and Academic](categories/research-and-academic.md)                                 | 230        |
 | [SAP](categories/sap.md)                                                                     | 8          |
 | [Security](categories/security.md)                                                           | 326        |
 | [SEO and Web](categories/seo-and-web.md)                                                     | 350        |
-| [Social Media and Influencer Marketing](categories/social-media-and-influencer-marketing.md) | 491        |
+| [Social Media and Influencer Marketing](categories/social-media-and-influencer-marketing.md) | 492        |
 | [Ticketing and Events](categories/ticketing-and-events.md)                                   | 183        |
-| [Travel](categories/travel.md)                                                               | 695        |
+| [Travel](categories/travel.md)                                                               | 696        |
 
 ## Held for Verification
 

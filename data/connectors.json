@@ -137164,6 +137164,75 @@
       "description": "Performs read-only PPC and paid social ad audits across connected PaidSync.ai accounts on Google, Microsoft, Meta, TikTok, LinkedIn, Snapchat, Pinterest, Reddit, X, and ChatGPT ads, checking wasted spend, search terms, quality scores, and policy issues.",
       "use_case": "Identifying wasted ad spend and non-converting search terms, checking quality scores and ad policy issues, and auditing performance across connected paid platforms.",
       "subcategory": "Advertising and Paid Media"
+    },
+    {
+      "name": "Legal LexFlow",
+      "url": "https://legalexflow.com",
+      "marker": "C",
+      "category": "Legal",
+      "description": "Creates, edits, and completes tasks, moves cases between stages, and reads cases, hearing schedules, official gazette publications, leads, client conversations, and financial summaries for Brazilian law firms in a Legal LexFlow user account, with per-user permissions, opt-in personal and financial access, and confirmation prompts before changes.",
+      "use_case": "Checking hearing schedules and official gazette publications, creating or completing tasks and moving cases between stages, and reviewing leads, client conversations, and financial summaries."
+    },
+    {
+      "name": "NXTL eSIM",
+      "url": "https://nxtlsim.com",
+      "marker": "C",
+      "category": "Travel",
+      "description": "Looks up NXTL eSIM data rates across more than 180 countries, estimates trip usage, checks device compatibility, and reads connected account balances or prepares top-up and plan checkout links without directly charging cards or sharing activation codes.",
+      "use_case": "Checking per-country eSIM data rates and device compatibility, estimating trip data consumption, and reviewing account balances or preparing top-up links."
+    },
+    {
+      "name": "Podatek Giełdy",
+      "url": "https://podatekgieldy.pl",
+      "marker": "C",
+      "category": "Finance and Trading",
+      "description": "Validates broker files, inspects saved transaction issues, and calculates indicative Polish PIT-38 and PIT-ZG investment taxes in a Podatek Giełdy account as non-advisory estimates rather than professional tax advice, allowing permission-scoped transaction additions, edits, or deletions after a preview and user confirmation.",
+      "use_case": "Validating broker files and calculating Polish PIT-38 tax figures, inspecting saved transaction issues, and previewing transaction edits or deletions for confirmation.",
+      "subcategory": "Personal Finance and Consumer Tax"
+    },
+    {
+      "name": "Rapid Reports",
+      "url": "https://rpdreports.com",
+      "marker": "C",
+      "category": "Productivity",
+      "description": "Orders credit-based LiDAR 3D roof measurement reports and free quick ballparks for United States addresses, selects buildings on satellite maps, and creates, edits, or converts roofing estimates to invoices with a Rapid Reports account.",
+      "use_case": "Checking a free quick roof ballpark for a United States address, selecting a building on a satellite map to order a LiDAR report, and drafting or converting an estimate into an invoice.",
+      "subcategory": "Small Business and Field Operations"
+    },
+    {
+      "name": "Relic AI",
+      "url": "https://relic-app.com",
+      "marker": "C",
+      "category": "Productivity",
+      "description": "Searches, reads, and organizes saved articles, PDFs, videos, and notes and saves web links or notes in a Relic Library with a Relic account free during beta, supporting opt-in topic management, tagging, and reversible 30-day trash moves without permanent deletion.",
+      "use_case": "Searching saved articles, PDFs, and notes, saving new web links or notes, and organizing entries with topics, tags, or reversible trash actions.",
+      "subcategory": "Reading and Saved Content"
+    },
+    {
+      "name": "Schedule & Chill",
+      "url": "https://schedulenchill.com",
+      "marker": "C",
+      "category": "Social Media and Influencer Marketing",
+      "description": "Drafts, schedules, publishes, edits, and soft-deletes social posts across LinkedIn personal profiles, YouTube, TikTok, Bluesky, Mastodon, and paid-add-on X accounts while tracking post analytics on a free or paid Schedule & Chill plan with write approval.",
+      "use_case": "Drafting and scheduling posts for LinkedIn, YouTube, TikTok, Bluesky, or Mastodon, soft-deleting or editing queued posts, and reviewing post analytics."
+    },
+    {
+      "name": "UstaYakın",
+      "url": "https://ustayakin.com",
+      "marker": "C",
+      "category": "Lifestyle and Local",
+      "description": "Lists Turkish-language home services, open Istanbul districts, fixed-price Turkish lira packages, and estimated price guides in UstaYakın, generating 24-hour pre-filled request links for user submission without booking pros or collecting personal data.",
+      "use_case": "Checking open Istanbul districts for Turkish-language home services, comparing fixed-price Turkish lira packages and estimated price guides, and generating a 24-hour pre-filled request link.",
+      "subcategory": "Home Pets and Local Services"
+    },
+    {
+      "name": "Wärmepumpen-Vorcheck",
+      "url": "https://waermepumpen-vorcheck.de",
+      "marker": "C",
+      "category": "Lifestyle and Local",
+      "description": "Evaluates air-to-water heat pump readiness for owner-occupied houses in Germany as a free, read-only, login-free orientation check returning a traffic-light rating, heat-load class, rationale, and next step without DIN EN 12831 sizing or grant advice.",
+      "use_case": "Assessing air-to-water heat pump readiness for an owner-occupied house in Germany, reviewing the traffic-light rating and heat-load class, and checking the recommended next step.",
+      "subcategory": "Home Pets and Local Services"
     }
   ],
   "held": [
