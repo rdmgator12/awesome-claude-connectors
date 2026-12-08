@@ -2,6 +2,21 @@
 
 Counting convention: **listed** = entries in category sections; **held** = rows in Held for Verification; **tracked** = listed + held. Sweep deltas are stated as the net change in listed entries; gross additions are called out separately where they differ (renames and variant merges make a naive name-diff overcount).
 
+## 2026-12-08 — link check #88 triage and issues #84 & #89 adds (13,127 → 13,119 listed; held 151 → 161)
+
+Data-only update (no script, workflow or template changes; follows PR #87 `Workouter` and hygiene PR #90). Catalog capture date stays `2026-11-25`; `last_updated` moves to `December 8, 2026`.
+
+- **Added from issues (2, both verified in the live 2026-12-08 directory feed and on direct product-page fetches):**
+  - **Ahem** (`Development Tools`, `C`, issue [#84](https://github.com/rdmgator12/awesome-claude-connectors/issues/84)): published 2026-12-03, community tier, 14 tools; `useahem.com` returned `200` (`Ahem: event inbox and phone notifications for your apps`).
+  - **Muninn** (`AI and ML`, `C`, issue [#89](https://github.com/rdmgator12/awesome-claude-connectors/issues/89)): published 2026-09-26, community tier, 95 tools; linked to Muninn's canonical feed domain `munn.is` (`200`, `<title>Muninn</title>`, `<h1>Muninn</h1>`, matching the feed's `remote.url` and `munn.is/app` references).
+- **Link check [#88](https://github.com/rdmgator12/awesome-claude-connectors/issues/88) triage (all 52 flagged URLs fetched directly 2026-12-08):**
+  - **3 re-pointed** to verified live vendor/docs pages from each record's own feed metadata (`200`, product named in `<title>`/`<h1>`): **Novie Control** (`novie.novamind-labs.co.nz/platform/novie-control` expired SSL → `https://novamindlabs.ai/platform/novie-control`), **IMG Monitoring Assistant** (`img.uz` unreachable → `https://ai.img.uz/docs`), and **Agility PR Solutions** (`www.agilitypr.com` 521/403 → `https://developer.agilitypr.com`).
+  - **10 moved to Held** (multi-week confirmed dead or explicit HTTP 410 Gone retirement): **AgentTrust** (402 `#77`, `#88`), **Echonews News Intelligence from Telegram, X (Twitter), and RSS** (expired/self-signed SSL `#77`, `#88`), **비즈파일럿 (BizPilot)** (404 `#77`, `#88`), **graftfork** (503 under construction `#77`, `#88`), **RAGJur** (522/timeout `#77`, `#88`), **KleisUp** (522/timeout `#77`, `#88`), **Slyd** (402 `#77`, `#88`), **BisBisLive** (timeout `#62`, 503 Deployment Paused `#88`), **DialogPlus AI** (timeout `#62`, `#88`), and **TagTroniX** (HTTP 410 Gone `"This website is no longer available"` in `#88` and direct fetch).
+  - **16 verified live** on direct fetch (`200` — kept listed): 3 multi-week runner blocks added to `.lycheeignore` in #90 (`www.bestprice.gr`, `kevalainvest.com`, `jobs.guaqai.me`) plus 13 first-week transient runner errors (`upskillai.dev`, `sorinai.com`, `voithos.ai`, `datatoolspro.com`, `pics.io`, `era.app/context`, `www.wipperoz.com`, `tbc.xyz/connectors`, `www.spacestack.io`, `www.besty.ai`, `www.cryptowisser.com`, `flexikon.doccheck.com`, `orafabric.com`) and the transient `img.shields.io` badge timeout.
+  - **21 first-week errors** failing directly held at one strike for next Monday's check (`2026-12-14`), including 6 `*.rowhousesoftware.com` subdomains (`Cutline`, `Storyledger`, `Puzzle Column`, `Penny Packet`, `Log Mender`, `Kind Reply`). Of `#77`'s 11 first-week entries, 2 recovered (`semlith.com`, `taxitools.co.uk`), 2 proved live directly (`www.bestprice.gr`, `kevalainvest.com`), and 7 moved to Held above.
+
+**Checked.** `generate_readme.py --selftest` and `--check`, `export_site_data.py --selftest` and `--check`, `name_url_check.py --selftest`, `feed_diff.py --selftest`, `.github/lint/node_modules/.bin/awesome-lint`, and `bash scripts/lint_category_pages.sh` all pass. `data/changes.json` records `2 added, 10 removed, 0 renamed`, dated `2026-12-08` (UTC).
+
 ## 2026-12-08 — `.lycheeignore` runner-blocked domains and Related link cleanup (13,127 listed and 151 held, unchanged)
 
 Not a catalog sweep and no change to `data/connectors.json`: only `.lycheeignore`, `README.template.md`, regenerated `README.md`, and this changelog changed (separate from the Issue #88 data triage PR per `CLAUDE.md`).
