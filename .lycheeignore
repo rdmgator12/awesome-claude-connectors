@@ -57,3 +57,13 @@
 # "Sittr för AI-agenter · Beställ handskrivna brev från Claude"). Auth-wall the runner, not dead.
 ^https://biblemcp\.org(/|$)
 ^https://sittr\.se(/|$)
+# www.bestprice.gr — connection failed (#62) and timed out (#77, #88) to lychee from the GitHub runner; a direct fetch
+# on 2026-12-08 returned 200 with the live BestPrice.gr homepage. Slow or filtered toward the runner, not dead.
+^https://www\.bestprice\.gr(/|$)
+# kevalainvest.com — timed out to lychee from the GitHub runner on 2026-12-01 (#77) and 2026-12-07 (#88); a direct fetch
+# on 2026-12-08 returned 200 ("Developers — Kevala Invest"). Slow or filtered toward the runner, not dead.
+^https://kevalainvest\.com(/|$)
+# jobs.guaqai.me — failed to lychee from the GitHub runner on 2026-12-01 (#77) and returned 530 on 2026-12-07 (#88);
+# direct fetches on 2026-12-02 and 2026-12-08 returned 200 ("Employed by Guaq AI - jobs you're actually eligible for").
+# Blocks or drops the runner, not dead.
+^https://jobs\.guaqai\.me(/|$)

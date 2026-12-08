@@ -2,6 +2,15 @@
 
 Counting convention: **listed** = entries in category sections; **held** = rows in Held for Verification; **tracked** = listed + held. Sweep deltas are stated as the net change in listed entries; gross additions are called out separately where they differ (renames and variant merges make a naive name-diff overcount).
 
+## 2026-12-08 — `.lycheeignore` runner-blocked domains and Related link cleanup (13,127 listed and 151 held, unchanged)
+
+Not a catalog sweep and no change to `data/connectors.json`: only `.lycheeignore`, `README.template.md`, regenerated `README.md`, and this changelog changed (separate from the Issue #88 data triage PR per `CLAUDE.md`).
+
+- **`.lycheeignore`:** Added anchored regexes for three sites that failed multiple weekly GitHub Actions link checks while returning `200` with live product content on direct fetches (2026-12-08): `www.bestprice.gr` (`#62`, `#77`, `#88`), `kevalainvest.com` (`#77`, `#88`), and `jobs.guaqai.me` (`#77`, `#88`).
+- **`README.template.md` / `README.md`:** Removed the `awesome-chatgpt-apps` Related link, which returned `404` in `#88` because that repository is private.
+
+**Checked.** `generate_readme.py --selftest` and `--check`, `export_site_data.py --selftest` and `--check`, `name_url_check.py --selftest`, `feed_diff.py --selftest`, `.github/lint/node_modules/.bin/awesome-lint`, and `bash scripts/lint_category_pages.sh` all pass.
+
 ## 2026-12-02 — link check #77 triage, PR #79 re-application, and entry cleanup (13,133 → 13,126 listed; held 144 → 151)
 
 Data-only update (no script, workflow or template changes). Catalog capture date stays `2026-11-25`; `last_updated` moves to `December 2, 2026`.
