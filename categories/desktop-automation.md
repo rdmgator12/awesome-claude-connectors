@@ -2,7 +2,7 @@
 
 # Desktop Automation
 
-[All categories](../README.md#categories) · 18 connectors · Last updated December 8, 2026 · [Star the list](https://github.com/rdmgator12/awesome-claude-connectors) if it helped
+[All categories](../README.md#categories) · 19 connectors · Last updated December 8, 2026 · [Star the list](https://github.com/rdmgator12/awesome-claude-connectors) if it helped
 
 Connectors marked **`A`** are built and maintained by Anthropic; **`C`** marks the in-app catalog's Community badge (third-party built, not vetted like web-directory entries). Methodology and the held-entry policy are in the [README](../README.md) and [CONTRIBUTING.md](../CONTRIBUTING.md).
 
@@ -22,5 +22,6 @@ Connectors marked **`A`** are built and maintained by Anthropic; **`C`** marks t
 - [Remote Desktop Commander](https://mcp.desktopcommander.app) **`C`** - Hosted MCP server that gives an AI client filesystem and terminal access to a paired computer over OAuth from anywhere. *Use case: Reading a file on a home desktop and running a terminal command on it from a phone.*
 - [Rooster Wake](https://roosterwake.com) **`C`** - Wakes registered computers through an always-on device on the same network, reports their power state, holds them awake on paid plans, sleeps them after asking first, and starts Claude Code sessions in registered folders on Windows. *Use case: Waking a dev machine from a phone, holding it awake through a long build, starting a coding session in a registered folder.*
 - [Still Dock](https://stilldock.com) **`C`** - Checks which Mac Dock locks are active and turns locks on or off for Dock size, position, hide and show behavior, contents, display setting and Cmd Q on connected Macs. *Use case: Locking the Dock after rearranging apps, unlocking the Dock position to move it to the left edge, checking which locks are on before a presentation.*
+- [TRIGGERcmd](https://www.triggercmd.com) **`C`** - Lists and runs preconfigured remote commands and retrieves execution results on computers running the TRIGGERcmd agent with a connected account. *Use case: Listing available remote commands across connected computers, triggering a configured remote command, and checking its execution result.*
 - [Vybit Notifications](https://vybit.net) - Creates, updates and deletes Vybit notification endpoints, triggers push notifications with custom sounds, browses and subscribes to public vybits, manages access permissions and reminders, and reads notification logs and API usage. *Use case: Creating a vybit with a custom sound and triggering it, subscribing to a public vybit, checking which notifications went out in the logs.*
 - [Windows-MCP](https://github.com/CursorTouch/Windows-MCP) - Controls a Windows computer by opening and managing apps and windows, clicking, typing, scrolling and sending shortcuts, capturing screenshots and UI state, running PowerShell commands, and working with files, the clipboard, processes, notifications and the registry. *Use case: Testing an app's UI by clicking through it, moving files between folders, running a PowerShell command.*
