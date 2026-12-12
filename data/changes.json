@@ -17000,6 +17000,14 @@
       ],
       "removed": [],
       "renamed": []
+    },
+    {
+      "date": "2026-12-12",
+      "added": [
+        "webresume-resume-builder-cv-maker"
+      ],
+      "removed": [],
+      "renamed": []
     }
   ]
 }

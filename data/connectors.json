@@ -7387,6 +7387,14 @@
       "use_case": "Exploring fly neural circuits, querying connectome data, researching gene expression."
     },
     {
+      "name": "WebResume: Resume Builder & CV Maker",
+      "url": "https://webresume.live/connect?ref=awesome-claude-connectors",
+      "marker": "C",
+      "category": "Jobs",
+      "description": "Writes and tailors resumes and cover letters, publishes an online CV, checks how a resume fits a job ad and tracks job applications.",
+      "use_case": "Tailoring a resume to a pasted job posting, saving a job and updating its status, publishing a finished resume as a web page."
+    },
+    {
       "name": "Aquent Job Search",
       "url": "https://aquent.com",
       "marker": "C",
