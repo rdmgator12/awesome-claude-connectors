@@ -137233,6 +137233,15 @@
       "description": "Evaluates air-to-water heat pump readiness for owner-occupied houses in Germany as a free, read-only, login-free orientation check returning a traffic-light rating, heat-load class, rationale, and next step without DIN EN 12831 sizing or grant advice.",
       "use_case": "Assessing air-to-water heat pump readiness for an owner-occupied house in Germany, reviewing the traffic-light rating and heat-load class, and checking the recommended next step.",
       "subcategory": "Home Pets and Local Services"
+    },
+    {
+      "name": "PanchangTime — Hindu Panchang & Calendar",
+      "url": "https://panchangtime.com/mcp",
+      "marker": "C",
+      "category": "Lifestyle and Local",
+      "subcategory": "Hobbies Culture and Everyday Life",
+      "description": "Returns the Hindu panchang for any of 33,895 cities, including tithi, nakshatra, Rahu Kaal, choghadiya, hora and Gowri Nalla Neram, with festival, vrat, muhurat and eclipse dates for 2026 and 2027, Moon-sign rashifal, Ashtakoota and Tamil porutham kundali matching and published shloka texts, after a one-time Google sign-in with a daily request limit.",
+      "use_case": "Checking Rahu Kaal in Houston before picking up a new car tomorrow morning, finding griha pravesh muhurat dates in Pune for February 2027, scoring two birth details by Ashtakoota guna milan."
     }
   ],
   "held": [
@@ -138405,11 +138414,6 @@
       "name": "Ovak Shop",
       "catalog_description": "El stock, los clientes y las ventas de tu concesionaria: consultalos y actualizalos hablándole normal.",
       "why_held": "no fetched page title or heading on ovak.app names this product (parent, agency, rebranded or client-only page) (2026-12-08)"
-    },
-    {
-      "name": "PanchangTime — Hindu Panchang & Calendar",
-      "catalog_description": "Hindu panchang for your own city: tithi, Rahu Kaal, choghadiya, festival and vrat dates, muhurat, eclipses, rashifal, kundali matching and shlokas. 33,895 cities worldwide.",
-      "why_held": "vendor site panchangtime.com returned HTTP 403 (bot check or rate limit) on direct fetches of both homepage and docs so product identity could not be confirmed (2026-12-08)"
     },
     {
       "name": "Piloros",
