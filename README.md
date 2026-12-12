@@ -4,9 +4,9 @@
   <img src="media/banner.svg" alt="Awesome Claude Connectors" width="800">
 </p>
 
-> A comprehensive directory of the connectors in Anthropic's [Claude Connectors catalog](https://www.anthropic.com/partners/mcp) — 16,251 MCP integrations across both catalog surfaces (the curated web directory and the in-app catalog, which additionally surfaces community-built and desktop-extension connectors), plus 294 held pending vendor verification, organized by category with descriptions and use cases.
+> A comprehensive directory of the connectors in Anthropic's [Claude Connectors catalog](https://www.anthropic.com/partners/mcp) — 16,252 MCP integrations across both catalog surfaces (the curated web directory and the in-app catalog, which additionally surfaces community-built and desktop-extension connectors), plus 294 held pending vendor verification, organized by category with descriptions and use cases.
 
-**Last updated:** December 8, 2026 | **Connectors tracked:** 16,251 listed + 294 held | **Categories:** 33
+**Last updated:** December 8, 2026 | **Connectors tracked:** 16,252 listed + 294 held | **Categories:** 33
 
 If this list saved you a search, [star it](https://github.com/rdmgator12/awesome-claude-connectors) so the next person can find it.
 
@@ -63,7 +63,7 @@ Each category has its own page; the list outgrew what GitHub will render as a si
 | [Finance and Trading](categories/finance-and-trading.md)                                     | 1,347      |
 | [Government and Nonprofit](categories/government-and-nonprofit.md)                           | 189        |
 | [Healthcare and Life Sciences](categories/healthcare-and-life-sciences.md)                   | 320        |
-| [Jobs](categories/jobs.md)                                                                   | 312        |
+| [Jobs](categories/jobs.md)                                                                   | 313        |
 | [Legal](categories/legal.md)                                                                 | 610        |
 | [Lifestyle and Local](categories/lifestyle-and-local.md)                                     | 1,504      |
 | [Market Data and Investment Research](categories/market-data-and-investment-research.md)     | 367        |
