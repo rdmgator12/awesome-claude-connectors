@@ -21,13 +21,13 @@ This list is maintained weekly. To contribute, see [CONTRIBUTING.md](CONTRIBUTIN
 > This is an independent, community-maintained list. Not affiliated with, endorsed by, or sponsored by Anthropic PBC. "Claude" and related marks are the property of Anthropic PBC. Each connector is the property of its respective owner.
 
 > [!TIP]
-> ### Splice — November 22, 2026
+> ### Splice — December 14, 2026
 >
 > Each sweep features a Splice: a persona and a small set of connectors joined for one job. Past Splices are archived in [docs/stacks](docs/stacks/); sweep-by-sweep history lives in the [changelog](docs/CHANGELOG.md).
 >
-> **The three-city spring trip** — Stopover *(new)* · TravelCharika · Booking.com · Google Calendar · running in **Claude**
+> **The freelancer's December close** — TaxComposer *(new)* · Ted the Tax Guy *(new)* · Intuit QuickBooks · Google Calendar · running in **Claude**
 >
-> Two people with a fortnight in April and three cities on the list, one conversation: ask TravelCharika how each city scores in April, from ten years of measured climate, holidays, crowds and fares, and whether May would suit them better; give Stopover the home airport, the cities and the window so it prices every order of the cities and every departure day and returns the cheapest route, with the flight or train for each leg and a link to book it; look on Booking.com for somewhere to stay on the nights that route gives; put the legs on Google Calendar. One new connector that works out the order and the day to leave, three already on the list that say when to go and hold the beds and the dates; nothing here buys a ticket. Composed, not yet field-tested — if you run it against a real trip, send a Field Report (see CONTRIBUTING).
+> A US freelancer who paid two subcontractors this year, one conversation in December: ask Intuit QuickBooks for the year's profit and loss and for the A/R aging report, to see which clients still owe; give Ted the Tax Guy the net profit so it estimates the self-employment tax and a per-quarter amount, works through the prior-year safe harbor, and says what is due next for a self-employed filer; have TaxComposer request a W-9 from each subcontractor the freelancer has permission to contact, track each request's status, prepare 1099-NEC drafts from saved records and annual totals the freelancer has reviewed, and validate each draft before opening its review page; put the dates Ted lists on Google Calendar. Two new connectors that know the forms and the dates, two proven ones that hold the books and the calendar, with Claude carrying the figures between them. Ted gives general information with the IRS pages cited, not tax advice, and TaxComposer's connector stops at a reviewed draft: it does not sign, pay for or submit a return, so the filing and the payments stay with the person. Composed, not yet field-tested — if you run it against a real set of books, send a Field Report (see CONTRIBUTING).
 
 ---
 
