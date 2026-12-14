@@ -2,6 +2,16 @@
 
 Counting convention: **listed** = entries in category sections; **held** = rows in Held for Verification; **tracked** = listed + held. Sweep deltas are stated as the net change in listed entries; gross additions are called out separately where they differ (renames and variant merges make a naive name-diff overcount).
 
+## 2026-12-14 — Travel subcategory headings (20,875 listed; held 395, unchanged)
+
+Travel gets seven subcategory headings in `SUBCATEGORIES` (`scripts/generate_readme.py`): Flights and Airports, Ground and Water Transport, Hosts and Hospitality Operations, Hotels and Stays, Tours Activities and Attractions, Trip Planning and Destination Guides, and Visas eSIMs and Travel Essentials. CONTRIBUTING and the pull request template now name Travel among the six categories with subcategories.
+
+**Why now.** `categories/travel.md` is 384,394 bytes against the generator's 500,000-byte page limit, up from 304,203 bytes on 2026-12-08. At that rate it reaches the limit within about two weekly sweeps (an estimate). A category without subheadings cannot be split, so the headings come first.
+
+**No entry changes.** No Travel entry has a subcategory yet, so the generated files are byte-identical and Travel is still written as one page. The 856 Travel entries get their subcategories in a separate data pull request, as CONTRIBUTING asks for a new heading.
+
+**Checked.** `generate_readme --selftest` and `--check`, `export_site_data --check` and `--selftest`, `name_url_check --selftest`, `feed_diff --selftest`, `awesome-lint`, `lint_category_pages.sh`.
+
 ## 2026-12-14 — verify 11 near-miss domains in `name_url_check.py`, list their entries, and a naming line (20,864 → 20,875 listed; held 395, unchanged)
 
 Maintainer follow-up to the tenth sweep below, which left these 11 out. `name_url_check.py` fails on a listed name and domain that sit one or two characters apart until a `VERIFIED` record exists, and it also fails on a record with no listed entry, so the records and the entries land together, as the eight did on 2026-12-08.

@@ -10,7 +10,7 @@ This list tracks every connector in Anthropic's official Connectors Directory. C
 
 To add or change an entry:
 
-1. Edit `data/connectors.json` (add the entry object anywhere -- sorting is automatic). Five categories are divided into subcategories (Data and Analytics, Finance and Trading, Lifestyle and Local, Marketing and Sales, Productivity): an entry in one of them also needs a `subcategory` set to one of the subcategories listed on that category's page. The generator rejects a category that is only partly subcategorized, and a heading that is not in `SUBCATEGORIES` in `scripts/generate_readme.py`: a new heading is a maintainer change, made apart from the data.
+1. Edit `data/connectors.json` (add the entry object anywhere -- sorting is automatic). Six categories are divided into subcategories (Data and Analytics, Finance and Trading, Lifestyle and Local, Marketing and Sales, Productivity, Travel): an entry in one of them also needs a `subcategory` set to one of the subcategories listed on that category's page. The generator rejects a category that is only partly subcategorized, and a heading that is not in `SUBCATEGORIES` in `scripts/generate_readme.py`: a new heading is a maintainer change, made apart from the data.
 2. Run `python3 scripts/generate_readme.py` and `python3 scripts/export_site_data.py` (stdlib only, no dependencies).
 3. Commit `data/connectors.json`, `README.md`, `categories/` and `site-data/` together, with `data/changes.json` when the export run changed it.
 
