@@ -100795,7 +100795,7 @@
       "marker": "C",
       "category": "Entertainment",
       "description": "Runs the Typeza socionics personality test in chat, returns a type with a result link, describes the 16 types and explains the relationship between two types.",
-      "use_case": "Taking the 41-question test, checking how compatible an Analyst is with a Craftsman partner."
+      "use_case": "Taking the personality test in chat, checking how compatible an Analyst is with a Craftsman partner."
     },
     {
       "name": "U-Rite Next",
