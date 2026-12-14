@@ -2,6 +2,20 @@
 
 Counting convention: **listed** = entries in category sections; **held** = rows in Held for Verification; **tracked** = listed + held. Sweep deltas are stated as the net change in listed entries; gross additions are called out separately where they differ (renames and variant merges make a naive name-diff overcount).
 
+## 2026-12-14 — `feed_diff.py` tells same-name products apart by vendor
+
+Tooling change, kept apart from data per `CLAUDE.md`: `scripts/feed_diff.py`, `CONTRIBUTING.md` and this file. `data/`, `README.md`, `categories/` and `site-data/` are untouched.
+
+**What was wrong.** The matcher took every feed record whose name equals a listed entry's name as that entry. A second product with the same name, from another vendor, was matched `exact` and never reached the candidate adds. On the 2026-12-14 feed (21,292 servers) that hid 10 records: a second `Aura`, `Dash`, `Trellis`, `Consensus`, `Aurora`, `Affinity`, `ClickUp` and `Website Auditor`, `Attesté` beside `Attest`, and `士業AI`. It also matched Elucidata's `Polly` record to the other vendor's `Polly`, although the list already carries `Polly by Elucidata`.
+
+**What changed.** When several feed records carry one listed name, only those that link the listed URL's vendor are the listed entry: the same host or a subdomain of it in the record's author URL, documentation or endpoint, the owner on a shared code host, and Anthropic's own hosts counted as one vendor. When none links it, one record stands in for the entry: the one whose tier fits the listed marker, then the oldest. A record that links nothing stays with the entry. The others come back unmatched, and the report lists them in a new section 1a beside the listed entry whose name they share (`namesakes()` returns them to sweep scripts). A namesake already listed as `Name by Vendor` or `Name (Vendor)` on its vendor's URL matches that entry. A lone record with the listed name is matched as before: a different URL alone is not a different product, and section 5 reports those. `CONTRIBUTING.md` (Naming) now states the `Name by Vendor` rule the list already followed for `Polly by Elucidata`.
+
+**Not changed.** Names that differ only in their non-ASCII part still share one key (`士業AI` and `AI事業変革シミュレーター` both reduce to `ai`). The vendor rule separates such a pair when both records are in the feed; the key itself is as before.
+
+**Effect on the 2026-12-14 capture**, old and new matcher run on the same pinned feed and data: matched records 16,241 → 16,231; candidate adds 4,762 → 4,772, 10 of them in section 1a; one match moved (`Polly` to `Polly by Elucidata`), so web-only entries go 35 → 34; URL differences 1,330 → 1,319; marker mismatches 25 → 20. No record became matched that was unmatched, and no other match changed.
+
+**Checked.** `feed_diff.py --selftest` passes with nine new planted cases. The five that state the new behaviour were also run against the `main` copy of the script and fail there, as they must. The hostile-text report case now covers nine tables, with a same-name pair planted so section 1a prints. `generate_readme.py --selftest` and `--check`, `export_site_data.py --check` and `--selftest`, `name_url_check.py --selftest`, `awesome-lint` and `bash scripts/lint_category_pages.sh` pass.
+
 ## 2026-12-08 — verify 8 near-miss domains in `name_url_check.py` and add entries (16,243 → 16,251 listed; held 294, unchanged)
 
 Maintainer `name_url_check.py` `VERIFIED` update (kept separate from the data-only ninth sweep PR #92 per `CLAUDE.md`): added eight directly read, independently reviewed connectors from the 2026-12-08 capture whose legitimate vendor domains differ from their display names by 1–2 characters (transliterations, dropped vowels, `&` → `n`, or `-app`): **Legal LexFlow** (`legalexflow.com`), **NXTL eSIM** (`nxtlsim.com`), **Podatek Giełdy** (`podatekgieldy.pl`), **Rapid Reports** (`rpdreports.com`), **Relic AI** (`relic-app.com`), **Schedule & Chill** (`schedulenchill.com`), **UstaYakın** (`ustayakin.com`), and **Wärmepumpen-Vorcheck** (`waermepumpen-vorcheck.de`).

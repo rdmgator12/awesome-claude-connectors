@@ -233,38 +233,169 @@ def author_url(server):
     return clean(author.get("url"))
 
 
-def match_feed_to_list(servers, listed):
-    """Return {feed_index: (list_index, how)} plus the unmatched feed indices.
+# Hosts that unrelated vendors publish on: there the vendor is the first path segment.
+SHARED_HOSTS = {
+    "github.com",
+    "gitlab.com",
+    "bitbucket.org",
+    "npmjs.com",
+    "pypi.org",
+    "huggingface.co",
+}
+# Anthropic publishes its own connectors from several hosts; they are one vendor.
+ANTHROPIC_HOSTS = (
+    "anthropic.com",
+    "claude.com",
+    "claude.ai",
+    "modelcontextprotocol.io",
+    "github.com/anthropics",
+    "github.com/modelcontextprotocol",
+)
+# The tail that tells two same-name products apart on the list: "Polly by Elucidata", "Aura (CrossnoKaye)".
+VENDOR_TAIL = re.compile(r"\s*(?:\([^()]*\)|\bby\s+\S.*)\s*$", re.I)
 
-    how ∈ exact | loose | domain. Domain matches require a unique list entry on
-    that domain — shared vendor domains (one company, several connectors) never
-    match by domain alone.
 
-    Exact matches are claimed first, over the whole feed. A loose or domain match
-    is then refused when its list entry already has an exact match: that feed
-    record is a sibling product (Asana Command beside Asana, twenty GovBot
-    connectors beside the one listed), not the listed entry under another name.
-    Until 2026-11-22 these were matched in feed order and 294 siblings never
-    reached the candidate adds.
+def vendor_key(url):
+    """The host a URL names, or host/owner on a shared code host. '' when it names no vendor."""
+    try:
+        parts = urlsplit(clean(url))
+    except ValueError:
+        return ""
+    host = parts.netloc.lower().rsplit("@", 1)[-1].split(":")[0]
+    host = host[4:] if host.startswith("www.") else host
+    if host in SHARED_HOSTS:
+        segments = [p for p in parts.path.split("/") if p]
+        return f"{host}/{segments[0].lower()}" if segments else ""
+    return host
+
+
+def vendor_keys(server):
+    """Every vendor key a feed record links: its author URL, its documentation, its endpoint."""
+    remote = server.get("remote")
+    urls = (
+        author_url(server),
+        server.get("documentation"),
+        remote.get("url") if isinstance(remote, dict) else None,
+    )
+    return {k for k in map(vendor_key, urls) if k}
+
+
+def _is_anthropic(key):
+    return any(key == h or key.endswith("." + h) for h in ANTHROPIC_HOSTS)
+
+
+def same_vendor(a, b):
+    """Two vendor keys name one vendor: the same host, a subdomain of it, two of Anthropic's own
+    hosts, or a shared-host owner that is a label of the other host (github.com/kapeli, kapeli.com).
     """
+    if not a or not b:
+        return False
+    if a == b or (_is_anthropic(a) and _is_anthropic(b)):
+        return True
+    a_shared, b_shared = "/" in a, "/" in b
+    if a_shared and b_shared:
+        return False
+    if a_shared or b_shared:
+        owner, host = (a, b) if a_shared else (b, a)
+        owner = owner.split("/", 1)[1]
+        return len(owner) >= 4 and owner in host.split(".")[:-1]
+    return a.endswith("." + b) or b.endswith("." + a)
+
+
+def _split_namesakes(entry, js, servers):
+    """Of the feed records that carry a listed entry's exact name, which ARE that entry?
+
+    One record: it is (a different URL alone is not a different product; section 5 reports it).
+    Several: those that link the listed URL's vendor are the entry (one vendor may publish a
+    remote and a local record under one name) and the rest are other vendors' products with
+    the same name. When none links it, one record stands for the entry: the one whose tier
+    fits the listed marker, then the oldest. A record that links no URL at all cannot be told
+    apart and stays with the entry. Returns (the entry's records, the namesakes).
+    """
+    if len(js) < 2:
+        return list(js), []
+    listed_key = vendor_key(entry.get("url"))
+    linked = {j: vendor_keys(servers[j]) for j in js}
+    if not listed_key:
+        return list(js), []
+
+    def is_entry(j, anchor_keys):
+        return not linked[j] or any(
+            same_vendor(a, k) for a in anchor_keys for k in linked[j]
+        )
+
+    anchors = {listed_key}
+    if not any(linked[j] and is_entry(j, anchors) for j in js):
+        stand_in = min(
+            (j for j in js if linked[j]),
+            key=lambda j: (
+                TIER_MARKER.get(clean(servers[j].get("verified_tier")), "?")
+                != entry.get("marker"),
+                clean(servers[j].get("added_at")) or "9999",
+                j,
+            ),
+            default=None,
+        )
+        if stand_in is None:
+            return list(js), []
+        anchors = linked[stand_in]
+    mine = [j for j in js if is_entry(j, anchors)]
+    return mine, [j for j in js if j not in mine]
+
+
+def _match(servers, listed):
+    """match_feed_to_list plus {feed_index: list_index} for the unmatched namesakes."""
     by_key = defaultdict(list)
+    by_base = defaultdict(list)
     by_loose = defaultdict(list)
     by_domain = defaultdict(list)
     for i, entry in enumerate(listed):
         for k in keys(entry["name"]):
             by_key[k].append(i)
+        base = VENDOR_TAIL.sub("", entry["name"])
+        if base != entry["name"] and clean(base):
+            for k in keys(base):
+                by_base[k].append(i)
         for k in loose_keys(entry["name"]):
             by_loose[k].append(i)
         if entry.get("url"):
             by_domain[domain(entry["url"])].append(i)
 
-    matched, pending = {}, []
+    exact_by_entry = defaultdict(list)
+    pending = []
     for j, server in enumerate(servers):
         exact = [i for k in keys(clean(server.get("name"))) for i in by_key.get(k, [])]
         if exact:
-            matched[j] = (exact[0], "exact")
+            exact_by_entry[exact[0]].append(j)
         else:
             pending.append(j)
+
+    # A second product with a listed entry's exact name, from another vendor, is not that
+    # entry. Until 2026-12-14 every such record was matched "exact" and never reached the
+    # candidate adds (10 hidden on that day's feed: a second Aura, Dash, Trellis, Consensus ...).
+    matched, namesake_of = {}, {}
+    for i, js in exact_by_entry.items():
+        mine, others = _split_namesakes(listed[i], js, servers)
+        for j in mine:
+            matched[j] = (i, "exact")
+        for j in others:
+            namesake_of[j] = i
+    # A namesake already on the list sits there as "Name by Vendor" (CONTRIBUTING, Naming).
+    for j in sorted(namesake_of):
+        linked = vendor_keys(servers[j])
+        hits = sorted(
+            {
+                i
+                for k in keys(clean(servers[j].get("name")))
+                for i in by_base.get(k, [])
+                if any(same_vendor(vendor_key(listed[i].get("url")), v) for v in linked)
+            }
+        )
+        if len(hits) == 1:
+            matched[j] = (hits[0], "exact")
+            del namesake_of[j]
+    pending = sorted(pending + list(namesake_of))
+    matched = dict(sorted(matched.items()))  # feed order, as before the split by entry
     claimed = {i for i, _ in matched.values()}
 
     # Pass 2: unique loose matches (1-to-1; highest token overlap wins if two feed
@@ -319,7 +450,36 @@ def match_feed_to_list(servers, listed):
         matched[js[0]] = (i, "domain")
         claimed.add(i)
         unmatched.extend(js[1:])
-    return matched, sorted(unmatched)
+    unmatched = sorted(unmatched)
+    return matched, unmatched, {j: namesake_of[j] for j in unmatched if j in namesake_of}
+
+
+def match_feed_to_list(servers, listed):
+    """Return {feed_index: (list_index, how)} plus the unmatched feed indices.
+
+    how ∈ exact | loose | domain. Domain matches require a unique list entry on
+    that domain — shared vendor domains (one company, several connectors) never
+    match by domain alone.
+
+    Exact matches are claimed first, over the whole feed. A loose or domain match
+    is then refused when its list entry already has an exact match: that feed
+    record is a sibling product (Asana Command beside Asana, twenty GovBot
+    connectors beside the one listed), not the listed entry under another name.
+    Until 2026-11-22 these were matched in feed order and 294 siblings never
+    reached the candidate adds.
+
+    An exact name is not enough when several feed records carry it (_split_namesakes):
+    the records from another vendor come back unmatched, and namesakes() says which
+    listed entry each one shares its name with.
+    """
+    matched, unmatched, _ = _match(servers, listed)
+    return matched, unmatched
+
+
+def namesakes(servers, listed):
+    """{feed_index: list_index} for the unmatched feed records that carry a listed entry's
+    exact name but come from another vendor: candidate adds that need a name of their own."""
+    return _match(servers, listed)[2]
 
 
 def _slug_matches_name_tokens(slug_tokens, name_variants):
@@ -409,7 +569,7 @@ def build_report(servers, meta, slugs, data, cap, roster_names=None, today=None)
     today = today or dt.date.today().isoformat()
     listed = data["connectors"]
     held = data.get("held", [])
-    matched, unmatched = match_feed_to_list(servers, listed)
+    matched, unmatched, same_name = _match(servers, listed)
     matched_list_idx = {li for li, _ in matched.values()}
 
     tiers = Counter(clean(s.get("verified_tier")) or "?" for s in servers)
@@ -469,6 +629,33 @@ def build_report(servers, meta, slugs, data, cap, roster_names=None, today=None)
     ]
     lines += table(
         ("name", "tier", "type", "added", "author url", "one-liner"), new_rows, cap
+    )
+
+    # 1a. the candidate adds that carry a listed entry's name (they are in section 1 too)
+    same_rows = sorted(
+        (
+            md_cell(servers[j].get("name"), 60),
+            md_cell(servers[j].get("verified_tier")),
+            md_cell((servers[j].get("added_at") or "")[:10]),
+            md_cell(author_url(servers[j]), 70),
+            md_cell(listed[i]["name"], 60),
+            md_cell(listed[i].get("url"), 70),
+        )
+        for j, i in same_name.items()
+    )
+    lines += [
+        f"## 1a. Candidate adds that share a listed entry's name — {len(same_rows)}",
+        "",
+        "Each of these carries the name of a listed entry and links none of that entry's hosts (author URL, "
+        "documentation, endpoint): another vendor's product, until a read shows otherwise. The list carries "
+        "one entry per name, so an add is written `Name by Vendor` (CONTRIBUTING.md, Naming). They are counted "
+        "in section 1.",
+        "",
+    ]
+    lines += table(
+        ("name", "tier", "added", "author url", "listed entry", "listed url"),
+        same_rows,
+        cap,
     )
 
     held_hits.sort(key=lambda r: r[0].strip("`").casefold())
@@ -708,6 +895,18 @@ def selftest():
             [feed[j][0] for j in unmatched],
         )
 
+    def run_same(feed, listed):
+        """run, by feed index, for feeds in which two records carry one name.
+        feed rows: (name, author url[, more fields]); listed rows: (name, url[, marker])."""
+        servers = [dict({"name": r[0], "author": {"url": r[1]}}, **(r[2] if len(r) > 2 else {})) for r in feed]
+        entries = [dict({"name": r[0], "url": r[1]}, **({"marker": r[2]} if len(r) > 2 else {})) for r in listed]
+        matched, unmatched, same = _match(servers, entries)
+        return (
+            {j: (entries[i]["name"], how) for j, (i, how) in sorted(matched.items())},
+            unmatched,
+            {j: entries[i]["name"] for j, i in sorted(same.items())},
+        )
+
     asana = [("Asana", "https://asana.com")]
     cases = [
         (
@@ -763,6 +962,91 @@ def selftest():
                 [("Oracle NetSuite", "https://oracle.example")],
             ),
             ({"NetSuite": ("Oracle NetSuite", "domain")}, ["QuickStart"]),
+        ),
+        (
+            "a second product with a listed entry's exact name, from another vendor, is a candidate add",
+            run_same(
+                [("Aura", "https://aura.example/"), ("Aura", "https://other.example/")],
+                [("Aura", "https://aura.example")],
+            ),
+            ({0: ("Aura", "exact")}, [1], {1: "Aura"}),
+        ),
+        (
+            "the same, with the other vendor's record first in the feed",
+            run_same(
+                [("Aura", "https://other.example/"), ("Aura", "https://aura.example/")],
+                [("Aura", "https://aura.example")],
+            ),
+            ({1: ("Aura", "exact")}, [0], {0: "Aura"}),
+        ),
+        (
+            "one vendor's two records under one name both stay matched (a subdomain, a documentation host)",
+            run_same(
+                [
+                    ("Qase", "https://app.qase.example/"),
+                    ("Qase", "https://parent.example/", {"documentation": "https://docs.qase.example/mcp"}),
+                ],
+                [("Qase", "https://www.qase.example")],
+            ),
+            ({0: ("Qase", "exact"), 1: ("Qase", "exact")}, [], {}),
+        ),
+        (
+            "on a code host the owner is the vendor: the owner the listed domain names matches, another does not",
+            run_same(
+                [
+                    ("Dash", "https://github.com/kapeli/dash-mcp"),
+                    ("Dash", "https://github.com/someoneelse/dash"),
+                ],
+                [("Dash", "https://kapeli.example/dash")],
+            ),
+            ({0: ("Dash", "exact")}, [1], {1: "Dash"}),
+        ),
+        (
+            "when no record links the listed URL, the one whose tier fits the listed marker stands for the entry",
+            run_same(
+                [
+                    ("Halo", "https://a.example/", {"verified_tier": "community", "added_at": "2026-01-01"}),
+                    ("Halo", "https://b.example/", {"verified_tier": "partner", "added_at": "2026-06-01"}),
+                ],
+                [("Halo", "https://halo.example", None)],
+            ),
+            ({1: ("Halo", "exact")}, [0], {0: "Halo"}),
+        ),
+        (
+            "a record that links nothing cannot be told apart and stays with the entry",
+            run_same(
+                [("Revo", "https://revo.example/"), ("Revo", "")],
+                [("Revo", "https://revo.example")],
+            ),
+            ({0: ("Revo", "exact"), 1: ("Revo", "exact")}, [], {}),
+        ),
+        (
+            "a namesake already listed as Name by Vendor matches that entry, on a domain it shares",
+            run_same(
+                [("Polly", "https://polly.example/"), ("Polly", "https://lab.example/")],
+                [
+                    ("Polly", "https://polly.example"),
+                    ("Polly by Lab", "https://lab.example/polly"),
+                    ("Lab Notes", "https://lab.example/notes"),
+                ],
+            ),
+            ({0: ("Polly", "exact"), 1: ("Polly by Lab", "exact")}, [], {}),
+        ),
+        (
+            "Anthropic's own hosts are one vendor",
+            run_same(
+                [
+                    ("PDF Viewer", "https://example-server.modelcontextprotocol.io/"),
+                    ("PDF Viewer", "https://www.anthropic.com/"),
+                ],
+                [("PDF Viewer", "https://github.com/anthropics/pdf")],
+            ),
+            ({0: ("PDF Viewer", "exact"), 1: ("PDF Viewer", "exact")}, [], {}),
+        ),
+        (
+            "a lone record with the listed name stays matched whatever it links",
+            run_same([("Notion", "https://notion.example.com/")], [("Notion", "https://other.example")]),
+            ({0: ("Notion", "exact")}, [], {}),
         ),
         (
             "on_web accepts brand-led and 'by <brand>' single-token slugs, refuses short/unrelated words",
@@ -862,7 +1146,8 @@ def selftest():
         """A report with hostile text in every feed, sitemap, list and roster field: the
         hostile words left outside its code spans, and the table rows with a wrong cell count.
         The date is hostile inside its first ten characters, and the matched pair carries
-        hostile names on both sides, so sections 5 to 7 print them too."""
+        hostile names on both sides, so sections 5 to 7 print them too. One listed name is
+        carried by two vendors' records, so section 1a prints its table as well."""
         h = "x https://evil.example www.evil.example a@evil.example |`<b>**bold** @octocat #1"
         servers = [
             {
@@ -885,9 +1170,21 @@ def selftest():
                 "one_liner": h,
             }
         )
+        servers += [
+            {
+                "name": "Zn " + h,
+                "verified_tier": h,
+                "type": h,
+                "added_at": "octocat #1",
+                "author": {"url": f"https://{host}.example/" + h},
+                "one_liner": h,
+            }
+            for host in ("zn", "other")
+        ]
         meta = {"total": h, "next_cursor": h, "stale_feeds": [h], "refetched_after": h}
         data = {
             "connectors": [
+                {"name": "Zn " + h, "url": "https://zn.example/" + h, "category": h, "marker": h},
                 {
                     "name": "Zq " + h,
                     "url": "https://zq.example/" + h,
@@ -934,9 +1231,9 @@ def selftest():
 
     cases += [
         (
-            "a report built from hostile text keeps all of it inside code spans, in whole rows, in all 8 tables",
+            "a report built from hostile text keeps all of it inside code spans, in whole rows, in all 9 tables",
             hostile_report(),
-            ([], 0, 8),
+            ([], 0, 9),
         ),
         (
             "the slug line follows the row cap and says what it left out",

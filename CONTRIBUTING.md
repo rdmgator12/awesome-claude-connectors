@@ -58,6 +58,8 @@ Before removing, confirm the slug rather than trusting a 404 -- a wrong slug gue
 
 The two surfaces disagree on some display names (web directory: PitchBook, Oracle NetSuite, Monday; in-app: PitchBook Premium, NetSuite, monday.com). **This list follows the web directory's name where they differ.** Those are naming drift, not renames -- don't "fix" them, and don't add the in-app variant as a separate entry.
 
+Two unrelated vendors can publish connectors under one name (in December 2026 the catalog held two each of Aura, Dash, Trellis, Consensus, Aurora and Affinity). The list carries one entry per name, so the entry listed first keeps the bare name and a later one is written `Name by Vendor`, with the vendor as the catalog's author field gives it (`Polly by Elucidata`). `feed_diff.py` tells such a record from the listed entry by the hosts it links (author URL, documentation, endpoint) and reports it in section 1a; once it is listed as `Name by Vendor` on its own vendor's URL, the script matches it to that entry.
+
 ### Verification
 
 Every entry needs a working vendor URL. A domain returning 200 is not proof of identity -- confirm the page content matches the connector before listing it. If a vendor can't be confirmed, hold the entry rather than shipping a guessed link.
