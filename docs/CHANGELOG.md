@@ -2,6 +2,18 @@
 
 Counting convention: **listed** = entries in category sections; **held** = rows in Held for Verification; **tracked** = listed + held. Sweep deltas are stated as the net change in listed entries; gross additions are called out separately where they differ (renames and variant merges make a naive name-diff overcount).
 
+## 2026-12-14 — eighth Splice: the freelancer's December close (20,864 listed and 395 held, unchanged)
+
+A new Splice in the README tip and in `docs/stacks/`. The tip had shown the 2026-11-22 Splice since that sweep, because a new one changes `README.template.md`, which a data change does not touch. No entry changes: `data/connectors.json` and `data/changes.json` are as the sweep below left them.
+
+**The Splice.** [The freelancer's December close](stacks/2026-12-14-freelancer-december-close.md): `TaxComposer` and `Ted the Tax Guy`, both added in the sweep below, with `Intuit QuickBooks` and `Google Calendar`, running in Claude. A US freelancer who paid two subcontractors closes the year in one conversation: the year's profit and loss and the A/R aging report from QuickBooks, a self-employment tax and per-quarter estimate and the next deadlines from Ted the Tax Guy, W-9 requests and 1099-NEC drafts in TaxComposer, the dates on Google Calendar. Two new connectors and two proven ones, as the composition rule in CONTRIBUTING asks. Marked composed, not field-tested.
+
+**Checked against.** Each step names only what the connector's own catalog record states in the 2026-12-14 feed capture (description and tool names): for `Ted the Tax Guy`, the self-employment tax estimate with a per-quarter amount, the prior-year safe harbor, federal deadlines for the self-employed and answers cited to IRS pages, described there as general information and not tax advice; for `TaxComposer`, W-9 requests with explicit contact permission, invitation status, 1099-NEC drafts from confirmed saved records and reviewed annual totals, draft validation and a private review page, with a statement that the connector cannot sign, approve, pay for or submit a return. Both vendors' home pages were read the same day through a fetch service and name the product and the same job. The write-up states no deadline, threshold or tax figure of its own, and says the filing and the payments stay with the person.
+
+**Files.** `docs/stacks/2026-12-14-freelancer-december-close.md` (new) and the tip in `README.template.md`; `README.md` and `site-data/stacks.json` regenerated (`stacks.json` goes from 7 Splices to 8). The page and the tip carry the same paragraph.
+
+**Checked.** `generate_readme.py --selftest` and `--check`, `export_site_data.py --check` and `--selftest`, `name_url_check.py --selftest`, `feed_diff.py --selftest`, `awesome-lint` and `bash scripts/lint_category_pages.sh` (`71` pages, `0` errors) all pass. The export resolves all four connectors to listed entries whose URLs agree with `data/connectors.json`.
+
 ## 2026-12-14 — tenth feed-era sweep (16,253 → 20,864 listed; held 293 → 395)
 
 Built against the live directory feed captured at sweep time, **21,292 servers** (`anthropic` 10, `community` 19,992, `partner` 1,290), and a **1,303-slug** web sitemap (superseding feed-diff issue [#95](https://github.com/rdmgator12/awesome-claude-connectors/issues/95)). Data-only update (no script, workflow or template changes); it uses the matcher from the entry below. Catalog capture date moves to `2026-12-14`; `last_updated` moves to `December 14, 2026`. The feed grew by 4,722 servers in six days, and 929 of the candidates carry catalog dates before 2026-10-30 although they were not in the 2026-11-25 capture.
