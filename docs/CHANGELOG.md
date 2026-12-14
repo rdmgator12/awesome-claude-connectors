@@ -2,6 +2,10 @@
 
 Counting convention: **listed** = entries in category sections; **held** = rows in Held for Verification; **tracked** = listed + held. Sweep deltas are stated as the net change in listed entries; gross additions are called out separately where they differ (renames and variant merges make a naive name-diff overcount).
 
+## 2026-12-14 — CONTRIBUTING: one kind of connector stays off the list on purpose (20,878 listed; held 395, unchanged)
+
+CONTRIBUTING's Guidelines now say that a directory connector whose main job is selling tobacco or nicotine products stays off the list, and that the maintainer reviews each case. The list calls itself a directory of every connector in the catalog, so the exclusion is stated rather than silent. Two catalog connectors are left out under it so far: a Swiss vape shop's catalogue (since 2026-11-25) and a US premium cigar retailer (2026-12-14). Connectors about alcohol, betting odds or cannabis licensing are listed as before. No entry changes.
+
 ## 2026-12-14 — three maintainer adds: Dr Dynamics F&O Data Reference, Fleetwire and Katalis (20,875 → 20,878 listed; held 395, unchanged)
 
 Three connectors the tenth sweep left out on a naming question, listed on the maintainer's decision of 2026-12-14.
