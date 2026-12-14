@@ -153,6 +153,15 @@ SUBCATEGORIES = {
         "Team HR and Time Tracking",
         "Thinking Tools and Utilities",
     ),
+    "Travel": (
+        "Flights and Airports",
+        "Ground and Water Transport",
+        "Hosts and Hospitality Operations",
+        "Hotels and Stays",
+        "Tours Activities and Attractions",
+        "Trip Planning and Destination Guides",
+        "Visas eSIMs and Travel Essentials",
+    ),
 }
 # The names that carry marker "A": the directory feed's `anthropic` tier, plus the
 # five Anthropic-authored extensions (github.com/anthropics and claude.com/plugins/imessage)

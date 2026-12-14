@@ -23,7 +23,7 @@ Entries live in `data/connectors.json`. `README.md`, the pages under `categories
 }
 ```
 
-`subcategory` is required in the five categories that have subcategories (Data and Analytics, Finance and Trading, Lifestyle and Local, Marketing and Sales, Productivity) and must be one of the headings on that category's page. Leave it out everywhere else.
+`subcategory` is required in the six categories that have subcategories (Data and Analytics, Finance and Trading, Lifestyle and Local, Marketing and Sales, Productivity, Travel) and must be one of the headings on that category's page. Leave it out everywhere else.
 
 Then run:
 
