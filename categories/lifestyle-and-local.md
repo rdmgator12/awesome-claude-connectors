@@ -2,7 +2,7 @@
 
 # Lifestyle and Local
 
-[All categories](../README.md#categories) · 1,505 connectors · Last updated December 8, 2026 · [Star the list](https://github.com/rdmgator12/awesome-claude-connectors) if it helped
+[All categories](../README.md#categories) · 2,273 connectors · Last updated December 14, 2026 · [Star the list](https://github.com/rdmgator12/awesome-claude-connectors) if it helped
 
 Connectors marked **`A`** are built and maintained by Anthropic; **`C`** marks the in-app catalog's Community badge (third-party built, not vetted like web-directory entries). Methodology and the held-entry policy are in the [README](../README.md) and [CONTRIBUTING.md](../CONTRIBUTING.md).
 
@@ -10,10 +10,10 @@ This category is split by subcategory, one page each.
 
 | Subcategory                                                                                       | Connectors |
 | ------------------------------------------------------------------------------------------------- | ---------- |
-| [Cars and Mobility](lifestyle-and-local.cars-and-mobility.md)                                     | 94         |
-| [Fitness Sports and Outdoors](lifestyle-and-local.fitness-sports-and-outdoors.md)                 | 272        |
-| [Food Groceries and Restaurants](lifestyle-and-local.food-groceries-and-restaurants.md)           | 234        |
-| [Hobbies Culture and Everyday Life](lifestyle-and-local.hobbies-culture-and-everyday-life.md)     | 216        |
-| [Home Pets and Local Services](lifestyle-and-local.home-pets-and-local-services.md)               | 225        |
-| [Real Estate and Housing](lifestyle-and-local.real-estate-and-housing.md)                         | 129        |
-| [Shopping Deals and Price Comparison](lifestyle-and-local.shopping-deals-and-price-comparison.md) | 335        |
+| [Cars and Mobility](lifestyle-and-local.cars-and-mobility.md)                                     | 143        |
+| [Fitness Sports and Outdoors](lifestyle-and-local.fitness-sports-and-outdoors.md)                 | 429        |
+| [Food Groceries and Restaurants](lifestyle-and-local.food-groceries-and-restaurants.md)           | 344        |
+| [Hobbies Culture and Everyday Life](lifestyle-and-local.hobbies-culture-and-everyday-life.md)     | 326        |
+| [Home Pets and Local Services](lifestyle-and-local.home-pets-and-local-services.md)               | 354        |
+| [Real Estate and Housing](lifestyle-and-local.real-estate-and-housing.md)                         | 226        |
+| [Shopping Deals and Price Comparison](lifestyle-and-local.shopping-deals-and-price-comparison.md) | 451        |
