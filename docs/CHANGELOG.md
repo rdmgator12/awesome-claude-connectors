@@ -2,6 +2,18 @@
 
 Counting convention: **listed** = entries in category sections; **held** = rows in Held for Verification; **tracked** = listed + held. Sweep deltas are stated as the net change in listed entries; gross additions are called out separately where they differ (renames and variant merges make a naive name-diff overcount).
 
+## 2026-12-14 — Travel split into seven subcategory pages (20,875 listed; held 395, unchanged)
+
+Every Travel entry now carries one of the seven headings added in the change below, so Travel is written as an index page plus one page per subcategory, like the five categories split before it. No entry text changed and no entry moved category. The site feed carries the subcategories in `site-data/index.json` and on each row of `site-data/categories/travel.json`.
+
+**Travel** (856): Trip Planning and Destination Guides 253, Hotels and Stays 147, Ground and Water Transport 142, Tours Activities and Attractions 97, Flights and Airports 81, Visas eSIMs and Travel Essentials 70, Hosts and Hospitality Operations 66.
+
+**Method.** As on 2026-11-22: every entry was sorted from its description, use case and tool names (from the 2026-12-14 directory feed capture) against a written rubric, in 7 interleaved batches of 122 or 123, by `claude-opus-5-5`. The sorter marked 54 entries (6.3%) as a poor fit for the nearest heading; they are scattered (pilot and preflight tools, parking and EV charging, marine weather and sailing, maps and geocoding), with no cluster large enough for an eighth heading. The assignments were cross-checked against keywords: 596 entries hit a keyword of their own heading, and the 92 that hit exactly one other heading's keywords and none of their own were each read, with no change (car hire at airports is transport, a hotel's property system is hospitality operations, a hotel pool day pass is an activity). A seeded sample of 40 more was read, also with no change. They were not checked by a person one by one.
+
+**Listed for review, not moved.** Six entries read as belonging to Lifestyle and Local: millio, Boating.Systems, Way, Holla, Easy Meets App and HalalTrip.
+
+Page sizes after the change: the Travel index 1,584 bytes and its largest subcategory page, Trip Planning and Destination Guides, 114,295 bytes, down from 384,394 bytes for the whole category. The largest page on the list is now Legal at 347,277 bytes.
+
 ## 2026-12-14 — Travel subcategory headings (20,875 listed; held 395, unchanged)
 
 Travel gets seven subcategory headings in `SUBCATEGORIES` (`scripts/generate_readme.py`): Flights and Airports, Ground and Water Transport, Hosts and Hospitality Operations, Hotels and Stays, Tours Activities and Attractions, Trip Planning and Destination Guides, and Visas eSIMs and Travel Essentials. CONTRIBUTING and the pull request template now name Travel among the six categories with subcategories.
