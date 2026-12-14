@@ -176581,6 +176581,100 @@
       "description": "Searches new-construction and resale homes across Southern California and the Bay Area by city, budget, bedrooms, property type, school district, model homes, final-opportunity homes or lot number, returning listing pages with walkthrough video, price, estimated monthly payment and builder incentives, and generates a video tour script.",
       "use_case": "Searching new-construction homes in a school district within a budget, checking model-home status and builder incentives.",
       "subcategory": "Real Estate and Housing"
+    },
+    {
+      "name": "Gülenler Altın",
+      "url": "https://gulenleraltin.com",
+      "marker": "C",
+      "category": "Lifestyle and Local",
+      "description": "Searches a Turkish gold jewelry catalog by product name, gold carat, size, ready stock and budget in TL, shows weight, size, price, transfer and installment options and estimated delivery date, and lists current campaigns and their conditions.",
+      "use_case": "Finding in-stock 22 carat Ajda bracelets under a TL budget, then checking the first model's weight, transfer price and shipping date.",
+      "subcategory": "Shopping Deals and Price Comparison"
+    },
+    {
+      "name": "Grünerator",
+      "url": "https://gruenerator.eu",
+      "marker": "C",
+      "category": "Government and Nonprofit",
+      "description": "Searches German and Austrian Green party programmes, state party resolutions, the KommunalWiki, Böll Foundation texts and parliamentary documents with citable sources, and creates and edits documents, notebooks, boards, nuudel polls and websites, confirming before deleting, sharing, publishing, posting or submitting, with tools and answers in German.",
+      "use_case": "Looking up what state resolutions say on a topic with sources, drafting a document, creating a nuudel poll."
+    },
+    {
+      "name": "TipTalk",
+      "url": "https://tipstalks.com",
+      "marker": "C",
+      "category": "Design and Creative",
+      "description": "Converts a 2D floor plan in PDF, PNG or JPG into an editable 3D/BIM model, reads each room's floor area level by level, exports the model to IFC or the floor plan to DXF on the Pro and Max plans, reviews a project before quoting for new build or renovation, load-bearing walls, door types and works lots, and lists projects, in English and French.",
+      "use_case": "Converting an architect's floor plan into a 3D model, reading every room's area, exporting IFC for Revit."
+    },
+    {
+      "name": "ParcelHeaven",
+      "url": "https://parcelsheaven.com",
+      "marker": "C",
+      "category": "Productivity",
+      "description": "Checks a parcel's latest status, carrier scans and delivery estimate from a tracking number when the carrier provides one, and searches the carrier directory by name, ID or country.",
+      "use_case": "Checking where a parcel is from its tracking number, looking up a carrier by country.",
+      "subcategory": "Small Business and Field Operations"
+    },
+    {
+      "name": "Yapı Arenası",
+      "url": "https://yapiarenasi.com",
+      "marker": "C",
+      "category": "Lifestyle and Local",
+      "description": "Searches published services of construction-sector providers in Türkiye such as designers, contractors and material suppliers by category, service, province and free text, browses the service taxonomy, opens a service with its description, service area and reviewed documents, and prepares a quote request draft that the user sends after signing in on the site.",
+      "use_case": "Searching for contractors in a province, opening a service to see its reviewed documents, drafting a quote request to review and send.",
+      "subcategory": "Home Pets and Local Services"
+    },
+    {
+      "name": "Meeting Notes AI",
+      "url": "https://meetingnoteai.com",
+      "marker": "C",
+      "category": "Productivity",
+      "description": "Lists and searches recorded meetings, reads reports with summary, decisions, open points and action items in any language, reads speaker-labelled transcripts, generates reports from a template or instructions, marks action items done, and answers questions across meetings with sourced quotes.",
+      "use_case": "Asking what was decided about the budget across meetings, translating a meeting report into another language, marking action items done.",
+      "subcategory": "Meetings and Transcription"
+    },
+    {
+      "name": "Swiss Kosher",
+      "url": "https://swiss-koscher.ch",
+      "marker": "C",
+      "category": "Lifestyle and Local",
+      "description": "Checks whether Swiss products are kosher by name, brand, retailer or barcode, returns the status such as parve, dairy or meat with notes, checks whole shopping lists, and after sign-in reports listing problems and reviews past reports, with results in English, German and French.",
+      "use_case": "Checking a shopping list for kosher status, looking up a product by its barcode.",
+      "subcategory": "Food Groceries and Restaurants"
+    },
+    {
+      "name": "WeValue AI",
+      "url": "https://www.wevalueuae.ae",
+      "marker": "C",
+      "category": "Lifestyle and Local",
+      "description": "Returns an indicative market value for a UAE property from its area or building, type (apartment, studio, villa, townhouse, penthouse, office, land or hotel) and size, with a low to high range, price per square foot, market signals such as demand, risk and gross yield, a 12-month outlook and recent comparable sales.",
+      "use_case": "Getting an indicative value and price per square foot for an apartment in a building, checking recent comparable sales.",
+      "subcategory": "Real Estate and Housing"
+    },
+    {
+      "name": "FRCEM Mentor",
+      "url": "https://www.frcementor.com",
+      "marker": "C",
+      "category": "Education",
+      "description": "Serves free sample FRCEM Final single-best-answer practice questions for emergency medicine, mapped to the RCEM curriculum, then marks the answer with an explanation and UK guideline references from NICE, RCEM and Resuscitation Council UK.",
+      "use_case": "Practising a resuscitation question one at a time, getting each answer marked with its explanation and guideline references."
+    },
+    {
+      "name": "CreonOS",
+      "url": "https://www.creonai.io/connect",
+      "marker": "C",
+      "category": "CMS and Web Building",
+      "description": "Builds websites from a plain description, edits them, follows or cancels a build, shows a page on a phone, publishes or takes a site down, connects a web address, scores any public page out of 100 with what to fix, and reads enquiries sent through the sites, with build, publish and daily credit limits chosen at connection.",
+      "use_case": "Building a website for a barber shop, checking an existing page's score out of 100, reading enquiries."
+    },
+    {
+      "name": "Statsprøven",
+      "url": "https://statsproven.no",
+      "marker": "C",
+      "category": "Education",
+      "description": "Answers questions on the Norwegian citizenship and social studies test syllabus from study material with source links, serves practice questions one at a time with server-checked answers saved to progress, runs full mock exams graded by the server, and reads progress to suggest what to practise.",
+      "use_case": "Practising questions one at a time, taking a full mock exam, asking what to practise next."
     }
   ],
   "held": [

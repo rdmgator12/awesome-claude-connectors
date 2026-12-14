@@ -2,6 +2,17 @@
 
 Counting convention: **listed** = entries in category sections; **held** = rows in Held for Verification; **tracked** = listed + held. Sweep deltas are stated as the net change in listed entries; gross additions are called out separately where they differ (renames and variant merges make a naive name-diff overcount).
 
+## 2026-12-14 — verify 11 near-miss domains in `name_url_check.py`, list their entries, and a naming line (20,864 → 20,875 listed; held 395, unchanged)
+
+Maintainer follow-up to the tenth sweep below, which left these 11 out. `name_url_check.py` fails on a listed name and domain that sit one or two characters apart until a `VERIFIED` record exists, and it also fails on a record with no listed entry, so the records and the entries land together, as the eight did on 2026-12-08.
+
+**Listed (11), each with its record.** **FRCEM Mentor** (`frcementor.com`, the domain shares one `m`), **Grünerator** (`gruenerator.eu`, `ü` as `ue`), **Gülenler Altın** (`gulenleraltin.com`, Turkish `ü` and `ı`), **Meeting Notes AI** (`meetingnoteai.com`, drops an `s`), **ParcelHeaven** (`parcelsheaven.com`, adds an `s`), **Statsprøven** (`statsproven.no`, `ø` as `o`), **Swiss Kosher** (`swiss-koscher.ch`, the site and domain use the German spelling), **CreonOS** (`creonai.io/connect`, CreonAI is the vendor), **TipTalk** (`tipstalks.com`, adds an `s` to each word), **WeValue AI** (`wevalueuae.ae`, adds `uae`) and **Yapı Arenası** (`yapiarenasi.com`, Turkish `ı`). All 11 carry `C`. Categories: Education 2, Lifestyle and Local 4, Productivity 2, and one each in CMS and Web Building, Design and Creative, and Government and Nonprofit.
+
+**Checked against.** Every one of the 11 pages was fetched again on 2026-12-14: each returned HTTP 200 on the listed host, and its `<title>` or `og:site_name` names the product (the title is quoted in each record). Entry text is the sweep's, drafted from the catalog record (`claude-sonnet-5-5`) and reviewed by a second model (`claude-opus-5-5`: 9 passed, 2 took a minor correction). The sweep's third-model second read had not covered these 11, because they were set aside before it ran, so its two checks (each action has a tool, the catalog's country is kept) were applied here by a third model (`claude-mythos-5-2`) against each record's tool names and description: 0 corrections.
+
+**Naming.** CONTRIBUTING's Naming section now states the `Name (domain)` form the tenth sweep used for four entries whose catalog author field only repeats the product's name. No script change: `feed_diff.py` has matched that form since the matcher change below.
+
+**Checked.** `generate_readme.py --selftest` and `--check`, `export_site_data.py --check` and `--selftest`, `name_url_check.py --selftest` (`44` verified pairs, `0` unverified, `0` stale), `feed_diff.py --selftest`, `awesome-lint` and `bash scripts/lint_category_pages.sh` (`71` pages, `0` errors) all pass. `data/changes.json` records `11 added, 0 removed, 0 renamed`, dated `2026-12-14`.
 ## 2026-12-14 — eighth Splice: the freelancer's December close (20,864 listed and 395 held, unchanged)
 
 A new Splice in the README tip and in `docs/stacks/`. The tip had shown the 2026-11-22 Splice since that sweep, because a new one changes `README.template.md`, which a data change does not touch. No entry changes: `data/connectors.json` and `data/changes.json` are as the sweep below left them.

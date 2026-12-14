@@ -21635,6 +21635,24 @@
           "to": "finology-student-loan-engine"
         }
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "added": [
+        "creonos",
+        "frcem-mentor",
+        "grunerator",
+        "gulenler-altın",
+        "meeting-notes-ai",
+        "parcelheaven",
+        "statsprøven",
+        "swiss-kosher",
+        "tiptalk",
+        "wevalue-ai",
+        "yapı-arenası"
+      ],
+      "removed": [],
+      "renamed": []
     }
   ]
 }
