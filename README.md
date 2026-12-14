@@ -4,9 +4,9 @@
   <img src="media/banner.svg" alt="Awesome Claude Connectors" width="800">
 </p>
 
-> A comprehensive directory of the connectors in Anthropic's [Claude Connectors catalog](https://www.anthropic.com/partners/mcp) — 20,875 MCP integrations across both catalog surfaces (the curated web directory and the in-app catalog, which additionally surfaces community-built and desktop-extension connectors), plus 395 held pending vendor verification, organized by category with descriptions and use cases.
+> A comprehensive directory of the connectors in Anthropic's [Claude Connectors catalog](https://www.anthropic.com/partners/mcp) — 20,878 MCP integrations across both catalog surfaces (the curated web directory and the in-app catalog, which additionally surfaces community-built and desktop-extension connectors), plus 395 held pending vendor verification, organized by category with descriptions and use cases.
 
-**Last updated:** December 14, 2026 | **Connectors tracked:** 20,875 listed + 395 held | **Categories:** 33
+**Last updated:** December 14, 2026 | **Connectors tracked:** 20,878 listed + 395 held | **Categories:** 33
 
 If this list saved you a search, [star it](https://github.com/rdmgator12/awesome-claude-connectors) so the next person can find it.
 
@@ -52,10 +52,10 @@ Each category has its own page; the list outgrew what GitHub will render as a si
 | [CMS and Web Building](categories/cms-and-web-building.md)                                   | 412        |
 | [Communication](categories/communication.md)                                                 | 455        |
 | [Customer Support](categories/customer-support.md)                                           | 265        |
-| [Data and Analytics](categories/data-and-analytics.md)                                       | 1,552      |
+| [Data and Analytics](categories/data-and-analytics.md)                                       | 1,553      |
 | [Design and Creative](categories/design-and-creative.md)                                     | 774        |
 | [Desktop Automation](categories/desktop-automation.md)                                       | 22         |
-| [Development Tools](categories/development-tools.md)                                         | 760        |
+| [Development Tools](categories/development-tools.md)                                         | 761        |
 | [Documents and Files](categories/documents-and-files.md)                                     | 403        |
 | [Ecommerce and Marketplace Selling](categories/ecommerce-and-marketplace-selling.md)         | 489        |
 | [Education](categories/education.md)                                                         | 517        |
@@ -69,7 +69,7 @@ Each category has its own page; the list outgrew what GitHub will render as a si
 | [Market Data and Investment Research](categories/market-data-and-investment-research.md)     | 453        |
 | [Marketing and Sales](categories/marketing-and-sales.md)                                     | 1,863      |
 | [Observability and Monitoring](categories/observability-and-monitoring.md)                   | 179        |
-| [Productivity](categories/productivity.md)                                                   | 2,094      |
+| [Productivity](categories/productivity.md)                                                   | 2,095      |
 | [Project Management](categories/project-management.md)                                       | 480        |
 | [Research and Academic](categories/research-and-academic.md)                                 | 259        |
 | [SAP](categories/sap.md)                                                                     | 8          |
