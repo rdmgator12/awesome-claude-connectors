@@ -106,6 +106,28 @@ VERIFIED = {
         "site title is 'Usta bul: tesisat, elektrik, kombi, çilingir · UstaYakın'; the domain transliterates Turkish 'ı' to 'i' (verified 2026-12-08)",
     ("Wärmepumpen-Vorcheck", "waermepumpen-vorcheck.de"):
         "site title is 'Wärmepumpen-Check kostenlos: ca. 1 Minute, ohne Anmeldung'; the domain transliterates German 'ä' as 'ae' (verified 2026-12-08)",
+    ("FRCEM Mentor", "www.frcementor.com"):
+        "site title is 'FRCEM Final SBA Question Bank & Coaching | FRCEM Mentor'; the domain shares one 'm' between 'FRCEM' and 'Mentor' (verified 2026-12-14)",
+    ("Grünerator", "gruenerator.eu"):
+        "site title is 'Grünerator - Grüne KI'; the domain transliterates German 'ü' as 'ue' (verified 2026-12-14)",
+    ("Gülenler Altın", "gulenleraltin.com"):
+        "site title is 'Altın Takı Modelleri | Gülenler Altın'; the domain transliterates Turkish 'ü' and 'ı' (verified 2026-12-14)",
+    ("Meeting Notes AI", "meetingnoteai.com"):
+        "site title is 'AI Meeting Notes & Transcription | Meeting Notes AI'; the domain drops the 's' of 'Notes' (verified 2026-12-14)",
+    ("ParcelHeaven", "parcelsheaven.com"):
+        "site title is 'Free Parcel Tracking by Tracking Number | ParcelHeaven'; the domain adds an 's' after 'parcel' (verified 2026-12-14)",
+    ("Statsprøven", "statsproven.no"):
+        "site title is 'Statsprøven: statsborgerprøven og samfunnskunnskapsprøven'; the domain transliterates Norwegian 'ø' as 'o' (verified 2026-12-14)",
+    ("Swiss Kosher", "swiss-koscher.ch"):
+        "site title is 'Swiss Koscher — the Swiss kosher list and kosher scanner app'; the catalog name is the English spelling, the site and its domain use the German 'Koscher' (verified 2026-12-14)",
+    ("CreonOS", "www.creonai.io"):
+        "product page creonai.io/connect is titled 'Use CreonOS in Claude, ChatGPT and Cursor'; CreonAI is the vendor (verified 2026-12-14)",
+    ("TipTalk", "tipstalks.com"):
+        "site title is 'TipTalk · Votre plan 2D devient un modèle BIM éditable'; the domain adds an 's' to each word (verified 2026-12-14)",
+    ("WeValue AI", "www.wevalueuae.ae"):
+        "site title is 'WeValue App — AI Property Valuation Assistant'; the domain adds 'uae' and 'AI' is a descriptor (verified 2026-12-14)",
+    ("Yapı Arenası", "yapiarenasi.com"):
+        "site title is 'YapiArenasi.com — Yapı İhtiyaçlarının Buluşma Noktası | Yapı Arenası'; the domain transliterates Turkish 'ı' to 'i' (verified 2026-12-14)",
 
 }
 
