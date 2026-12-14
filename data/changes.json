@@ -21653,6 +21653,16 @@
       ],
       "removed": [],
       "renamed": []
+    },
+    {
+      "date": "2026-12-14",
+      "added": [
+        "dr-dynamics-f-o-data-reference",
+        "fleetwire",
+        "katalis"
+      ],
+      "removed": [],
+      "renamed": []
     }
   ]
 }

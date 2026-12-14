@@ -2,6 +2,15 @@
 
 Counting convention: **listed** = entries in category sections; **held** = rows in Held for Verification; **tracked** = listed + held. Sweep deltas are stated as the net change in listed entries; gross additions are called out separately where they differ (renames and variant merges make a naive name-diff overcount).
 
+## 2026-12-14 — three maintainer adds: Dr Dynamics F&O Data Reference, Fleetwire and Katalis (20,875 → 20,878 listed; held 395, unchanged)
+
+Three connectors the tenth sweep left out on a naming question, listed on the maintainer's decision of 2026-12-14.
+
+- **Dr Dynamics F&O Data Reference** (Development Tools): left out because a commit hook read the name as a person's title and surname; the hook now clears the exact string. Listed at the reference's own page, `drdynamics.co.uk/reference`.
+- **Fleetwire** (Productivity, Small Business and Field Operations) and **Katalis** (Data and Analytics, Company and Market Intelligence): the catalog names each by a web address (`https://api.fleetwire.io/mcp`, `www.meetkatalis.com`), so each is listed under the catalog's author name, as PageHub and Bansaj already are. Katalis is listed at `meetkatalis.com/apis`, the page that names its company-check API; the vendor's home page describes a different product.
+
+**Checked.** Each page was fetched on 2026-12-14: HTTP 200, and its title names the product ("D365 F&O Data Reference: entities, tables and fields", "Rental Booking Software for Independent Operators - Fleetwire", "The APIs — Katalis Developer Platform"). Entry text was drafted from each catalog record by `claude-opus-5-5` and read against the record by `claude-sonnet-5-5`: one passed, two took a minor correction (Fleetwire keeps the record's "and more" and states its one write, Katalis names the CQC rating its use case relies on). `name_url_check.py` needs no record for any of the three. `generate_readme --selftest` and `--check`, `export_site_data --check` and `--selftest`, `name_url_check --selftest`, `feed_diff --selftest`, `awesome-lint`, `lint_category_pages.sh`.
+
 ## 2026-12-14 — Travel split into seven subcategory pages (20,875 listed; held 395, unchanged)
 
 Every Travel entry now carries one of the seven headings added in the change below, so Travel is written as an index page plus one page per subcategory, like the five categories split before it. No entry text changed and no entry moved category. The site feed carries the subcategories in `site-data/index.json` and on each row of `site-data/categories/travel.json`.

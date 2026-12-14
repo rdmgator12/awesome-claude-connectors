@@ -177531,6 +177531,32 @@
       "category": "Education",
       "description": "Answers questions on the Norwegian citizenship and social studies test syllabus from study material with source links, serves practice questions one at a time with server-checked answers saved to progress, runs full mock exams graded by the server, and reads progress to suggest what to practise.",
       "use_case": "Practising questions one at a time, taking a full mock exam, asking what to practise next."
+    },
+    {
+      "name": "Dr Dynamics F&O Data Reference",
+      "url": "https://www.drdynamics.co.uk/reference",
+      "marker": "C",
+      "category": "Development Tools",
+      "description": "Searches standard Microsoft Dynamics 365 Finance and Operations metadata from version 10.0.49 for entities, tables, fields and enums, returning a table's fields and keys, a data entity's sources and field-to-table lineage, an enum's values and the entity that loads a table, read-only and for standard objects only.",
+      "use_case": "Checking the real field names on a table before writing SQL, finding which data entity loads a table for a data migration, looking up an enum's integer values for a mapping rule."
+    },
+    {
+      "name": "Fleetwire",
+      "url": "https://fleetwire.io",
+      "marker": "C",
+      "category": "Productivity",
+      "description": "Reads a rental business's Fleetwire account for cars, trailers, RVs, boats and more, covering today's pickups, returns, overdue trips and balances due, bookings and renters, vehicles free for a date range, trip quotes with a checkout link, and revenue, booked days and utilization per vehicle by month, changing nothing except sending Fleetwire a report when a result looks wrong.",
+      "use_case": "Checking today's pickups, returns and overdue trips, quoting a trailer trip and getting the checkout link for the renter, comparing revenue and utilization per vehicle by month.",
+      "subcategory": "Small Business and Field Operations"
+    },
+    {
+      "name": "Katalis",
+      "url": "https://meetkatalis.com/apis",
+      "marker": "C",
+      "category": "Data and Analytics",
+      "description": "Checks a UK registered company by number or name against the official record, covering filed accounts, secured borrowing, ownership, distress signals, payment practices and the PPN 018 tests, public contracts won, gender pay gap, deadlines, late-payment interest, the SRA, charity, HMRC anti-money-laundering and visa sponsor registers, and CQC registration and rating, one company at a time.",
+      "use_case": "Checking whether a large company's supplier payments pass the PPN 018 tests for a public-sector bid, confirming a care provider's CQC rating, working out late-payment interest on an invoice.",
+      "subcategory": "Company and Market Intelligence"
     }
   ],
   "held": [
