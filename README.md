@@ -4,9 +4,9 @@
   <img src="media/banner.svg" alt="Awesome Claude Connectors" width="800">
 </p>
 
-> A comprehensive directory of the connectors in Anthropic's [Claude Connectors catalog](https://www.anthropic.com/partners/mcp) — 20,878 MCP integrations across both catalog surfaces (the curated web directory and the in-app catalog, which additionally surfaces community-built and desktop-extension connectors), plus 395 held pending vendor verification, organized by category with descriptions and use cases.
+> A comprehensive directory of the connectors in Anthropic's [Claude Connectors catalog](https://www.anthropic.com/partners/mcp) — 20,879 MCP integrations across both catalog surfaces (the curated web directory and the in-app catalog, which additionally surfaces community-built and desktop-extension connectors), plus 395 held pending vendor verification, organized by category with descriptions and use cases.
 
-**Last updated:** December 14, 2026 | **Connectors tracked:** 20,878 listed + 395 held | **Categories:** 33
+**Last updated:** December 14, 2026 | **Connectors tracked:** 20,879 listed + 395 held | **Categories:** 33
 
 If this list saved you a search, [star it](https://github.com/rdmgator12/awesome-claude-connectors) so the next person can find it.
 
@@ -75,7 +75,7 @@ Each category has its own page; the list outgrew what GitHub will render as a si
 | [SAP](categories/sap.md)                                                                     | 8          |
 | [Security](categories/security.md)                                                           | 366        |
 | [SEO and Web](categories/seo-and-web.md)                                                     | 515        |
-| [Social Media and Influencer Marketing](categories/social-media-and-influencer-marketing.md) | 630        |
+| [Social Media and Influencer Marketing](categories/social-media-and-influencer-marketing.md) | 631        |
 | [Ticketing and Events](categories/ticketing-and-events.md)                                   | 236        |
 | [Travel](categories/travel.md)                                                               | 856        |
 
