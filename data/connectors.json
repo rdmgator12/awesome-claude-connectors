@@ -165461,12 +165461,12 @@
     },
     {
       "name": "AdsRanger",
-      "url": "https://adsranger.com",
+      "url": "https://adsranger.com/en/ai-connector",
       "marker": "C",
       "category": "Marketing and Sales",
-      "description": "Reads verified campaign spend, ROAS, CPA and anomalies across scoped clients, tracks WhatsApp and phone-call lead funnels from click to booked appointment, separates gross COD orders from net delivered revenue and return rates, and saves weekly reports and ad copy drafts or submits budget proposals within plus or minus 20% for human approval.",
-      "use_case": "Tracking how WhatsApp leads become booked appointments, comparing gross COD orders with net delivered revenue, saving a weekly report in Arabic.",
-      "subcategory": "Marketing Analytics and Consumer Insights"
+      "description": "Reads each client's Google Ads spend, results, cost per result, ROAS and CTR with the source and data date, ranks alerts, tired creatives, wasted search terms and tracking gaps by money at risk, checks CPA targets, Arabic ad copy, cash-on-delivery profit and WhatsApp lead leakage, and suggests pauses or budget changes of up to 20% for a person to approve.",
+      "use_case": "Asking for last week's results for a client and the one thing to fix first, checking whether a CPA target is realistic, reviewing Gulf-dialect Ramadan ad copy.",
+      "subcategory": "Advertising and Paid Media"
     },
     {
       "name": "Propaganda",
