@@ -2,6 +2,23 @@
 
 Counting convention: **listed** = entries in category sections; **held** = rows in Held for Verification; **tracked** = listed + held. Sweep deltas are stated as the net change in listed entries; gross additions are called out separately where they differ (renames and variant merges make a naive name-diff overcount).
 
+## 2026-12-17 — link check #110 triage: 16 moved to Held, 1 re-pointed (20,878 → 20,862 listed; held 395 → 411)
+
+Data-only update (no script, workflow or template changes). Catalog capture date stays `2026-12-14`; `last_updated` moves to `December 17, 2026`.
+
+Link check [#110](https://github.com/rdmgator12/awesome-claude-connectors/issues/110) flagged 76 URLs (64 errors, 12 timeouts). 19 of them were also in [#88](https://github.com/rdmgator12/awesome-claude-connectors/issues/88), which makes this their second weekly strike. All 76 were fetched directly on 2026-12-17.
+
+- **16 moved to Held** (second strike, and no page from the catalog record could be read on 2026-12-17):
+  - **6 answered with an error again:** **Call Me** (`503`, "Service Suspended"), **AsOf** (`402`, deployment disabled), **QuasarUI MCP** (`451`, "blocked for legal reasons"), **NestCash Intel** (`404`, "Application not found"), **ArcherAI** (`404`; the vendor's home page names a different product) and **FlitIQ — FMCSA Carrier Intelligence** (GitHub repository `404`).
+  - **10 could not be reached:** the six `*.rowhousesoftware.com` entries (**Cutline**, **Storyledger**, **Puzzle Column**, **Penny Packet**, **Log Mender**, **Kind Reply**; the vendor's home page loads and names none of them), **mildboard**, **Answa**, **Apricot** and **Tangerine Index**.
+- **1 re-pointed:** **Image Annotate**, from `image-annotate-mcp.vercel.app` (`402` in #88, `404` "deployment could not be found" in #110 and on 2026-12-17) to the documentation page in its catalog record, `https://hughqlee.com/mcp/annotate/` (`200`, title "Image Annotate · 이미지 주석").
+- **2 second-strike URLs kept listed:** `tomescout.com` and `era.app/context` returned `200` on 2026-12-17.
+- **57 first-week errors** wait for the next weekly check (2026-12-21). 25 of them returned `200` on 2026-12-17 (status only; the pages were not read) and 32 still failed. Of the 12 timeouts, 8 returned `200`.
+
+**Limits of the 2026-12-17 fetch.** It ran from a network whose resolver does not answer for some domains, so for the ten "could not be reached" entries it adds little on its own: they rest on the two runner results and the 2026-12-08 direct fetch (which found the six Rowhouse subdomains `NXDOMAIN`). A fetch service was tried as a second read and set aside, because it returned stored copies of five sites that answered with errors directly the same day; its two outright failures (Apricot, Tangerine Index) are noted in those entries. All 16 are still in the directory feed (read 2026-12-17, 23,592 servers), so they are held, not removed.
+
+**Checked.** `generate_readme --selftest` and `--check`, `export_site_data --check` and `--selftest`, `name_url_check --selftest`, `feed_diff --selftest`, `awesome-lint` and `lint_category_pages.sh`: all exit 0. `data/changes.json` records 0 added, 16 removed, 0 renamed, dated `2026-12-17`.
+
 ## 2026-12-14 — CONTRIBUTING: one kind of connector stays off the list on purpose (20,878 listed; held 395, unchanged)
 
 CONTRIBUTING's Guidelines now say that a directory connector whose main job is selling tobacco or nicotine products stays off the list, and that the maintainer reviews each case. The list calls itself a directory of every connector in the catalog, so the exclusion is stated rather than silent. Two catalog connectors are left out under it so far: a Swiss vape shop's catalogue (since 2026-11-25) and a US premium cigar retailer (2026-12-14). Connectors about alcohol, betting odds or cannabis licensing are listed as before. No entry changes.

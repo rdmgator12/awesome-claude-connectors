@@ -21666,6 +21666,29 @@
     },
     {
       "date": "2026-12-17",
+      "added": [],
+      "removed": [
+        "answa",
+        "apricot",
+        "archerai",
+        "asof",
+        "call-me",
+        "cutline",
+        "flitiq-fmcsa-carrier-intelligence",
+        "kind-reply",
+        "log-mender",
+        "mildboard",
+        "nestcash-intel",
+        "penny-packet",
+        "puzzle-column",
+        "quasarui-mcp",
+        "storyledger",
+        "tangerine-index"
+      ],
+      "renamed": []
+    },
+    {
+      "date": "2026-12-17",
       "added": [
         "rebrandos"
       ],
