@@ -177421,6 +177421,14 @@
       "description": "Checks a UK registered company by number or name against the official record, covering filed accounts, secured borrowing, ownership, distress signals, payment practices and the PPN 018 tests, public contracts won, gender pay gap, deadlines, late-payment interest, the SRA, charity, HMRC anti-money-laundering and visa sponsor registers, and CQC registration and rating, one company at a time.",
       "use_case": "Checking whether a large company's supplier payments pass the PPN 018 tests for a public-sector bid, confirming a care provider's CQC rating, working out late-payment interest on an invoice.",
       "subcategory": "Company and Market Intelligence"
+    },
+    {
+      "name": "ReBrandOS",
+      "url": "https://www.rebrandos.com",
+      "marker": "C",
+      "category": "Social Media and Influencer Marketing",
+      "description": "Reads a client's brand book, checks and saves drafts against its rules, renders carousel slides on the brand's template, sends drafts to the client as a review link, schedules posts after approval of the exact plan, and reads post results.",
+      "use_case": "Turning meeting notes into a carousel for one agency client, reading the comments that client left on a draft, moving an approved post to Thursday morning."
     }
   ],
   "held": [
