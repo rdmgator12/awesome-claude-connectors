@@ -1,6 +1,6 @@
 {
   "meta": {
-    "last_updated": "December 14, 2026",
+    "last_updated": "December 17, 2026",
     "capture_date": "2026-12-14",
     "render": {
       "category_counts": true,
@@ -18962,14 +18962,6 @@
       "use_case": "Checking how much food was rescued this week, reviewing recent activity at a partner site, pulling rescue figures for a grant report."
     },
     {
-      "name": "Call Me",
-      "url": "https://getcallme.app",
-      "marker": "C",
-      "category": "Communication",
-      "description": "Places a phone call to a verified number when a task finishes or stalls, reads the update aloud, and captures the spoken reply.",
-      "use_case": "Getting a call when a long research run finishes, answering a blocking question by voice while away from the desk, retrieving the transcript of that call afterward."
-    },
-    {
       "name": "Hiveflow",
       "url": "https://hiveflow.ai",
       "marker": "C",
@@ -22729,14 +22721,6 @@
       "category": "Automation and Integration",
       "description": "Searches logistics reference data, tracks shipments, reviews quotes and pricing, requests rates, and creates freight bookings.",
       "use_case": "Checking where an ocean shipment is, requesting a rate for a new lane, booking freight for a purchase order."
-    },
-    {
-      "name": "FlitIQ — FMCSA Carrier Intelligence",
-      "url": "https://github.com/smartlink-basics/flitiq-mcp",
-      "marker": null,
-      "category": "Automation and Integration",
-      "description": "Looks up US motor carriers with CSA safety scores, insurance details, inspections, crashes, and operating authority, and saves carriers to a pipeline.",
-      "use_case": "Vetting a carrier before booking a load, verifying cargo insurance coverage, reviewing recent crashes and inspections."
     },
     {
       "name": "FluoTest",
@@ -42639,15 +42623,6 @@
       "subcategory": "Tasks Planning and Habits"
     },
     {
-      "name": "Apricot",
-      "url": "https://www.apricot.so",
-      "marker": "C",
-      "category": "Productivity",
-      "description": "Creates and manages shared task lists, note lists and forms, adds, updates and deletes to-dos with dates, reminders and assignees, comments on items, emails assignees and shares lists with members.",
-      "use_case": "Adding weekend chores to the household list, checking what is due this week, emailing assignees about overdue items.",
-      "subcategory": "Tasks Planning and Habits"
-    },
-    {
       "name": "SuperMailbox",
       "url": "https://supermailbox.app",
       "marker": "C",
@@ -44702,15 +44677,6 @@
       "description": "Returns ecommerce store analytics, revenue leak findings with estimated cost, paid campaign spend and waste, traffic sources, top pages, heatmap summaries, sessions and weekly reports.",
       "use_case": "Finding where checkout revenue is leaking, identifying campaigns wasting spend, explaining why a landing page underperforms.",
       "subcategory": "Commerce and Revenue Analytics"
-    },
-    {
-      "name": "Answa",
-      "url": "https://answa.net",
-      "marker": "C",
-      "category": "Lifestyle and Local",
-      "description": "Finds US shops that publish pages with Answa by name, offering, city, state or ZIP code, and reads their menus, prices, opening hours and open booking times in read-only mode.",
-      "use_case": "Finding a salon open now in a ZIP code, reading a restaurant's menu prices, checking open booking times for Saturday.",
-      "subcategory": "Home Pets and Local Services"
     },
     {
       "name": "ClaimyApp",
@@ -53667,14 +53633,6 @@
       "description": "Reads spending by category and month, transactions, balances, budgets, recurring payments and savings goals from a personal finance app for people in Sweden and the Nordics, and creates or edits savings goals on request.",
       "use_case": "Checking how much went to restaurants last month, listing subscriptions due before payday, creating a savings goal for a summer trip.",
       "subcategory": "Personal Finance and Consumer Tax"
-    },
-    {
-      "name": "QuasarUI MCP",
-      "url": "https://www.quasarui.com",
-      "marker": "C",
-      "category": "Development Tools",
-      "description": "Searches a catalog of Vue UI components for Quasar Framework by plain-language description, lists component groups and their components marked free or paid, and returns full single-file component source plus setup guides for Quasar CLI, Nuxt or Vite projects.",
-      "use_case": "Finding a collapsible sidebar component for a Quasar admin app, pulling a pricing table's Vue source and icon setup into a Vite project."
     },
     {
       "name": "Médicaments en France",
@@ -69769,15 +69727,6 @@
       "subcategory": "Business Banking and Spend Management"
     },
     {
-      "name": "ArcherAI",
-      "url": "https://alto-foundry.com.au/archer/ai",
-      "marker": "C",
-      "category": "Productivity",
-      "description": "Searches Archer meetings, decisions, topics and transcripts, finds open and carried-forward items, adds agenda items and live notes, creates meetings, proposes decisions and marks actions and prework done.",
-      "use_case": "Checking what was agreed about the budget at last Tuesday's board meeting, adding a hiring item to Monday's agenda.",
-      "subcategory": "Meetings and Transcription"
-    },
-    {
       "name": "altwin",
       "url": "https://altwin.xyz",
       "marker": "C",
@@ -70763,15 +70712,6 @@
       "description": "Inspects App Store and Google Play keywords with traffic, difficulty and KEI scores, finds keyword gaps and opportunities against competitors, tracks rank history and category ranks, and checks listing metadata drafts.",
       "use_case": "Finding keyword gaps against a competing language app in Germany, checking rank history for a fitness keyword since the last update.",
       "subcategory": "Marketing Analytics and Consumer Insights"
-    },
-    {
-      "name": "AsOf",
-      "url": "https://asof.is",
-      "marker": "C",
-      "category": "Data and Analytics",
-      "description": "Answers what was true about AI and tech companies on a given date from AsOf's dated, sourced claims, lists changes since a date, compares an entity across two dates and returns timelines and trends.",
-      "use_case": "Checking who led a chip company on 1 March 2024, listing what changed at an AI lab since July, comparing headcount claims between two dates.",
-      "subcategory": "Company and Market Intelligence"
     },
     {
       "name": "ASOMap",
@@ -87826,14 +87766,6 @@
       "use_case": "Publishing a photographer's portfolio page from a template, taking down an old campaign landing page."
     },
     {
-      "name": "mildboard",
-      "url": "https://mildboard.com",
-      "marker": "C",
-      "category": "Documents and Files",
-      "description": "Searches a mildboard library including text inside saved pages and PDFs, reads saved items, lists collections, and saves links, notes and quotes.",
-      "use_case": "Finding a saved article on sourdough hydration, saving a quote from a book on habits to a reading collection."
-    },
-    {
       "name": "Milemark",
       "url": "https://milemark.pages.dev",
       "marker": "C",
@@ -89022,15 +88954,6 @@
       "description": "Creates, updates, pauses and deletes dynamic NeoReader QR codes for links, cards, menus, coupons and events, lists codes and reads scan stats.",
       "use_case": "Changing where a printed flyer's QR code points after an event moved, checking how many times a menu code was scanned this week.",
       "subcategory": "Forms Slides and Workspaces"
-    },
-    {
-      "name": "NestCash Intel",
-      "url": "https://www.nestcashintel.co",
-      "marker": "C",
-      "category": "Finance and Trading",
-      "description": "Finds, ranks and compares US counties on 123 housing and economic metrics, reads county profiles, explains metrics and lists data releases.",
-      "use_case": "Ranking Texas counties by rent growth and job growth, comparing Maricopa and Pima counties for a rental purchase.",
-      "subcategory": "Private Markets Real Estate and Deal Intelligence"
     },
     {
       "name": "NestInsights",
@@ -98860,14 +98783,6 @@
       "use_case": "Requesting a hair salon appointment on Saturday, reserving a table for four tonight."
     },
     {
-      "name": "Tangerine Index",
-      "url": "https://tangerineindex.com",
-      "marker": "C",
-      "category": "Research and Academic",
-      "description": "Searches Tangerine Index products launched since ChatGPT with their Hacker News, Product Hunt, GeekNews and GitHub reactions, and lists new, trending and similar products.",
-      "use_case": "Checking whether a startup idea already exists, finding products similar to a note-taking app."
-    },
-    {
       "name": "TankoUp",
       "url": "https://tankoup.com",
       "marker": "C",
@@ -105035,15 +104950,6 @@
       "subcategory": "Shopping Deals and Price Comparison"
     },
     {
-      "name": "Kind Reply",
-      "url": "https://replies.rowhousesoftware.com",
-      "marker": "C",
-      "category": "Marketing and Sales",
-      "description": "Checks a reply to a Google review before posting for unintended promises such as a free meal or a refund, arguing with the customer, made-up names or numbers, last names and stock lines, keeps patient details out at dental, medical and vet offices, and writes a short safe reply.",
-      "use_case": "Checking a reply to a complaint about a refund before posting it, getting a short safe reply for a review of a vet office.",
-      "subcategory": "Brand Management and Content Creation"
-    },
-    {
       "name": "Umbel",
       "url": "https://umbel.me",
       "marker": "C",
@@ -105466,14 +105372,6 @@
       "use_case": "Proposing edits to a novel chapter and approving them one by one, breaking down a screenplay, resolving a comment left on a scene."
     },
     {
-      "name": "Puzzle Column",
-      "url": "https://column.rowhousesoftware.com",
-      "marker": "C",
-      "category": "Entertainment",
-      "description": "Makes mini crosswords, sudoku, word searches, word ladders, cryptograms and mazes for newsletters, local papers and websites, each with a picture, the answers, a printable PDF with answers on page 2 and a newsletter image, with the same kind, level and date always giving the same puzzle.",
-      "use_case": "Making a mini crossword and a sudoku for a newsletter issue, adding the puzzle image and printing the PDF with answers."
-    },
-    {
       "name": "Joely",
       "url": "https://joely.io",
       "marker": "C",
@@ -105577,15 +105475,6 @@
       "use_case": "Checking sales and stock levels, rewriting a product listing and adding a variant, marking an order shipped."
     },
     {
-      "name": "Log Mender",
-      "url": "https://hamlog.rowhousesoftware.com",
-      "marker": "C",
-      "category": "Lifestyle and Local",
-      "description": "Checks and merges pasted ADI or ADX amateur radio logs against the ADIF 3.1.8 tables, finding bands that do not match the frequency, old mode names, bad dates and grids and duplicate or conflicting QSOs, shows each repair before and after with its reason, leaves duplicates and conflicts to the user and returns clean ADIF for QRZ, Club Log or LoTW after TQSL signing, free up to 500 QSOs and two logs per run.",
-      "use_case": "Cleaning a log before uploading it to Club Log, merging two logs and settling the duplicate QSOs.",
-      "subcategory": "Hobbies Culture and Everyday Life"
-    },
-    {
       "name": "NexoBrokers",
       "url": "https://nexobrokers.es",
       "marker": "C",
@@ -105610,14 +105499,6 @@
       "description": "Searches a world dish catalog by name, cuisine, region, diet or ingredient for recipes, diet information and estimated nutrition per serving and allergen data, checks a dish against a diet or allergy, suggests ingredient substitutes, totals meal nutrition, and builds 1 to 7 day meal plans and grocery lists grouped by aisle, read-only.",
       "use_case": "Planning a 7-day meal plan, checking a dish against an allergy, turning the week's dishes into one grocery list by aisle.",
       "subcategory": "Food Groceries and Restaurants"
-    },
-    {
-      "name": "Storyledger",
-      "url": "https://ledger.rowhousesoftware.com",
-      "marker": "C",
-      "category": "Design and Creative",
-      "description": "Checks a chapter of a fiction series uploaded to Storyledger against its series bible and lists possible continuity slips, such as a changed eye colour, a character appearing after death or an age going backward, with both quotes and where they are, and looks up characters and the timeline, read-only.",
-      "use_case": "Checking chapter 12 for contradictions with earlier books, looking up a character's age and how they look."
     },
     {
       "name": "Hoshin Kanri",
@@ -105730,15 +105611,6 @@
       "description": "Finds fish and chip shops near a location from the chippynear.me catalog, nearest first, wherever shops are listed, with whether each is open now, reviews, reported prices against the national average and directions in Google or Apple Maps, and writes chippy tea excuses, settles chippy dilemmas and rates fish puns.",
       "use_case": "Finding the nearest chippy open now, comparing its reported prices with the national average, getting directions in Apple Maps.",
       "subcategory": "Food Groceries and Restaurants"
-    },
-    {
-      "name": "Penny Packet",
-      "url": "https://treasurer.rowhousesoftware.com",
-      "marker": "C",
-      "category": "Finance and Trading",
-      "description": "Ties a month of a bank's CSV export to the statement to the cent, shows how far off it is and where a break in the running balance points to a missing line, flags possible double payments and bank fees, and compares budget vs actual for the month and year so far, with a one page board PDF kept 30 days.",
-      "use_case": "Reconciling an HOA's bank month before a board meeting, checking a club's spending against its budget for the year so far.",
-      "subcategory": "Accounting Payroll and Financial Planning"
     },
     {
       "name": "CryptoQuant",
@@ -107434,14 +107306,6 @@
       "use_case": "Playing a short melody on the keyboard panel, checking the timing of each captured note, exporting the take as MIDI and WAV files."
     },
     {
-      "name": "Cutline",
-      "url": "https://cards.rowhousesoftware.com",
-      "marker": "C",
-      "category": "Design and Creative",
-      "description": "Lays out game cards written in the chat or pasted from a spreadsheet as print-and-play PDF sheets for US Letter or A4, with poker cards at 63 by 88 mm, crop marks, backs aligned for double-sided printing and long text shrunk to fit, returns a preview and a PDF link, and lists the card sizes available, with up to 54 cards and two templates free and token sheets on Pro.",
-      "use_case": "Turning a spreadsheet of card text for a homemade card game into an A4 print sheet with crop marks, listing the card sizes available."
-    },
-    {
       "name": "Bandplain",
       "url": "https://bandplain.ppftec.com",
       "marker": "C",
@@ -107767,7 +107631,7 @@
     },
     {
       "name": "Image Annotate",
-      "url": "https://image-annotate-mcp.vercel.app",
+      "url": "https://hughqlee.com/mcp/annotate/",
       "marker": "C",
       "category": "Design and Creative",
       "description": "Opens a screenshot annotator in the chat and places highlights, boxes, check marks, mosaics and solid redaction boxes on a pasted, dropped or picked image, by hand or on request, with undo and PNG export, in English and Korean.",
@@ -179534,6 +179398,86 @@
       "name": "Q Connector",
       "catalog_description": "Read invoices in chat and save them as draft bills, quotes, and journal entries in Qoyod accounting - with duplicate checks and your accountant's approval inside Qoyod.",
       "why_held": "mea-is.com could not be read directly (HTTP no answer) and a second read through a fetch service showed no title or heading naming the product (2026-12-14)"
+    },
+    {
+      "name": "Answa",
+      "catalog_description": "Find local shops that use Answa, and read their menus, prices, hours and open times.",
+      "why_held": "vendor site answa.net failed to connect in two weekly link checks (#88, #110) and could not be reached on direct fetches (2026-12-08, 2026-12-17)"
+    },
+    {
+      "name": "Apricot",
+      "catalog_description": "Shared to-do lists for your household or team, run by asking Claude.",
+      "why_held": "vendor site apricot.so returned HTTP 404 in #88 and failed to connect in #110, and could not be reached on direct fetches (2026-12-08, 2026-12-17) or through a fetch service (2026-12-17)"
+    },
+    {
+      "name": "ArcherAI",
+      "catalog_description": "Ask about your meetings and decisions: what was agreed, what's still open, and what to prepare. Add agenda items and propose decisions for your team.",
+      "why_held": "alto-foundry.com.au/archer/ai returned HTTP 404 (File not found) in two weekly link checks (#88, #110) and on a direct fetch, and the vendor's home page names a different product (2026-12-17)"
+    },
+    {
+      "name": "AsOf",
+      "catalog_description": "A dated, sourced record of facts about AI and tech companies. Ask what was true on any date, what changed since, and how two dates compare, with a citation on every answer.",
+      "why_held": "vendor site asof.is returned a hosting notice (Payment required, HTTP 402) in two weekly link checks (#88, #110) and on a direct fetch, and its api-docs page returned 402 (2026-12-17)"
+    },
+    {
+      "name": "Call Me",
+      "catalog_description": "Your AI calls your phone when a task's done or it's stuck — hear the update, say what's next, keep moving.",
+      "why_held": "vendor site getcallme.app returned HTTP 503 in two weekly link checks (#88, #110) and a hosting notice (Service Suspended, HTTP 503) on direct fetches of its home and connect pages (2026-12-17)"
+    },
+    {
+      "name": "Cutline",
+      "catalog_description": "Turn card text into print and play sheets. True card sizes with bleed and crop marks, as a PDF.",
+      "why_held": "cards.rowhousesoftware.com could not be reached in two weekly link checks (#88, #110) or on direct fetches (2026-12-08, 2026-12-17), and the vendor's home page does not name this product (2026-12-17)"
+    },
+    {
+      "name": "FlitIQ — FMCSA Carrier Intelligence",
+      "catalog_description": "Look up U.S. motor carriers, check CSA safety scores, verify insurance, and save carriers to your FlitIQ pipeline — all inside Claude. Requires a FlitIQ Pro or Team subscription.",
+      "why_held": "vendor repository github.com/smartlink-basics/flitiq-mcp returned HTTP 404 (Page not found) in two weekly link checks (#88, #110) and on a direct fetch (2026-12-17)"
+    },
+    {
+      "name": "Kind Reply",
+      "catalog_description": "Check a reply to a Google review before you post it.",
+      "why_held": "replies.rowhousesoftware.com could not be reached in two weekly link checks (#88, #110) or on direct fetches (2026-12-08, 2026-12-17), and the vendor's home page does not name this product (2026-12-17)"
+    },
+    {
+      "name": "Log Mender",
+      "catalog_description": "Fix and merge ADIF logs. Finds band and mode errors and duplicate QSOs, then gives clean ADIF for LoTW, QRZ or Club Log.",
+      "why_held": "hamlog.rowhousesoftware.com could not be reached in two weekly link checks (#88, #110) or on direct fetches (2026-12-08, 2026-12-17), and the vendor's home page does not name this product (2026-12-17)"
+    },
+    {
+      "name": "mildboard",
+      "catalog_description": "Search, read and save to your mildboard library of links, notes, quotes and PDFs.",
+      "why_held": "vendor site mildboard.com timed out or failed to connect in two weekly link checks (#88, #110) and could not be reached on direct fetches (2026-12-08, 2026-12-17)"
+    },
+    {
+      "name": "NestCash Intel",
+      "catalog_description": "Give Claude access to source-backed U.S. housing and economic data to compare real estate markets, identify trends, and research investment opportunities.",
+      "why_held": "vendor site nestcashintel.co returned HTTP 404 (Application not found) in two weekly link checks (#88, #110) and on a direct fetch, and its how-to-connect page returned 404 (2026-12-17)"
+    },
+    {
+      "name": "Penny Packet",
+      "catalog_description": "Treasurer's monthly report for HOAs and clubs. Ties your bank month to the cent and puts it next to the budget.",
+      "why_held": "treasurer.rowhousesoftware.com could not be reached in two weekly link checks (#88, #110) or on direct fetches (2026-12-08, 2026-12-17), and the vendor's home page does not name this product (2026-12-17)"
+    },
+    {
+      "name": "Puzzle Column",
+      "catalog_description": "Crosswords, sudoku and word searches for your newsletter or site. Each one comes with answers and a printable PDF.",
+      "why_held": "column.rowhousesoftware.com could not be reached in two weekly link checks (#88, #110) or on direct fetches (2026-12-08, 2026-12-17), and the vendor's home page does not name this product (2026-12-17)"
+    },
+    {
+      "name": "QuasarUI MCP",
+      "catalog_description": "Find Quasar Framework (Vue) UI Components and paste their source into your project. Free Components need no account",
+      "why_held": "vendor site quasarui.com returned HTTP 451 (This content has been blocked for legal reasons) in two weekly link checks (#88, #110) and on a direct fetch, and its MCP documentation page returned 451 (2026-12-17)"
+    },
+    {
+      "name": "Storyledger",
+      "catalog_description": "A continuity checker for fiction series. Ask Claude where your books contradict themselves, with the exact quotes.",
+      "why_held": "ledger.rowhousesoftware.com could not be reached in two weekly link checks (#88, #110) or on direct fetches (2026-12-08, 2026-12-17), and the vendor's home page does not name this product (2026-12-17)"
+    },
+    {
+      "name": "Tangerine Index",
+      "catalog_description": "Search 66,000+ products launched since ChatGPT, with their Hacker News, Product Hunt, GeekNews and GitHub reactions.",
+      "why_held": "vendor site tangerineindex.com failed to connect in two weekly link checks (#88, #110) and could not be reached on direct fetches (2026-12-08, 2026-12-17) or through a fetch service (2026-12-17)"
     }
   ]
 }
