@@ -2,7 +2,7 @@
 
 # Productivity
 
-[All categories](../README.md#categories) · 2,093 connectors · Last updated December 17, 2026 · [Star the list](https://github.com/rdmgator12/awesome-claude-connectors) if it helped
+[All categories](../README.md#categories) · 2,477 connectors · Last updated December 18, 2026 · [Star the list](https://github.com/rdmgator12/awesome-claude-connectors) if it helped
 
 Connectors marked **`A`** are built and maintained by Anthropic; **`C`** marks the in-app catalog's Community badge (third-party built, not vetted like web-directory entries). Methodology and the held-entry policy are in the [README](../README.md) and [CONTRIBUTING.md](../CONTRIBUTING.md).
 
@@ -10,11 +10,11 @@ This category is split by subcategory, one page each.
 
 | Subcategory                                                                                | Connectors |
 | ------------------------------------------------------------------------------------------ | ---------- |
-| [Forms Slides and Workspaces](productivity.forms-slides-and-workspaces.md)                 | 223        |
-| [Meetings and Transcription](productivity.meetings-and-transcription.md)                   | 183        |
-| [Notes and Knowledge Management](productivity.notes-and-knowledge-management.md)           | 315        |
-| [Reading and Saved Content](productivity.reading-and-saved-content.md)                     | 92         |
-| [Small Business and Field Operations](productivity.small-business-and-field-operations.md) | 693        |
-| [Tasks Planning and Habits](productivity.tasks-planning-and-habits.md)                     | 250        |
-| [Team HR and Time Tracking](productivity.team-hr-and-time-tracking.md)                     | 153        |
-| [Thinking Tools and Utilities](productivity.thinking-tools-and-utilities.md)               | 184        |
+| [Forms Slides and Workspaces](productivity.forms-slides-and-workspaces.md)                 | 245        |
+| [Meetings and Transcription](productivity.meetings-and-transcription.md)                   | 206        |
+| [Notes and Knowledge Management](productivity.notes-and-knowledge-management.md)           | 362        |
+| [Reading and Saved Content](productivity.reading-and-saved-content.md)                     | 102        |
+| [Small Business and Field Operations](productivity.small-business-and-field-operations.md) | 863        |
+| [Tasks Planning and Habits](productivity.tasks-planning-and-habits.md)                     | 301        |
+| [Team HR and Time Tracking](productivity.team-hr-and-time-tracking.md)                     | 195        |
+| [Thinking Tools and Utilities](productivity.thinking-tools-and-utilities.md)               | 203        |
