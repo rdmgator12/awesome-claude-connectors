@@ -20,8 +20,9 @@ report too large to file as an issue.
 
 The two surfaces:
   feed     https://api.anthropic.com/api/directory/servers  (in-app catalog, all tiers)
-  sitemap  https://claude.com/sitemap.xml -> /marketplace/connectors/<slug>  (curated web directory;
-           /connectors/<slug> before September 2026)
+  sitemap  https://claude.com/sitemap.xml -> /marketplace/plugins/<slug>  (web storefront; mixes
+           connectors with non-connector plugins; /marketplace/connectors/<slug> and
+           /connectors/<slug> also accepted)
 """
 
 import argparse
@@ -74,13 +75,16 @@ NOISE_TOKENS = {
 }
 
 # The web directory moved from /connectors/<slug> to /marketplace/connectors/<slug>
-# (old paths 308-redirect, seen 2026-09-24); both forms are accepted.
+# (2026-09-24) and then to /marketplace/plugins/<slug> (2026-12-18, alongside
+# non-connector Claude Code plugins, LSPs, and skills; old paths 308-redirect).
+# All three forms are accepted.
 LOCALE_PREFIX = re.compile(
-    r"claude\.com/[a-z]{2}(-[A-Za-z]+)?/(?:marketplace/)?connectors/"
+    r"claude\.com/[a-z]{2}(-[A-Za-z]+)?/(?:marketplace/(?:connectors|plugins)|connectors)/"
 )
 SITEMAP_LOC = re.compile(
-    r"<loc>(https://claude\.com/(?:[a-z]{2}(?:-[A-Za-z]+)?/)?(?:marketplace/)?connectors/([^<]+))</loc>"
+    r"<loc>(https://claude\.com/(?:[a-z]{2}(?:-[A-Za-z]+)?/)?(?:marketplace/(?:connectors|plugins)|connectors)/([^<]+))</loc>"
 )
+CONNECTOR_SUFFIX = "-connector"
 APOSTROPHES = re.compile(r"[’'`]")
 
 # GitHub's issue body limit is 65,536 bytes. 100 rows per table usually fits (58,147 bytes on
@@ -158,13 +162,20 @@ def load_feed(path=None, retry=True):
     return servers, meta
 
 
-def load_sitemap_slugs(path=None):
-    raw = Path(path).read_text(encoding="utf-8") if path else fetch(SITEMAP_URL)
+def parse_sitemap_slugs(raw):
     slugs = set()
     for full, slug in SITEMAP_LOC.findall(raw):
         if LOCALE_PREFIX.search(full):
             continue
-        slugs.add(slug.strip("/"))
+        cleaned = slug.strip("/")
+        if cleaned:
+            slugs.add(cleaned)
+    return slugs
+
+
+def load_sitemap_slugs(path=None):
+    raw = Path(path).read_text(encoding="utf-8") if path else fetch(SITEMAP_URL)
+    slugs = parse_sitemap_slugs(raw)
     if not slugs:
         # Zero slugs means the URL pattern moved, not that the directory emptied;
         # an empty set would turn every web-only entry into a removal candidate.
@@ -172,6 +183,14 @@ def load_sitemap_slugs(path=None):
             "sitemap yielded 0 connector slugs; check SITEMAP_LOC against the live sitemap"
         )
     return slugs
+
+
+def normalize_slug(slug):
+    """Strip the trailing '-connector' suffix Anthropic uses on /marketplace/plugins/
+    when a connector shares a stem with a non-connector plugin (e.g. 1password-connector)."""
+    if slug.endswith(CONNECTOR_SUFFIX) and len(slug) > len(CONNECTOR_SUFFIX):
+        return slug[: -len(CONNECTOR_SUFFIX)]
+    return slug
 
 
 # ---------------------------------------------------------------- matching
@@ -573,6 +592,13 @@ def build_report(servers, meta, slugs, data, cap, roster_names=None, today=None)
     matched_list_idx = {li for li, _ in matched.values()}
 
     tiers = Counter(clean(s.get("verified_tier")) or "?" for s in servers)
+    norm_slugs = {normalize_slug(s) for s in slugs}
+    sitemap_summary = (
+        f"- Web sitemap: **{len(slugs)}** marketplace/connector slugs "
+        f"({len(norm_slugs)} unique after stripping `{CONNECTOR_SUFFIX}`)"
+        if len(norm_slugs) != len(slugs)
+        else f"- Web sitemap: **{len(slugs)}** marketplace/connector slugs"
+    )
     lines = [
         f"# Directory feed diff — {today}",
         "",
@@ -592,7 +618,7 @@ def build_report(servers, meta, slugs, data, cap, roster_names=None, today=None)
             if meta.get("refetched_after")
             else ""
         ),
-        f"- Web sitemap: **{len(slugs)}** connector slugs",
+        sitemap_summary,
         f"- List: **{len(listed)}** listed + **{len(held)}** held",
         f"- Feed entries matched to listed entries: **{len(matched)}** "
         f"(exact {sum(1 for _, h in matched.values() if h == 'exact')}, "
@@ -672,8 +698,11 @@ def build_report(servers, meta, slugs, data, cap, roster_names=None, today=None)
     )
 
     # 3. Listed but absent from both surfaces / 4. web-only
-    slug_keys = set().union(*(keys(s) for s in slugs)) if slugs else set()
-    slug_loose = set().union(*(loose_keys(s) for s in slugs)) if slugs else set()
+    match_slugs = slugs | norm_slugs
+    slug_keys = set().union(*(keys(s) for s in match_slugs)) if match_slugs else set()
+    slug_loose = (
+        set().union(*(loose_keys(s) for s in match_slugs)) if match_slugs else set()
+    )
     gone, web_only = [], []
     for i, entry in enumerate(listed):
         if i in matched_list_idx:
@@ -684,7 +713,9 @@ def build_report(servers, meta, slugs, data, cap, roster_names=None, today=None)
             md_cell(entry.get("url"), 70),
         )
         (
-            web_only if on_web(entry["name"], slugs, slug_keys, slug_loose) else gone
+            web_only
+            if on_web(entry["name"], match_slugs, slug_keys, slug_loose)
+            else gone
         ).append(row)
     gone.sort(key=lambda r: r[0].strip("`").casefold())
     web_only.sort(key=lambda r: r[0].strip("`").casefold())
@@ -696,7 +727,8 @@ def build_report(servers, meta, slugs, data, cap, roster_names=None, today=None)
         "Two-surface rule applies. Same-vendor variants the feed lists once (e.g. one Windsor.ai entry) land here "
         "as a set; naming drift with a different domain can too — search the feed for the vendor domain before removing. "
         "The feed's visibility filter is known to omit some partner entries (see section 9), so a web-only entry is "
-        "never a removal.",
+        "never a removal. Because `/marketplace/plugins/` mixes connectors with non-connector plugins, also verify "
+        "that any section 4 match is still the connector rather than a plugin sharing its slug stem.",
         "",
     ]
     lines += table(("name", "category", "listed url"), gone, cap)
@@ -760,32 +792,70 @@ def build_report(servers, meta, slugs, data, cap, roster_names=None, today=None)
     lines += [f"## 7. Non-exact name matches (review) — {len(fuzzy_rows)}", ""]
     lines += table(("feed name", "list name", "how"), fuzzy_rows, cap)
 
-    # 8. Sitemap slugs unmatched by any name
+    # 8. Sitemap slugs unmatched by any name (split into 8a high-signal vs 8b other plugins)
+    feed_keys = (
+        set().union(*(keys(s.get("name")) for s in servers)) if servers else set()
+    )
+    feed_loose = (
+        set().union(*(loose_keys(s.get("name")) for s in servers)) if servers else set()
+    )
+    feed_slugs = set()
+    for s in servers:
+        raw_slug = clean(s.get("slug"))
+        if raw_slug:
+            feed_slugs.add(raw_slug)
+            feed_slugs.add(normalize_slug(raw_slug))
+
     all_names = [e["name"] for e in listed] + [h["name"] for h in held]
     all_variants = [token_variants(n) for n in all_names]
-    all_keys = set().union(*(keys(n) for n in all_names))
-    all_loose = set().union(*(loose_keys(n) for n in all_names))
-    orphan_slugs = sorted(
-        s
-        for s in slugs
-        if not (keys(s) & all_keys or loose_keys(s) & all_loose)
-        and not any(
-            _slug_matches_name_tokens(content_tokens(s), vs) for vs in all_variants
-        )
+    all_keys = set().union(*(keys(n) for n in all_names)) if all_names else set()
+    all_loose = (
+        set().union(*(loose_keys(n) for n in all_names)) if all_names else set()
     )
-    lines += [
-        f"## 8. Sitemap slugs matching no list name — {len(orphan_slugs)} (web-only candidate adds or naming drift)",
-        "",
-    ]
-    shown = orphan_slugs if cap == 0 else orphan_slugs[:cap]
-    lines += [" ".join(md_cell(s) for s in shown) or "_none_", ""]
-    if cap and len(orphan_slugs) > cap:
-        lines += [f"_… {len(orphan_slugs) - cap} more slugs in the full report._", ""]
+    orphan_high, orphan_other = [], []
+    for s in sorted(slugs):
+        ns = normalize_slug(s)
+        if (
+            (keys(s) | keys(ns)) & all_keys
+            or (loose_keys(s) | loose_keys(ns)) & all_loose
+            or any(
+                _slug_matches_name_tokens(content_tokens(ns), vs) for vs in all_variants
+            )
+        ):
+            continue
+        is_conn_suffix = s.endswith(CONNECTOR_SUFFIX) and len(s) > len(CONNECTOR_SUFFIX)
+        in_feed = bool(
+            (keys(s) | keys(ns)) & feed_keys
+            or (loose_keys(s) | loose_keys(ns)) & feed_loose
+            or s in feed_slugs
+            or ns in feed_slugs
+        )
+        (orphan_high if (is_conn_suffix or in_feed) else orphan_other).append(s)
+
+    def _slug_section(heading, note, items):
+        out = [heading, "", note, ""]
+        shown = items if cap == 0 else items[:cap]
+        out += [" ".join(md_cell(s) for s in shown) or "_none_", ""]
+        if cap and len(items) > cap:
+            out += [f"_… {len(items) - cap} more slugs in the full report._", ""]
+        return out
+
+    lines += _slug_section(
+        f"## 8a. Unmatched sitemap slugs — `-connector` or in feed — {len(orphan_high)} (high-signal review)",
+        "Slugs matching no list or held name that carry a `-connector` suffix or match a record in the directory feed "
+        "(by name or slug): likely web-only connector adds or naming drift.",
+        orphan_high,
+    )
+    lines += _slug_section(
+        f"## 8b. Other unmatched `/marketplace/plugins/` slugs not in feed — {len(orphan_other)}",
+        "Anthropic merged connectors into `/marketplace/plugins/` alongside Claude Code plugins, LSPs, skills, and "
+        "agent packs. Most entries here are non-connector plugins; check manually for any unlisted web-only connector "
+        "(full list in `--full-out`).",
+        orphan_other,
+    )
 
     # 9. Coverage check against a paste export
     if roster_names is not None:
-        feed_keys = set().union(*(keys(s.get("name")) for s in servers))
-        feed_loose = set().union(*(loose_keys(s.get("name")) for s in servers))
         missing = sorted(
             n
             for n in roster_names
@@ -873,7 +943,7 @@ def write_snapshot(servers, meta, today):
         "`servers.tsv` is one row per server: name, tier, type, visibility, added_at (date), author name/URL, slug, "
         "directory URL, documentation URL, one-liner. The raw JSON (~6 MB) is not committed; re-run the script to regenerate.\n\n"
         "This feed is the in-app surface for the two-surface test (CONTRIBUTING.md): an entry absent here AND absent "
-        "from the claude.com/marketplace/connectors sitemap is a removal candidate.\n",
+        "from the claude.com/marketplace/plugins sitemap (formerly /marketplace/connectors) is a removal candidate.\n",
         encoding="utf-8",
     )
     return out_dir
@@ -1055,8 +1125,10 @@ def selftest():
                 on_web("ElevenLabs Player", {"elevenlabs"}, {"elevenlabs"}, {"elevenlabs"}),
                 on_web("www.hofmanager.plus", {"plus-ai-mcp"}, {"plus-ai-mcp"}, {"plus"}),
                 on_web("Totally Unrelated Linear Tool", {"linear"}, {"linear"}, {"linear"}),
+                on_web("1Password", {"1password-connector"}, {"1password-connector", "1password"}, {"1password"}),
+                on_web("Slack", {"slack-connector"}, {"slack-connector"}, {"slack"}),
             ),
-            (True, True, False, False),
+            (True, True, False, False, True, True),
         ),
     ]
     for why, text, want in [
@@ -1211,7 +1283,7 @@ def selftest():
         return leaked, bad_rows, tables
 
     def slug_line():
-        """Section 8 with three unmatched slugs at two rows per table: its line, and the note."""
+        """Section 8b with three unmatched non-feed slugs at two rows per table: its line, and the note."""
         report = build_report(
             [{"name": "Aa"}],
             {},
@@ -1219,8 +1291,65 @@ def selftest():
             {"connectors": [{"name": "Bb", "url": "https://bb.example"}], "held": []},
             2,
         )
-        after = report.split("## 8.", 1)[1].splitlines()
-        return after[2], "1 more slugs" in report
+        after = report.split("## 8b.", 1)[1].splitlines()
+        return after[4], "1 more slugs" in report
+
+    def section8_split():
+        """Section 8 splits -connector and feed-matching slugs into 8a, other plugins into 8b,
+        while skipping slugs that match a listed or held entry (with or without -connector)."""
+        report = build_report(
+            [
+                {"name": "Listed One", "slug": "listed-one"},
+                {"name": "Feed Only", "slug": "feed-only-slug"},
+            ],
+            {},
+            {
+                "listed-one",
+                "listed-one-connector",
+                "1password-connector",
+                "1password",
+                "feed-only-slug",
+                "lua-lsp",
+            },
+            {
+                "connectors": [{"name": "Listed One", "url": "https://one.example"}],
+                "held": [],
+            },
+            100,
+        )
+        s8a = report.split("## 8a.", 1)[1].split("## 8b.", 1)[0]
+        s8b = report.split("## 8b.", 1)[1]
+        return (
+            "`1password-connector`" in s8a,
+            "`feed-only-slug`" in s8a,
+            "`listed-one`" not in s8a and "`listed-one`" not in s8b,
+            "`listed-one-connector`" not in s8a and "`listed-one-connector`" not in s8b,
+            "`1password`" in s8b and "`lua-lsp`" in s8b,
+            "`1password`" not in s8a and "`lua-lsp`" not in s8a,
+        )
+
+    def sitemap_parsing():
+        """parse_sitemap_slugs accepts /marketplace/plugins/, /marketplace/connectors/, and
+        /connectors/, preserves -connector suffixes, skips locale duplicates and bare indexes."""
+        sample = """
+        <urlset>
+          <url><loc>https://claude.com/marketplace/plugins</loc></url>
+          <url><loc>https://claude.com/marketplace/plugins/</loc></url>
+          <url><loc>https://claude.com/marketplace/plugins/github</loc></url>
+          <url><loc>https://claude.com/marketplace/plugins/slack-connector</loc></url>
+          <url><loc>https://claude.com/marketplace/plugins/1password</loc></url>
+          <url><loc>https://claude.com/marketplace/plugins/1password-connector</loc></url>
+          <url><loc>https://claude.com/ja/marketplace/plugins/github-jp</loc></url>
+          <url><loc>https://claude.com/pt-BR/marketplace/plugins/slack-pt-connector</loc></url>
+          <url><loc>https://claude.com/marketplace/connectors/legacy-mp</loc></url>
+          <url><loc>https://claude.com/de/marketplace/connectors/legacy-de</loc></url>
+          <url><loc>https://claude.com/connectors/legacy-root</loc></url>
+          <url><loc>https://claude.com/fr/connectors/legacy-fr</loc></url>
+          <url><loc>https://claude.com/marketplace/agents-products/not-a-plugin</loc></url>
+          <url><loc>https://claude.com/resources/articles/connectors-directory</loc></url>
+        </urlset>
+        """
+        return parse_sitemap_slugs(sample)
 
     def raises(call):
         try:
@@ -1236,7 +1365,34 @@ def selftest():
             ([], 0, 9),
         ),
         (
-            "the slug line follows the row cap and says what it left out",
+            "parse_sitemap_slugs accepts all three storefront paths, keeps -connector, skips locales and indexes",
+            sitemap_parsing(),
+            {
+                "github",
+                "slack-connector",
+                "1password",
+                "1password-connector",
+                "legacy-mp",
+                "legacy-root",
+            },
+        ),
+        (
+            "normalize_slug strips trailing -connector without collapsing the bare suffix itself",
+            (
+                normalize_slug("1password-connector"),
+                normalize_slug("slack-connector"),
+                normalize_slug("github"),
+                normalize_slug("-connector"),
+            ),
+            ("1password", "slack", "github", "-connector"),
+        ),
+        (
+            "section 8 splits -connector and feed-matching slugs into 8a and other plugins into 8b",
+            section8_split(),
+            (True, True, True, True, True, True),
+        ),
+        (
+            "the section 8b slug line follows the row cap and says what it left out",
             slug_line(),
             ("`qq-one` `qq-three`", True),
         ),
