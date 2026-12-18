@@ -2,6 +2,21 @@
 
 Counting convention: **listed** = entries in category sections; **held** = rows in Held for Verification; **tracked** = listed + held. Sweep deltas are stated as the net change in listed entries; gross additions are called out separately where they differ (renames and variant merges make a naive name-diff overcount).
 
+## 2026-12-18 — `feed_diff.py` accepts `/marketplace/plugins/` and splits section 8 (20,863 listed and 411 held, unchanged)
+
+Tooling and docs change only (no `data/`, `README.md`, `categories/`, or `site-data/` changes).
+
+Friday's scheduled `feed-diff` run (`50340158955`) failed with `sitemap yielded 0 connector slugs` after Anthropic redirected `claude.com/marketplace/connectors` to `/marketplace/plugins` (serving MCP connectors alongside non-connector Claude Code plugins, LSPs, skills, and agent packs; `claude.com/sitemap.xml` now lists 2,147 non-localized `/marketplace/plugins/<slug>` URLs and 0 `/connectors/` or `/marketplace/connectors/` URLs, with 159 ending in `-connector` and 154 paired with a bare stem twin).
+
+- **`scripts/feed_diff.py`:**
+  - `LOCALE_PREFIX` and `SITEMAP_LOC` now accept `/connectors/`, `/marketplace/connectors/`, and `/marketplace/plugins/`, still excluding locale-prefixed duplicates and bare index URLs. Added `parse_sitemap_slugs()` (skipping empty slugs after `strip("/")`) and `normalize_slug()` (stripping a trailing `-connector` suffix without collapsing the bare suffix itself).
+  - `build_report()` keeps raw sitemap slugs for display and suffix classification while matching against both raw and `-connector`-normalized forms, updates the summary and `write_snapshot()` note, and notes in section 3 that `/marketplace/plugins/` mixes connectors with non-connector plugins (so verify section 4 matches before assuming retention).
+  - Section 8 is split into **8a** (unmatched slugs ending in `-connector` or matching a feed record by name or slug — high-signal connector adds or naming drift) and **8b** (other unmatched `/marketplace/plugins/` slugs not in the feed — mostly non-connector plugins, kept in full in `--full-out` and capped in the issue).
+  - `--selftest` adds coverage for `parse_sitemap_slugs()`, `normalize_slug()`, `-connector` `on_web()` matching, and the section 8a/8b split and cap line.
+- **`CONTRIBUTING.md`:** updated "The two surfaces" to note `claude.com/marketplace/plugins` serves connectors alongside non-connector plugins (scope stays MCP connectors) and to describe the three accepted paths, `-connector` normalization, and section 8a/8b split.
+
+**Checked.** All eight `CLAUDE.md` checks passed (`generate_readme.py --selftest` and `--check`: 20,863 listed + 411 held, 79 files; `export_site_data.py --check`: 39 files, and `--selftest`; `name_url_check.py --selftest`; `feed_diff.py --selftest`; `awesome-lint`; `bash scripts/lint_category_pages.sh`: 78 linted, 0 entry-level errors). Live `python3 scripts/feed_diff.py --out /tmp/acc-sweep-2026-12-18/feed-diff-capped.md --full-out /tmp/acc-sweep-2026-12-18/feed-diff-full.md` exited 0 (40,486 bytes capped, 836,286 bytes full): 24,338 feed servers, 2,147 sitemap slugs (1,993 unique after stripping `-connector`), 20,766 matched (exact 20,562, loose 46, domain 158), 3,170 candidate adds, 0 namesakes, 402 held graduation candidates, 77 removal candidates, 37 web-only entries, 1,625 URL diffs, 18 marker diffs, 204 non-exact matches, 103 in section 8a, 534 in section 8b.
+
 ## 2026-12-17 — link check #110 triage: 16 moved to Held, 1 re-pointed (20,878 → 20,862 listed; held 395 → 411)
 
 Data-only update (no script, workflow or template changes). Catalog capture date stays `2026-12-14`; `last_updated` moves to `December 17, 2026`.

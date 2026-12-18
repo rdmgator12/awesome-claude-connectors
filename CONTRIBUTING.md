@@ -48,12 +48,12 @@ This list is updated weekly to stay in sync with the official directory. If you 
 
 Anthropic's catalog lives on two surfaces that don't fully overlap, and this list tracks the **union** of both:
 
-- **Web directory** (claude.com/marketplace/connectors, formerly claude.com/connectors) -- a curated subset, enumerable from `claude.com/sitemap.xml`. Exclude locale-prefixed duplicates when counting.
+- **Web directory** (claude.com/marketplace/plugins, formerly claude.com/marketplace/connectors and claude.com/connectors) -- a curated subset served alongside non-connector Claude Code plugins, LSPs, and skills, enumerable from `claude.com/sitemap.xml`. Exclude locale-prefixed duplicates when counting. This list still tracks only MCP connectors, not non-connector plugins.
 - **In-app catalog** (claude.ai -> Settings -> Connectors) -- the full set, including Community connectors and local desktop extensions that never appear on the web listing. Enumerable since September 2026 through Anthropic's directory feed (`api.anthropic.com/api/directory/servers`, one JSON call, tier + vendor URL per entry); `python3 scripts/feed_diff.py` diffs it and the sitemap against the data and the `feed-diff` workflow files that report as an issue every Friday. The feed's coverage against the app view is still being validated -- treat feed-absence as one surface, not both.
 
 **Removal rule: only remove an entry when it is absent from _both_ surfaces.** Absence from one surface alone is expected and is not evidence of delisting. A removal batch was cancelled in July 2026 for exactly this reason, and three entries were removed in July 2026 only after failing the two-surface test.
 
-Before removing, confirm the slug rather than trusting a 404 -- a wrong slug guess looks identical to a delisting. GitHub MCP (`/connectors/github`), Cortellis (`/connectors/cortellis-regulatory`), and Computer by DevRev (`/connectors/devrev`) have each been mistaken for removals this way. The directory moved under `/marketplace/connectors/` in September 2026 (old paths redirect); `feed_diff.py` accepts both and fails loud if the sitemap yields no connector slugs at all.
+Before removing, confirm the slug rather than trusting a 404 -- a wrong slug guess looks identical to a delisting. GitHub MCP (`/connectors/github`), Cortellis (`/connectors/cortellis-regulatory`), and Computer by DevRev (`/connectors/devrev`) have each been mistaken for removals this way. The directory moved under `/marketplace/connectors/` in September 2026 and then under `/marketplace/plugins/` in December 2026 (alongside non-connector plugins; old paths redirect). `feed_diff.py` accepts all three forms, normalizes trailing `-connector` suffixes when matching, splits unmatched slugs into section 8a (`-connector`-suffixed or matching a feed record) and section 8b (other `/marketplace/plugins/` slugs not in the feed), and fails loud if the sitemap yields no slugs at all.
 
 ### Naming
 
