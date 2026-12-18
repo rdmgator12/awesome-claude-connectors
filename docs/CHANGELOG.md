@@ -2,6 +2,10 @@
 
 Counting convention: **listed** = entries in category sections; **held** = rows in Held for Verification; **tracked** = listed + held. Sweep deltas are stated as the net change in listed entries; gross additions are called out separately where they differ (renames and variant merges make a naive name-diff overcount).
 
+## 2026-12-18 — README: link open-lists/awesome-mcp-servers under Related (20,863 listed; held 411, unchanged)
+
+README.template.md links open-lists/awesome-mcp-servers under Related, after punkpeye/awesome-mcp-servers. README.md was regenerated with `scripts/generate_readme.py`; the generator's `--check` and `--selftest` runs passed. No entry changes.
+
 ## 2026-12-17 — link check #110 triage: 16 moved to Held, 1 re-pointed (20,878 → 20,862 listed; held 395 → 411)
 
 Data-only update (no script, workflow or template changes). Catalog capture date stays `2026-12-14`; `last_updated` moves to `December 17, 2026`.
