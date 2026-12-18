@@ -2,6 +2,18 @@
 
 Counting convention: **listed** = entries in category sections; **held** = rows in Held for Verification; **tracked** = listed + held. Sweep deltas are stated as the net change in listed entries; gross additions are called out separately where they differ (renames and variant merges make a naive name-diff overcount).
 
+## 2026-12-18 — ninth Splice: triage for an uncharacterized metagenomic protein (23,725 listed and 608 held, unchanged)
+
+A new Splice in the README tip and in `docs/stacks/`. No entry changes: `data/connectors.json` and `data/changes.json` are untouched (`23,725` listed and `608` held).
+
+**The Splice.** [Triage for an uncharacterized metagenomic protein](stacks/2026-12-18-uncharacterized-metagenomic-protein.md): `mgdb: metagenomic database` (added in #118) with `bioRxiv`, `PubMed`, and `ChEMBL`, running in Claude. A computational biology researcher starts with an uncharacterized protein sequence from a sequencing run: match close relatives, inspect Pfam domains, neighboring genes on the contig, source samples, and distant Foldseek structural hits in mgdb; check pre-peer-review preprints and publication status in bioRxiv; pull peer-reviewed citations, abstracts, related articles, and PMC full text in PubMed; and check bioactive compounds, bioactivity data, mechanisms of action, and ADMET properties for matching targets in ChEMBL. One new Anthropic-built connector and three proven ones, as the composition rule in CONTRIBUTING asks. Marked composed, not yet field-tested.
+
+**Checked against.** Every step names only capabilities stated in each connector's `data/connectors.json` entry and live `2026-12-18` feed record (`description` and `tool_names`), including mgdb's read-only beta status and hourly limits.
+
+**Files.** `docs/stacks/2026-12-18-uncharacterized-metagenomic-protein.md` (new) and the tip in `README.template.md`; `README.md` and `site-data/stacks.json` regenerated (`stacks.json` goes from 8 Splices to 9). The page and the tip carry the same paragraph.
+
+**Checked.** `generate_readme.py --selftest` and `--check`, `export_site_data.py --check` and `--selftest`, `name_url_check.py --selftest` and live check (`54` verified pairs, `0` unverified, `0` stale), `feed_diff.py --selftest`, `awesome-lint`, and `bash scripts/lint_category_pages.sh` (`78` linted, `0` entry-level errors) all exit 0.
+
 ## 2026-12-18 — allowlists for `mgdb: metagenomic database` and 10 near-miss domains (23,714 → 23,725 listed; held 608, unchanged)
 
 Maintainer allowlist follow-up to the eleventh feed-era sweep (#117), kept separate from the data-only sweep per `CLAUDE.md`. Adds `mgdb: metagenomic database` to `ANTHROPIC_BUILT` (`scripts/generate_readme.py`) and 10 directly verified near-miss `(name, host)` pairs to `VERIFIED` (`scripts/name_url_check.py`), together with their 11 listed entries (`generate_readme.py` and `name_url_check.py` both reject allowlist records without a matching listed entry).
