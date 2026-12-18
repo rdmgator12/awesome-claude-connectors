@@ -24732,6 +24732,24 @@
           "to": "workopia-hiring-intelligence"
         }
       ]
+    },
+    {
+      "date": "2026-12-18",
+      "added": [
+        "abacustax",
+        "atalı-kuyumculuk",
+        "casa-truth",
+        "cpzai",
+        "kıbrısyolcu",
+        "mgdb-metagenomic-database",
+        "screen-recorder-for-ai",
+        "sentinel-risk-group",
+        "tezgah",
+        "violetcrm",
+        "widełki-płacowe"
+      ],
+      "removed": [],
+      "renamed": []
     }
   ]
 }

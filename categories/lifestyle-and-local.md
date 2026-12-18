@@ -2,7 +2,7 @@
 
 # Lifestyle and Local
 
-[All categories](../README.md#categories) · 2,644 connectors · Last updated December 18, 2026 · [Star the list](https://github.com/rdmgator12/awesome-claude-connectors) if it helped
+[All categories](../README.md#categories) · 2,646 connectors · Last updated December 18, 2026 · [Star the list](https://github.com/rdmgator12/awesome-claude-connectors) if it helped
 
 Connectors marked **`A`** are built and maintained by Anthropic; **`C`** marks the in-app catalog's Community badge (third-party built, not vetted like web-directory entries). Methodology and the held-entry policy are in the [README](../README.md) and [CONTRIBUTING.md](../CONTRIBUTING.md).
 
@@ -15,5 +15,5 @@ This category is split by subcategory, one page each.
 | [Food Groceries and Restaurants](lifestyle-and-local.food-groceries-and-restaurants.md)           | 397        |
 | [Hobbies Culture and Everyday Life](lifestyle-and-local.hobbies-culture-and-everyday-life.md)     | 364        |
 | [Home Pets and Local Services](lifestyle-and-local.home-pets-and-local-services.md)               | 409        |
-| [Real Estate and Housing](lifestyle-and-local.real-estate-and-housing.md)                         | 281        |
-| [Shopping Deals and Price Comparison](lifestyle-and-local.shopping-deals-and-price-comparison.md) | 520        |
+| [Real Estate and Housing](lifestyle-and-local.real-estate-and-housing.md)                         | 282        |
+| [Shopping Deals and Price Comparison](lifestyle-and-local.shopping-deals-and-price-comparison.md) | 521        |

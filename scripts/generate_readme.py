@@ -174,6 +174,7 @@ ANTHROPIC_BUILT = {
     "Clinical Trials",
     "CMS Coverage",
     "ICD-10 Codes",
+    "mgdb: metagenomic database",
     "Microsoft 365",
     "NPI Registry",
     "PDF Viewer",
