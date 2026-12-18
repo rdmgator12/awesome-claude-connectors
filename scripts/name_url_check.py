@@ -128,6 +128,26 @@ VERIFIED = {
         "site title is 'WeValue App — AI Property Valuation Assistant'; the domain adds 'uae' and 'AI' is a descriptor (verified 2026-12-14)",
     ("Yapı Arenası", "yapiarenasi.com"):
         "site title is 'YapiArenasi.com — Yapı İhtiyaçlarının Buluşma Noktası | Yapı Arenası'; the domain transliterates Turkish 'ı' to 'i' (verified 2026-12-14)",
+    ("abacusTax", "abacus-ai.it"):
+        "site title is 'abacusTax - Software per il contenzioso tributario'; the vendor domain uses 'abacus-ai' (verified 2026-12-18)",
+    ("Atalı Kuyumculuk", "atalikuyumculuk.com"):
+        "product page atalikuyumculuk.com/claude is titled 'Claude ile Kullanım: Atalı Kuyumculuk MCP Bağlayıcısı'; the domain transliterates Turkish 'ı' to 'i' (verified 2026-12-18)",
+    ("Casa × Truth", "casaxtruth.eu"):
+        "product page casaxtruth.eu/en/mcp is titled 'AI & API Integration for Professionals (MCP) Spain'; the domain writes '×' as 'x' (verified 2026-12-18)",
+    ("CPZAI", "ai.cpz-lab.com"):
+        "site title is 'CPZAI: The AI-Native Systematic Trading Operating System'; CPZ Lab is the vendor (verified 2026-12-18)",
+    ("Kıbrısyolcu", "www.kibrisyolcu.com"):
+        "site title is 'Kıbrısyolcu — Kuzey Kıbrıs Araç Kiralama'; the domain transliterates Turkish 'ı' to 'i' (verified 2026-12-18)",
+    ("Screen Recorder for AI", "screenrecordforai.com"):
+        "site title is 'Screen Recorder for AI | Record your screen for ChatGPT and Claude'; the domain shortens 'recorder' to 'record' (verified 2026-12-18)",
+    ("Sentinel Risk Group", "sentinelriskgrp.com"):
+        "site title is 'Sentinel Risk Group | AI Risk Assessment & Certification'; the domain abbreviates 'Group' to 'grp' (verified 2026-12-18)",
+    ("Tezgah", "tzgah.com"):
+        "site title is 'Tezgah – İşletme Yönetimi ve Servis Takip Programı'; the domain drops the 'e' in 'Tezgah' (verified 2026-12-18)",
+    ("violetCRM", "www.violetxxm.com"):
+        "SPA title is 'violet[XX]M' matching author, og:site_name='violetCRM', og:title='violetCRM — practical CRM for growing SMB teams' (verified 2026-12-18)",
+    ("Widełki Płacowe", "widelkiplacowe.pl"):
+        "site title is 'Widełki płacowe i kalkulatory wynagrodzeń 2026'; the domain transliterates Polish 'ł' to 'l' (verified 2026-12-18)",
 
 }
 

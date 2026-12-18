@@ -201810,6 +201810,101 @@
       "category": "AI and ML",
       "description": "Connects to a Zyris video intelligence library to run semantic search for specific moments, ask questions about video content, organize collections, and manage uploads.",
       "use_case": "Searching recorded footage by plain-language event description, asking where a topic appears in a video, and grouping clips into a collection."
+    },
+    {
+      "name": "mgdb: metagenomic database",
+      "url": "https://conjectures.claude.com/methods/mgdb",
+      "marker": "A",
+      "category": "Healthcare and Life Sciences",
+      "description": "Provides read-only beta access to Anthropic's mgdb database of over 15 billion proteins from public genome and metagenome archives, supporting sequence lookup, Pfam domains, neighboring genes, samples, and Foldseek structure searches.",
+      "use_case": "Matching an unknown protein sequence to close relatives and inspecting its Pfam domains, checking neighboring genes on a contig, running a distant structural similarity search."
+    },
+    {
+      "name": "abacusTax",
+      "url": "https://abacus-ai.it",
+      "marker": "C",
+      "category": "Legal",
+      "description": "Provides read-only research over Italian tax litigation for active abacusTax subscribers, calculating procedural deadlines, searching Court of Cassation and tax-court rulings, mapping provisions to alleged defects, and checking draft citations.",
+      "use_case": "Calculating statutory appeal deadlines step by step, searching tax-court rulings on a procedural defect, verifying statutory citations inside a draft filing."
+    },
+    {
+      "name": "CPZAI",
+      "url": "https://ai.cpz-lab.com",
+      "marker": "C",
+      "category": "Finance and Trading",
+      "subcategory": "Trading Brokerage and Wealth Management",
+      "description": "Connects with scoped permissions to a CPZAI systematic trading account to inspect strategy code, backtests, broker accounts, positions, orders, fills, market bars, risk snapshots, and hedges, and optionally create or update strategies, overlays, watchlists, and webhooks without placing orders or running live strategies.",
+      "use_case": "Inspecting saved backtest metrics and risk snapshots across active strategies, checking current broker positions and fills, configuring an overlay hedge or watchlist."
+    },
+    {
+      "name": "Screen Recorder for AI",
+      "url": "https://screenrecordforai.com",
+      "marker": "C",
+      "category": "Development Tools",
+      "description": "Opens a browser recorder via Screen Recorder for AI to capture a tab or window with local English voice transcription, letting users review and approve the transcript and overview plus on-demand still frames without uploading full video.",
+      "use_case": "Recording a narrated bug reproduction in a browser tab, trimming the transcript before approving context sharing, letting Claude inspect a still frame of a UI glitch."
+    },
+    {
+      "name": "Sentinel Risk Group",
+      "url": "https://sentinelriskgrp.com",
+      "marker": "C",
+      "category": "Healthcare and Life Sciences",
+      "description": "Provides sign-in-free access to Sentinel Risk Group's healthcare AI risk-assessment services, published guides, and state-by-state AI law tracker covering medical practices, behavioral health clinics, and med spas.",
+      "use_case": "Checking state-specific AI law status and effective dates for a clinic, reading published compliance guides, finding the matching certification module for a behavioral health practice."
+    },
+    {
+      "name": "Tezgah",
+      "url": "https://tzgah.com",
+      "marker": "C",
+      "category": "Productivity",
+      "subcategory": "Small Business and Field Operations",
+      "description": "Provides read-only access to Tezgah job-tracking and bookkeeping records for small repair shops, field teams, salons, and rentals, returning daily summaries, open work orders, appointments, customer balances, and daily cash-register totals.",
+      "use_case": "Checking overdue work orders and today's appointments, looking up a customer's open balance by work-order tag, verifying expected closing cash for the day."
+    },
+    {
+      "name": "violetCRM",
+      "url": "https://www.violetxxm.com",
+      "marker": "C",
+      "category": "Marketing and Sales",
+      "subcategory": "CRM and Pipeline Management",
+      "description": "Connects to a violetCRM B2B sales workspace to search accounts, contacts, opportunities, and custom objects with AND/OR filters, read weighted pipeline summaries and deal context, create or update records, and manage Deal Rooms.",
+      "use_case": "Filtering opportunities by custom fields and stage values, logging a discovery call and updating a deal stage, adding proposal content to a buyer-facing Deal Room."
+    },
+    {
+      "name": "Widełki Płacowe",
+      "url": "https://widelkiplacowe.pl",
+      "marker": "C",
+      "category": "Finance and Trading",
+      "subcategory": "Accounting Payroll and Financial Planning",
+      "description": "Provides free, read-only, CC BY 4.0 Polish salary statistics and payroll calculators from Widełki Płacowe sourced from GUS, Dz.U., and ZUS, supporting occupation lookups, gross-to-net pay for 2026–2027, and UoP versus B2B or mandate comparisons.",
+      "use_case": "Checking GUS salary deciles for a Polish or English job title, calculating 2026–2027 take-home pay on an employment contract, comparing net income under UoP versus B2B."
+    },
+    {
+      "name": "Atalı Kuyumculuk",
+      "url": "https://atalikuyumculuk.com/claude",
+      "marker": "C",
+      "category": "Lifestyle and Local",
+      "subcategory": "Shopping Deals and Price Comparison",
+      "description": "Provides read-only access to the Atalı Kuyumculuk catalog of 14k and 22k gold jewelry and wristwatches in Turkey, returning live VAT-included TRY prices, sizes, karat, weight, stock, gram and çeyrek gold rates, and Samsun store shipping and return details.",
+      "use_case": "Filtering 22k gold bracelets by price range and stock status, checking live gram and çeyrek gold rates, pulling sizing and return details for a selected piece."
+    },
+    {
+      "name": "Kıbrısyolcu",
+      "url": "https://www.kibrisyolcu.com",
+      "marker": "C",
+      "category": "Travel",
+      "subcategory": "Trip Planning and Destination Guides",
+      "description": "Provides read-only, account-free North Cyprus and Cyprus travel guides via Kıbrısyolcu covering beaches, border crossings, airports, hotel pages, and flight-search links in eight languages without returning live prices or availability.",
+      "use_case": "Checking border-crossing and driving-on-the-left guides before a trip, listing North Cyprus hotel profiles, building flight-search links to Ercan, Larnaca, or Paphos."
+    },
+    {
+      "name": "Casa × Truth",
+      "url": "https://casaxtruth.eu/en/mcp",
+      "marker": "C",
+      "category": "Lifestyle and Local",
+      "subcategory": "Real Estate and Housing",
+      "description": "Queries official public records across Spain via Casa × Truth without an API key, checking flood zones, street noise, radon, earthquakes, winter sunlight, building age, municipal rent caps, and side-by-side home comparisons without exposing owner names.",
+      "use_case": "Checking whether a Spanish apartment address lies in a flood zone or noisy street, comparing radon and sunlight data across five homes, reviewing municipal rent-cap status."
     }
   ],
   "held": [
