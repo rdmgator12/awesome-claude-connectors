@@ -2,6 +2,15 @@
 
 Counting convention: **listed** = entries in category sections; **held** = rows in Held for Verification; **tracked** = listed + held. Sweep deltas are stated as the net change in listed entries; gross additions are called out separately where they differ (renames and variant merges make a naive name-diff overcount).
 
+## 2026-12-22 — Deploy Report leaves Held (23,726 → 23,727 listed; held 608 → 607)
+
+One entry, as its founder asked in [#125](https://github.com/rdmgator12/awesome-claude-connectors/issues/125). Data-only change (no script, workflow or template changes). Catalog capture date stays `2026-12-18`.
+
+- **Deploy Report** (Data and Analytics, Company and Market Intelligence, `C`): held on 2026-12-08 because `deploy.report` answered direct fetches with `429`. It is now listed at `https://registry.deploy.report/docs/mcp`, the documentation page in its catalog record. That page (read live through a fetch service on 2026-12-22, title "MCP tool catalog · DEPLOY") calls the product DEPLOY, as the catalog description does, gives the same endpoint as the record (`https://registry.deploy.report/mcp`) and lists the same 12 tools.
+- Every capability in the entry's text is in its catalog record (feed read 2026-12-22, 26,653 servers).
+
+**Checked.** `generate_readme.py --selftest` and `--check`, `export_site_data.py --check` and `--selftest`, `name_url_check.py --selftest`, `feed_diff.py --selftest`, `awesome-lint` and `bash scripts/lint_category_pages.sh` (`78` linted, `0` entry-level errors): all exit 0. `data/changes.json` records 1 added, 0 removed, 0 renamed, dated `2026-12-23` (the export uses UTC).
+
 ## 2026-12-18 — ninth Splice: triage for an uncharacterized metagenomic protein (23,725 listed and 608 held, unchanged)
 
 A new Splice in the README tip and in `docs/stacks/`. No entry changes: `data/connectors.json` and `data/changes.json` are untouched (`23,725` listed and `608` held).

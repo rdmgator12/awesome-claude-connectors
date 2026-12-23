@@ -201914,6 +201914,15 @@
       "subcategory": "Meetings and Transcription",
       "description": "Searches and reads Panawe transcripts and meeting notes with speakers and timestamps, gets summaries, key points and action items, translates transcripts and exports them as TXT, SRT, VTT, Markdown or JSON, transcribes audio and video from direct file links, and on request edits titles, speaker names and meeting notes, edits or deletes dictionary words, snippets and scratchpad notes, and turns on a public link to a transcript.",
       "use_case": "Pulling the action items from yesterday's client call, exporting an interview as SRT subtitles, transcribing a podcast episode from its MP3 link."
+    },
+    {
+      "name": "Deploy Report",
+      "url": "https://registry.deploy.report/docs/mcp",
+      "marker": "C",
+      "category": "Data and Analytics",
+      "subcategory": "Company and Market Intelligence",
+      "description": "Answers questions about robots, robotaxis, autonomous vehicles and drones from the DEPLOY registry, with prices, deployments, incidents, makers, funding and regulations labeled by evidence level and a record link to cite, compares records, shows what changed over time, checks claims against the record, and on request proposes sourced corrections or, with a free account, creates change alerts.",
+      "use_case": "Checking whether a humanoid robot's price is confirmed or only claimed, listing the cities where a robotaxi company operates, comparing two delivery robots on price and incidents."
     }
   ],
   "held": [
@@ -202616,11 +202625,6 @@
       "name": "Deep TASE",
       "catalog_description": "Independent research on Tel Aviv Stock Exchange (TASE) companies in English and Hebrew. Search analyses, read full reports, look up Israeli companies.",
       "why_held": "vendor site deeptase.co.il returned HTTP 429 (bot check or rate limit) on direct fetches of both homepage and docs so product identity could not be confirmed (2026-12-08)"
-    },
-    {
-      "name": "Deploy Report",
-      "catalog_description": "Sourced data on robots, robotaxis and drones: prices, deployments, incidents and makers, with the source and evidence level on every answer.",
-      "why_held": "vendor site deploy.report returned HTTP 429 (bot check or rate limit) on direct fetches of both homepage and docs so product identity could not be confirmed (2026-12-08)"
     },
     {
       "name": "Dreamy Home Style Room Planner",

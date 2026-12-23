@@ -24758,6 +24758,14 @@
       ],
       "removed": [],
       "renamed": []
+    },
+    {
+      "date": "2026-12-23",
+      "added": [
+        "deploy-report"
+      ],
+      "removed": [],
+      "renamed": []
     }
   ]
 }
