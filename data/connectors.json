@@ -64745,7 +64745,7 @@
       "url": "https://schedule.getchime.co",
       "marker": "C",
       "category": "Social Media and Influencer Marketing",
-      "description": "Schedules, publishes, edits, reschedules and cancels posts on 15 networks (LinkedIn, X, YouTube, Pinterest, Bluesky, Mastodon, Google Business Profile, WordPress, Hashnode, Dev.to, Telegram, Slack, Discord, Nostr and Lemmy) with images and video, lists scheduled and published posts, and gives a reconnect link when a network login has expired.",
+      "description": "Schedules, publishes, edits, reschedules and cancels posts on 18 networks (LinkedIn, X, Facebook Pages, Instagram, Threads, YouTube, Pinterest, Bluesky, Mastodon, Google Business Profile, WordPress, Hashnode, Dev.to, Telegram, Slack, Discord, Nostr and Lemmy) with images and video, lists scheduled and published posts, and gives a reconnect link when a network login has expired.",
       "use_case": "Scheduling a launch post for LinkedIn and X on Tuesday at 9am, moving a Bluesky post to next week, publishing a set of event photos to Pinterest right now."
     },
     {
