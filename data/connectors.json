@@ -201905,6 +201905,15 @@
       "subcategory": "Real Estate and Housing",
       "description": "Queries official public records across Spain via Casa × Truth without an API key, checking flood zones, street noise, radon, earthquakes, winter sunlight, building age, municipal rent caps, and side-by-side home comparisons without exposing owner names.",
       "use_case": "Checking whether a Spanish apartment address lies in a flood zone or noisy street, comparing radon and sunlight data across five homes, reviewing municipal rent-cap status."
+    },
+    {
+      "name": "Panawe",
+      "url": "https://panawe.com",
+      "marker": "C",
+      "category": "Productivity",
+      "subcategory": "Meetings and Transcription",
+      "description": "Searches and reads Panawe transcripts and meeting notes with speakers and timestamps, gets summaries, key points and action items, translates transcripts and exports them as TXT, SRT, VTT, Markdown or JSON, transcribes audio and video from direct file links, and on request edits titles, speaker names and meeting notes, edits or deletes dictionary words, snippets and scratchpad notes, and turns on a public link to a transcript.",
+      "use_case": "Pulling the action items from yesterday's client call, exporting an interview as SRT subtitles, transcribing a podcast episode from its MP3 link."
     }
   ],
   "held": [
