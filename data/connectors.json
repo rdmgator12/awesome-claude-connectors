@@ -201912,8 +201912,8 @@
       "marker": "C",
       "category": "Productivity",
       "subcategory": "Meetings and Transcription",
-      "description": "Searches and reads Panawe transcripts and meeting notes with speakers and timestamps, gets summaries, key points and action items, translates transcripts and exports them as TXT, SRT, VTT, Markdown or JSON, starts transcriptions from direct links to audio or video files, and edits titles, speaker names, notes and voice-typing dictionary words on request.",
-      "use_case": "Pulling the action items from yesterday's client call, exporting an interview as SRT subtitles, transcribing a public podcast episode link."
+      "description": "Searches and reads Panawe transcripts and meeting notes with speakers and timestamps, gets summaries, key points and action items, translates transcripts and exports them as TXT, SRT, VTT, Markdown or JSON, transcribes audio and video from direct file links, and on request edits titles, speaker names and meeting notes, edits or deletes dictionary words, snippets and scratchpad notes, and turns on a public link to a transcript.",
+      "use_case": "Pulling the action items from yesterday's client call, exporting an interview as SRT subtitles, transcribing a podcast episode from its MP3 link."
     }
   ],
   "held": [
