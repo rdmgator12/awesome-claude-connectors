@@ -201923,6 +201923,15 @@
       "subcategory": "Company and Market Intelligence",
       "description": "Answers questions about robots, robotaxis, autonomous vehicles and drones from the DEPLOY registry, with prices, deployments, incidents, makers, funding and regulations labeled by evidence level and a record link to cite, compares records, shows what changed over time, checks claims against the record, and on request proposes sourced corrections or, with a free account, creates change alerts.",
       "use_case": "Checking whether a humanoid robot's price is confirmed or only claimed, listing the cities where a robotaxi company operates, comparing two delivery robots on price and incidents."
+    },
+    {
+      "name": "Tenderline.uk",
+      "url": "https://tenderline.uk/ai-assistant",
+      "marker": null,
+      "category": "Data and Analytics",
+      "description": "Searches live and historical UK public procurement notices from Find a Tender and Contracts Finder, profiles contracting authorities and winning suppliers, looks up CPV codes, and analyses lot-level competition via OAuth 2.1.",
+      "use_case": "Finding open UK public-sector tenders by CPV code or buyer, running bid/no-bid checks, and benchmarking incumbent suppliers before bidding.",
+      "subcategory": "Company and Market Intelligence"
     }
   ],
   "held": [
