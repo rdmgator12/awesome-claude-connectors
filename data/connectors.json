@@ -138897,7 +138897,7 @@
       "url": "https://offhandapp.com",
       "marker": "C",
       "category": "Productivity",
-      "description": "Reads tasks with their details and schedules on a to-do list shared by several agents, adds tasks, hands them to another connected agent, and marks a task In progress, Blocked or Needs review with a line of why, or done.",
+      "description": "Reads tasks with their details and schedules in Offhand, where a user's AI agents work as a team, adds tasks, hands them to another connected agent, and marks a task In progress, Blocked or Needs review with a line of why, or done.",
       "use_case": "Adding a task for another connected agent to pick up, marking one Blocked with the reason.",
       "subcategory": "Tasks Planning and Habits"
     },
