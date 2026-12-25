@@ -33896,6 +33896,14 @@
       "use_case": "Figuring out why an old brand domain stopped forwarding after a Cloudflare change, confirming a new A record has spread across public resolvers, generating nginx rules to send a retired subdomain to the main site."
     },
     {
+      "name": "domains.fun",
+      "url": "https://domains.fun/claude-domain-connector",
+      "marker": "C",
+      "category": "Cloud and Infrastructure",
+      "description": "Tracks domain renewals and incoming offers, compares estimated resale ranges with reported sales, and drafts sale pages for owner review.",
+      "use_case": "Checking whether an offer on a domain due for renewal next week falls within its estimated range, drafting a sale page for an unused side project without publishing it."
+    },
+    {
       "name": "Domainyze Domain Tools",
       "url": "https://domainyze.com/integrations/mcp",
       "marker": "C",
