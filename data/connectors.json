@@ -201923,6 +201923,14 @@
       "subcategory": "Company and Market Intelligence",
       "description": "Answers questions about robots, robotaxis, autonomous vehicles and drones from the DEPLOY registry, with prices, deployments, incidents, makers, funding and regulations labeled by evidence level and a record link to cite, compares records, shows what changed over time, checks claims against the record, and on request proposes sourced corrections or, with a free account, creates change alerts.",
       "use_case": "Checking whether a humanoid robot's price is confirmed or only claimed, listing the cities where a robotaxi company operates, comparing two delivery robots on price and incidents."
+    },
+    {
+      "name": "Syro",
+      "url": "https://syro.ai",
+      "marker": "C",
+      "category": "Ecommerce and Marketplace Selling",
+      "description": "Builds and edits a Syro website and store, including pages, physical and digital products, coupons, bookings, courses, memberships and email drafts, saves content edits as drafts until they are committed, holds actions such as order fulfilment and campaign sends for approval, and reads orders, customers and sales analytics.",
+      "use_case": "Drafting a product page with a launch coupon on a branch, checking which orders still need tracking numbers, reviewing last month's sales."
     }
   ],
   "held": [

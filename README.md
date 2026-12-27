@@ -4,9 +4,9 @@
   <img src="media/banner.svg" alt="Awesome Claude Connectors" width="800">
 </p>
 
-> A comprehensive directory of the connectors in Anthropic's [Claude Connectors catalog](https://www.anthropic.com/partners/mcp) — 23,727 MCP integrations across both catalog surfaces (the curated web directory and the in-app catalog, which additionally surfaces community-built and desktop-extension connectors), plus 607 held pending vendor verification, organized by category with descriptions and use cases.
+> A comprehensive directory of the connectors in Anthropic's [Claude Connectors catalog](https://www.anthropic.com/partners/mcp) — 23,728 MCP integrations across both catalog surfaces (the curated web directory and the in-app catalog, which additionally surfaces community-built and desktop-extension connectors), plus 607 held pending vendor verification, organized by category with descriptions and use cases.
 
-**Last updated:** December 18, 2026 | **Connectors tracked:** 23,727 listed + 607 held | **Categories:** 33
+**Last updated:** December 18, 2026 | **Connectors tracked:** 23,728 listed + 607 held | **Categories:** 33
 
 If this list saved you a search, [star it](https://github.com/rdmgator12/awesome-claude-connectors) so the next person can find it.
 
@@ -57,7 +57,7 @@ Each category has its own page; the list outgrew what GitHub will render as a si
 | [Desktop Automation](categories/desktop-automation.md)                                       | 23         |
 | [Development Tools](categories/development-tools.md)                                         | 834        |
 | [Documents and Files](categories/documents-and-files.md)                                     | 438        |
-| [Ecommerce and Marketplace Selling](categories/ecommerce-and-marketplace-selling.md)         | 587        |
+| [Ecommerce and Marketplace Selling](categories/ecommerce-and-marketplace-selling.md)         | 588        |
 | [Education](categories/education.md)                                                         | 590        |
 | [Entertainment](categories/entertainment.md)                                                 | 406        |
 | [Finance and Trading](categories/finance-and-trading.md)                                     | 2,137      |
