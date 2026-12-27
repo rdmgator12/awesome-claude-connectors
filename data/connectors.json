@@ -201923,6 +201923,14 @@
       "subcategory": "Company and Market Intelligence",
       "description": "Answers questions about robots, robotaxis, autonomous vehicles and drones from the DEPLOY registry, with prices, deployments, incidents, makers, funding and regulations labeled by evidence level and a record link to cite, compares records, shows what changed over time, checks claims against the record, and on request proposes sourced corrections or, with a free account, creates change alerts.",
       "use_case": "Checking whether a humanoid robot's price is confirmed or only claimed, listing the cities where a robotaxi company operates, comparing two delivery robots on price and incidents."
+    },
+    {
+      "name": "IPtorch Patent Search",
+      "url": "https://iptorch.com",
+      "marker": "C",
+      "category": "Legal",
+      "description": "Searches 7.2M+ US utility grants (1976+) and European EP publications (Dec 1978+, A1/A2/B1/B2) in mechanical CPC fields, inspects full patent text, and looks up patent families.",
+      "use_case": "Running mechanical prior-art searches, inspecting patent claims and specifications, and checking patent family members during invalidity or patentability analysis."
     }
   ],
   "held": [
