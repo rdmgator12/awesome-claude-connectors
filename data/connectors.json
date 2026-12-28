@@ -201929,7 +201929,7 @@
       "url": "https://iptorch.com",
       "marker": "C",
       "category": "Legal",
-      "description": "Searches 7.2M+ US utility grants (1976+) and European EP publications (Dec 1978+, A1/A2/B1/B2) in mechanical CPC fields, inspects full patent text, and looks up patent families.",
+      "description": "Searches 6.2M+ US utility grants (1976+) and European EP publications (Dec 1978+, A1/A2/B1/B2) in mechanical CPC fields, inspects full patent text, and looks up patent families.",
       "use_case": "Running mechanical prior-art searches, inspecting patent claims and specifications, and checking patent family members during invalidity or patentability analysis."
     }
   ],
