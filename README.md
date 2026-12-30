@@ -4,9 +4,9 @@
   <img src="media/banner.svg" alt="Awesome Claude Connectors" width="800">
 </p>
 
-> A comprehensive directory of the connectors in Anthropic's [Claude Connectors catalog](https://www.anthropic.com/partners/mcp) — 23,727 MCP integrations across both catalog surfaces (the curated web directory and the in-app catalog, which additionally surfaces community-built and desktop-extension connectors), plus 607 held pending vendor verification, organized by category with descriptions and use cases.
+> A comprehensive directory of the connectors in Anthropic's [Claude Connectors catalog](https://www.anthropic.com/partners/mcp) — 23,728 MCP integrations across both catalog surfaces (the curated web directory and the in-app catalog, which additionally surfaces community-built and desktop-extension connectors), plus 607 held pending vendor verification, organized by category with descriptions and use cases.
 
-**Last updated:** December 18, 2026 | **Connectors tracked:** 23,727 listed + 607 held | **Categories:** 33
+**Last updated:** December 18, 2026 | **Connectors tracked:** 23,728 listed + 607 held | **Categories:** 33
 
 If this list saved you a search, [star it](https://github.com/rdmgator12/awesome-claude-connectors) so the next person can find it.
 
@@ -67,7 +67,7 @@ Each category has its own page; the list outgrew what GitHub will render as a si
 | [Legal](categories/legal.md)                                                                 | 860        |
 | [Lifestyle and Local](categories/lifestyle-and-local.md)                                     | 2,646      |
 | [Market Data and Investment Research](categories/market-data-and-investment-research.md)     | 507        |
-| [Marketing and Sales](categories/marketing-and-sales.md)                                     | 2,068      |
+| [Marketing and Sales](categories/marketing-and-sales.md)                                     | 2,069      |
 | [Observability and Monitoring](categories/observability-and-monitoring.md)                   | 202        |
 | [Productivity](categories/productivity.md)                                                   | 2,479      |
 | [Project Management](categories/project-management.md)                                       | 508        |

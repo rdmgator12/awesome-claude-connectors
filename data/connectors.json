@@ -44,6 +44,15 @@
   ],
   "connectors": [
     {
+      "name": "Blazon Agency",
+      "url": "https://blazonagency.com",
+      "marker": "C",
+      "category": "Marketing and Sales",
+      "subcategory": "Brand Management and Content Creation",
+      "description": "Searches and reads product launch agency Blazon Agency's published services, case studies and guides on go-to-market, branding, PR, advertising, Product Hunt and hardware launches, without sign-in.",
+      "use_case": "Finding case studies for a wearable launch, pulling a guide on preparing a Product Hunt launch into a planning document, checking which services cover a software release."
+    },
+    {
       "name": "PlayDrop",
       "url": "https://www.playdrop.ai",
       "marker": "C",
