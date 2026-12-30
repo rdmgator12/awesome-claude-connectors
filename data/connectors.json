@@ -149383,6 +149383,22 @@
       "use_case": "Finding the municipal law that applies to a case, then pulling federal precedents with their citations."
     },
     {
+      "name": "RA Legal: Turkish Citizenship by Investment",
+      "url": "https://ralegal.com.tr/tools/ai-assistant",
+      "marker": "C",
+      "category": "Legal",
+      "description": "Turkish citizenship by investment: cost calculator, route comparison, document checklist and timeline check, with programme rules and guides from an Istanbul law firm.",
+      "use_case": "Working out what Turkish citizenship by investment costs for a family of four, listing the documents each family member needs, checking whether a file waiting 8 months for the decision is normal."
+    },
+    {
+      "name": "RA Legal Intake",
+      "url": "https://ralegal.com.tr",
+      "marker": "C",
+      "category": "Legal",
+      "description": "Turkish citizenship by investment enquiries to an Istanbul law firm, with documents shared through a one-time secure link outside the chat.",
+      "use_case": "Sending Ra Legal an enquiry about Turkish citizenship for a family, getting a secure link for sending a passport copy."
+    },
+    {
       "name": "Nuit Egypt: private journeys in Egypt",
       "url": "https://nuit-egypt.com",
       "marker": "C",

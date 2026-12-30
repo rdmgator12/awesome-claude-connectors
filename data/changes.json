@@ -24766,6 +24766,15 @@
       ],
       "removed": [],
       "renamed": []
+    },
+    {
+      "date": "2026-12-30",
+      "added": [
+        "ra-legal-intake",
+        "ra-legal-turkish-citizenship-by-investment"
+      ],
+      "removed": [],
+      "renamed": []
     }
   ]
 }
