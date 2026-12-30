@@ -177512,6 +177512,14 @@
       "use_case": "Marking two teachers absent and generating fair proxy period assignments, reviewing pending staff leave requests, adjusting a single covered period manually."
     },
     {
+      "name": "Warmr",
+      "url": "https://warmr.pt-pro.ch/en/",
+      "marker": "C",
+      "category": "Social Media and Influencer Marketing",
+      "description": "Drafts, schedules, moves and cancels posts for Instagram, TikTok, LinkedIn and YouTube, lists the media library and publication calendar, reports account statistics, and posts confirmed replies to comments.",
+      "use_case": "Preparing a Reel for Thursday evening from an uploaded video, checking what goes out this week, answering the comments still waiting under a post."
+    },
+    {
       "name": "Publer",
       "url": "https://publer.com/help/en/article/how-to-connect-claude-with-publers-mcp-1s22vvm/",
       "marker": "C",
