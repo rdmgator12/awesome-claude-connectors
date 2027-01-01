@@ -2,6 +2,17 @@
 
 Counting convention: **listed** = entries in category sections; **held** = rows in Held for Verification; **tracked** = listed + held. Sweep deltas are stated as the net change in listed entries; gross additions are called out separately where they differ (renames and variant merges make a naive name-diff overcount).
 
+## 2027-01-01 — Development Tools and Social Media move to subcategory pages (30,896 listed; held 809, unchanged)
+
+Data-only change. Every Development Tools entry (1,000) and every Social Media and Influencer Marketing entry (917) gets one of the headings added below. Nothing else about any entry changed, which a field-by-field comparison with the previous data confirmed.
+
+- **Development Tools:** App Builders and Hosting (140), Code and Engineering Planning (167), Developer APIs and Utilities (124), Documentation and References (176), Hardware Engineering and Games (86), MCP Servers and Tool Directories (94), Testing and Releases (213).
+- **Social Media and Influencer Marketing:** Influencer and Creator Partnerships (97), LinkedIn X and Community Networks (95), Social Inbox and DM Automation (224), Social Metrics and Trend Research (117), Social Post Scheduling and Publishing (248), Social Post Writing and Planning (136).
+
+**How they were sorted.** Ten batches, each read against written definitions and tie-break rules with the entry's description, use case and first tool names. A script checked names, order and headings. Two seeded samples of 45 were then read against the rules by a different reader, who found none of the 90 clearly misplaced. 87 entries fit no heading well and sit in the nearest one. The largest page is now SEO and Web (382 KB).
+
+**Checked.** All ten checks in `CLAUDE.md` exit 0.
+
 ## 2027-01-01 — subcategory headings for Development Tools and Social Media (30,896 listed; held 809, unchanged)
 
 Thirteen headings in `SUBCATEGORIES` (`scripts/generate_readme.py`): seven for Development Tools and six for Social Media and Influencer Marketing. CONTRIBUTING and the pull request template now name ten categories with subcategories.
