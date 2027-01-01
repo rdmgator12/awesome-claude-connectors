@@ -2,6 +2,94 @@
 
 Counting convention: **listed** = entries in category sections; **held** = rows in Held for Verification; **tracked** = listed + held. Sweep deltas are stated as the net change in listed entries; gross additions are called out separately where they differ (renames and variant merges make a naive name-diff overcount).
 
+## 2027-01-01 — eleventh Splice: the first useful print (30,896 listed; held 809, unchanged)
+
+A new Splice in the README tip and in `docs/stacks/`. No entry changes: `data/connectors.json` and `data/changes.json` are untouched.
+
+**The Splice.** [The first useful print](stacks/2027-01-01-first-useful-print.md): `Kiln 3D Printing` and `ParaMat3D` (both new in the twelfth sweep) with `Part Dimensions & CAD (Xem Studio)` and `OwlCAD`, running in Claude. A family makes a part that has to fit something real: sourced dimensions from Xem Studio, a checked model from OwlCAD, filament settings and a job check from ParaMat3D, and a print that Kiln starts only after a person approves it. Two new connectors and two proven ones, as the composition rule in CONTRIBUTING asks. Marked composed, not yet field-tested.
+
+**Checked against.** Each step names only what the connector's directory feed record of 2027-01-01 states (`description` and `tool_names`). Kiln's and ParaMat3D's own home pages were read the same day.
+
+**Checked.** All eight checks in `CLAUDE.md` exit 0. `site-data/stacks.json` goes from 10 Splices to 11.
+
+## 2027-01-01 — 17 verified name records, one fixed id, and their 18 entries (30,878 → 30,896 listed; held 809, unchanged)
+
+Maintainer follow-up to the twelfth sweep below, kept apart from the data change because it edits `scripts/`. The records and the entries land together: each check fails on one without the other.
+
+- **`VERIFIED` records, 17** (`scripts/name_url_check.py`, 54 → 71): `UYO eSIM`, `NoWaste MCP`, `Colada Ads`, `Obscure Exhibit`, `Venster`, `SVI Investing`, `Any&All`, `Avantajım Net`, `Hỏi đáp luật`, `Traditional Zürich`, `MDING AI`, `Mini in München`, `뚜띠 (tutti)`, `Cypher AI`, `Habits Shape Life`, `CertIndex` and `Future Micro Mold Lab`. Each record says what the site calls itself, read directly on 2027-01-01.
+- **Fixed id, 1** (`ID_OVERRIDES` in `scripts/export_site_data.py`): `Nivadu (නිවාඩු) — Sri Lankan holidays` is `nivadu-sri-lankan-holidays`. The id rule has no case for Sinhala vowel signs and stops rather than guess.
+- **Heading retired:** Small Business and Field Operations leaves `SUBCATEGORIES`. No entry has used it since its entries moved to four headings.
+
+**Checked.** All eight checks in `CLAUDE.md` exit 0, and `name_url_check.py` reports 0 unverified and 0 stale.
+
+## 2027-01-01 — twelfth feed-era sweep (23,697 → 30,878 listed; held 650 → 809)
+
+Data-only change (no script, workflow or template changes). Directory feed read on 2027-01-01: 31,702 servers (11 `anthropic`, 30,391 `community`, 1,300 `partner`). Web sitemap read the same day. Supersedes the feed-diff reports #131 and #147.
+
+- **Added, 7,188:** 7,120 new entries and 68 that leave Held, each now with a page that carries its whole name. By category: Productivity 1115, Lifestyle and Local 1066, Finance and Trading 591, Marketing and Sales 476, Design and Creative 441, Travel 317, Data and Analytics 281, Legal 274, SEO and Web 214, Education 206, Social Media and Influencer Marketing 204, Development Tools 172, Jobs 171, Ecommerce and Marketplace Selling 160, Communication 158, Entertainment 133, Market Data and Investment Research 120, AI and ML 118, CMS and Web Building 110, Security 106, Ticketing and Events 102, Government and Nonprofit 100, Healthcare and Life Sciences 94, Cloud and Infrastructure 87, Project Management 78, Customer Support 77, Documents and Files 70, Research and Academic 53, Observability and Monitoring 32, Calendar and Scheduling 28, Automation and Integration 25, Desktop Automation 7, SAP 2.
+- **New held rows, 227:** no page found that names the product, or a page shared with a sibling.
+- **Removed, 7**, each absent from the feed and the sitemap with a 404 directory page: `Command Mail`, `Eroya Financial Data`, `EXANTE`, `Hook & Cliff`, `Prosta`, `Transcribe.solutions`, `Unsplash`.
+- **Renamed in place, 7**, same vendor and endpoint: `Hirevelle` is now `Hovictor`; `RankPilot` is now `SEO Audit by RankPilot`; `SynchGTM` is now `Synch Sales Coach`; `Troubadour` is now `Troubadour for Investors`; `V by Village Endurance` is now `V by Village Endurance: Race Finder and Training Plans`; `POMA Grill` is now `POMA index4.ai`; `Chime Scheduler: LinkedIn Post & Social Media Scheduler` is now `Chime Scheduler: LinkedIn Post & Social Media Scheduler, Planner & Content Calendar`.
+- **Tier, 2:** `auxi` and `Paycor WISE Assistant` move from Community to partner.
+- **Web-address names, 3**, listed under the catalog's author name: `PropUp LLC`, `CONSOLIDARE CONTINUUM S.R.L.` and `Seencio`.
+- **Left for a maintainer follow-up, 18:** 17 names close to a misspelling of their own domain, which need a `VERIFIED` record, and one Sinhala-script name that needs a fixed id.
+- **Left out, 2:** a vape retailer's law and tax lookup, under the tobacco and nicotine rule, and a Brazilian condominium app whose name a commit check reads as a clinician's.
+
+**How links were checked.** About 8,000 vendor pages were fetched directly, then 3,346 alternate pages from the catalog records for those that did not name the product, then a fetch service for pages that block scripts. An entry is listed only when a page title, site name or heading carries the product's name. 68 pages whose title is in another script or under a shorter brand were accepted by hand, each with its reason recorded.
+
+**How the text was checked.** Entries were written from the catalog record only, in 73 batches, and each batch was reviewed statement by statement by a different model: 6,014 passed as written, 1,061 had a small fix and 113 a misleading statement corrected. A third, refute-first read of a seeded sample of 146 found no misleading statement and 13 small ones, all fixed.
+
+**Page sizes.** The largest files are `README.md` (443 KB, mostly the Held table), Development Tools (437 KB) and Social Media and Influencer Marketing (432 KB) against the 500 KB limit, so each needs a split before another sweep of this size.
+
+**Checked.** All eight checks in `CLAUDE.md` exit 0. `data/changes.json` records 7,188 added, 7 removed and 7 renamed.
+
+## 2027-01-01 — Design and Creative, Legal and the business entries move to subcategory pages (23,697 listed; held 650, unchanged)
+
+Every Design and Creative entry (867), every Legal entry (861) and every entry under Small Business and Field Operations (864) gets one of the headings added below. Each heading has its own page, so 18 pages replace one page and two single-page categories become indexes. Nothing else about any entry changed, which a field-by-field comparison with the previous data confirmed.
+
+**How they were sorted.** Twelve batches, each read against written definitions and tie-break rules with the entry's description, use case and first tool names. A script checked names, order and headings, and a seeded sample of 36 was read by hand. 174 entries fit no heading well and sit in the nearest one.
+
+**Checked.** All eight checks in `CLAUDE.md` exit 0.
+
+## 2027-01-01 — subcategory headings for Design and Creative and Legal, and four business headings in Productivity (23,697 listed; held 650, unchanged)
+
+Design and Creative and Legal each get seven subcategory headings in `SUBCATEGORIES` (`scripts/generate_readme.py`), and Productivity gets four: Back Office Property and Compliance, Bookings Venues and Point of Sale, Field Service Construction and Maintenance, and Inventory Production and Logistics. CONTRIBUTING and the pull request template now name eight categories with subcategories.
+
+**Why now.** The generator refuses a page over 500,000 bytes. The directory feed grew by about 7,400 unlisted servers in two weeks, and at that mix the Small Business and Field Operations page (406,285 bytes) would pass the limit in the next sweep, with Legal (about 390,000) and Design and Creative (about 371,000) close behind (an estimate from recent additions).
+
+**No entry changes.** No entry uses a new heading yet, so the generated files are byte-identical. The entries move in a separate data pull request, as CONTRIBUTING asks. The four business headings replace Small Business and Field Operations, which stays in the list until its entries have moved.
+
+**Checked.** All eight checks in `CLAUDE.md` exit 0.
+
+## 2027-01-01 — contributor requests and the two-week link triage (23,727 → 23,697 listed; held 607 → 650)
+
+Data-only change (no script, workflow or template changes), applied before the twelfth feed-era sweep. Catalog capture date stays `2026-12-18`.
+
+**Added, 13**, each found in the directory feed on 2027-01-01 (31,702 servers) and written against its catalog record and tool names: `Tenderline.uk UK Public Procurement` (#128), `domains.fun` (#130), `Syro` (#136), `IPtorch Patent Search` (#137), `RA Legal: Turkish Citizenship by Investment` and `RA Legal Intake` (#142), `Blazon Agency` (#143), `Warmr` (#144), `Gradually AI Benchmarks` (#133), `whichprogram` (#132), `Clino: Swiss household employment` (#138), `Onbiom` (#140) and `Altworthy` (#141). Some submitted text was edited to match the record: the Tenderline entry takes its catalog name and `C` marker, IPtorch's has no patent-family lookup because no tool performs one, and Blazon's covers the planning tools added since.
+
+**Updated, 3:** `ChefOS` moves to `usechefos.com`, where `chefos.us` now redirects (#134). `BOIM` drops procurement cards and bid notices, which its catalog record no longer carries (#145). `Skryvo` gains blog articles and pictures, which its connector page lists as tools (#127).
+
+**Link triage (#124 and #139).** All 131 links in the 2026-12-28 check were fetched again directly on 2027-01-01, and each failing entry's documentation, endpoint and policy pages too.
+
+- **Moved to Held, 43:** 41 that failed both weekly checks and the direct fetch with no other page naming the product, plus `AgenticCart` (its site says it is shutting down) and `Handsome Local` (HTTP 410).
+- **Re-pointed, 9**, each to a page that answers and names the product: `Data Cleaner`, `Tasawur`, `HealthcareBase`, `Clearparty`, `Billy Bets`, `Aisle Wedding`, `ShinAPI`, `VibeFix` and `PermitOps`.
+- **Kept, 8 repeat failures:** 7 answer normally, and `포켓CU (PocketCU)` reads through a fetch service.
+- **One strike, 42:** failed for the first time in the 2026-12-28 check and still failing. They wait for the next one.
+
+**Checked.** `generate_readme.py --selftest` and `--check`, `export_site_data.py --check` and `--selftest`, `name_url_check.py --selftest` and live, `feed_diff.py --selftest`, `awesome-lint` and `bash scripts/lint_category_pages.sh` (`78` linted, `0` entry-level errors): all exit 0. `data/changes.json` records 13 added, 43 removed, 0 renamed.
+
+## 2026-12-27 — tenth Splice: the ground beneath us (23,727 listed and 607 held, unchanged)
+
+A new Splice in `docs/stacks/`, the first with more than four connectors. No entry changes: `data/connectors.json` and `data/changes.json` are untouched (`23,727` listed and `607` held). The README tip is also unchanged: it still shows the ninth Splice, because 24 connectors is a long tip and moving it is the maintainer's call.
+
+**The Splice.** [The ground beneath us](stacks/2026-12-27-ground-beneath-us.md): 24 connectors in six phases, running in Claude. Residents of a mobile-home park get a sale notice and try to make an offer for the land before a legal deadline. `FloodSimple Research` and `Publick` are new (both added in the 2026-12-18 sweep), and the other 22 are proven, as the composition rule in CONTRIBUTING asks. Marked composed, not yet field-tested.
+
+**Checked against.** Every connector name and link matches its `data/connectors.json` entry. All 24 were live in the directory feed on 2026-12-27, and each step was compared with the vendor's own pages or source code. The draft used `Atria - Site Intelligence` for the parcel and owner; its site has answered `402` since the 2026-12-21 link check, so on 2027-01-01 that step moved to `Realie`, whose catalog record covers parcel records and owners in all 50 states. The documentation covers the whole job for 20 (for `Realie`, its catalog record). It covers part of it for four: `PermitStack` and `Publick` by place, `Company Registry Lookup` by state, and `CREparser Deal Review` because its maker doesn't mention lot-rent rolls. Only the legal research step was run (Midpage, on Maine's 10 M.R.S. section 9094-A and *Crown Communities v. Austin*, SJC-13841). No other connector was run.
+
+**Files.** `docs/stacks/2026-12-27-ground-beneath-us.md` (new); `site-data/stacks.json` regenerated (from 9 Splices to 10).
+
+**Checked.** `generate_readme.py --selftest` and `--check`, `export_site_data.py --check` and `--selftest`, `name_url_check.py --selftest`, `feed_diff.py --selftest`, `awesome-lint`, and `bash scripts/lint_category_pages.sh` (`78` linted, `0` entry-level errors) all exit 0.
+
 ## 2026-12-22 — Deploy Report leaves Held (23,726 → 23,727 listed; held 608 → 607)
 
 One entry, as its founder asked in [#125](https://github.com/rdmgator12/awesome-claude-connectors/issues/125). Data-only change (no script, workflow or template changes). Catalog capture date stays `2026-12-18`.

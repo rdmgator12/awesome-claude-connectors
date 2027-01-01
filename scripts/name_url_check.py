@@ -149,6 +149,40 @@ VERIFIED = {
     ("Widełki Płacowe", "widelkiplacowe.pl"):
         "site title is 'Widełki płacowe i kalkulatory wynagrodzeń 2026'; the domain transliterates Polish 'ł' to 'l' (verified 2026-12-18)",
 
+    ("UYO eSIM", "www.uyosim.com"):
+        "og:site_name is 'UYO eSIM'; the domain runs UYO and SIM together (verified 2027-01-01)",
+    ("NoWaste MCP", "www.nowasteapp.com"):
+        "site title is 'NoWaste - Food Inventory App for Fridge, Freezer & Pantry'; the domain adds 'app' (verified 2027-01-01)",
+    ("Colada Ads", "ads.coladaapp.io"):
+        "og:site_name is 'Colada Ads'; the domain adds 'app' (verified 2027-01-01)",
+    ("Obscure Exhibit", "www.obscurexhibit.com"):
+        "og:site_name is 'Obscure Exhibit'; the domain shares one 'e' between the two words (verified 2027-01-01)",
+    ("Venster", "vnstr.nl"):
+        "og:site_name is 'Venster' (a Dutch journey planner); the domain drops the vowels (verified 2027-01-01)",
+    ("SVI Investing", "app.svinvesting.com"):
+        "site title is 'SVI - Systematic Value Investing' and the catalog author is SVI Investing; the domain shares the 'I' (verified 2027-01-01)",
+    ("Any&All", "anynall.com"):
+        "og:site_name is 'Any & All'; the domain spells the '&' as 'n' (verified 2027-01-01)",
+    ("Avantajım Net", "avantajimnet.com"):
+        "og:site_name is 'Avantajım Net'; the domain writes the dotless i as 'i' (verified 2027-01-01)",
+    ("Hỏi đáp luật", "hoidapluat.vn"):
+        "og:site_name is 'Hỏi đáp luật'; the domain is the name without Vietnamese marks (verified 2027-01-01)",
+    ("Traditional Zürich", "traditional-zuerich.ch"):
+        "og:site_name is 'Traditional Zürich'; the domain writes the umlaut as 'ue' (verified 2027-01-01)",
+    ("MDING AI", "ai-api.mdinggn.com"):
+        "page title closes with 'MDING AI' and the catalog author is MDINGGN SOLUTION TECH (verified 2027-01-01)",
+    ("Mini in München", "miniinmuenchen.de"):
+        "site title opens with 'Mini in München'; the domain writes the umlaut as 'ue' (verified 2027-01-01)",
+    ("뚜띠 (tutti)", "2utti.com"):
+        "og:site_name is '뚜띠', read tutti; the domain writes it '2utti' (verified 2027-01-01)",
+    ("Cypher AI", "cypherbio.ai"):
+        "og:site_name is 'Cypher AI' (a life-science lab notebook); the domain adds 'bio' (verified 2027-01-01)",
+    ("Habits Shape Life", "habit-shape-life.pages.dev"):
+        "page title is 'Habits Shape Life'; the host drops the 's' (verified 2027-01-01)",
+    ("CertIndex", "www.ctindex.io"):
+        "og:site_name is 'CertIndex'; the domain shortens it to 'ctindex' (verified 2027-01-01)",
+    ("Future Micro Mold Lab", "www.futuremicromoldllc.com"):
+        "site title opens with 'Future Micro Mold' and the catalog author is Future Micro Mold LLC (verified 2027-01-01)",
 }
 
 
