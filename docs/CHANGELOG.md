@@ -2,6 +2,16 @@
 
 Counting convention: **listed** = entries in category sections; **held** = rows in Held for Verification; **tracked** = listed + held. Sweep deltas are stated as the net change in listed entries; gross additions are called out separately where they differ (renames and variant merges make a naive name-diff overcount).
 
+## 2027-01-01 — New this sweep: ten finds (30,896 listed; held 809, unchanged)
+
+Editorial change: a `sweep` block in `data/editorial.json`, for the website. No entry changes.
+
+**The picks:** `Bus Notice`, `Taiwan Dictionary`, `Zürcher Quellensuche`, `sdev.in Indian language tools`, `Pakistan Data Atlas`, `BrailleScore`, `Kamtzan`, `Bird Atlas of Serbia`, `OZ Cut List`, `Paddle the Ohio`.
+
+**How they were chosen.** Claude read all 7,219 entries added on 2027-01-01 in five parts, which gave 40 nominations, and chose ten for doing something specific, across subjects and countries. None is a paid placement, and none has been tested: each reason comes from the connector's catalog record or its own page. A separate reader checked every claim against the records and the products' own pages, and the limits it found missing were added.
+
+**Checked.** All ten checks in `CLAUDE.md` exit 0.
+
 ## 2027-01-01 — last-checked dates and filter facts for the list (30,896 listed; held 809, unchanged)
 
 Data-only change: `data/signals.json` and the website feed built from it. No entry changes.
