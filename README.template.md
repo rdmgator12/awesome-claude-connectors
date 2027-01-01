@@ -45,9 +45,7 @@ Each category has its own page; the list outgrew what GitHub will render as a si
 
 ## Held for Verification
 
-Every link on the category pages has been checked against the live page — a URL ships only when the page content confirms the product. These catalog entries are real (each appears in the in-app connectors catalog) but no vendor URL could be confirmed for them yet, so they are listed here without a link rather than with a guessed or generic one. If you are the vendor, or know the canonical product page, open an issue or PR with the URL — the entry graduates to its category once the page confirms the product.
-
-{{HELD_TABLE}}
+Every link on the category pages has been checked against the live page: a URL ships only when the page content confirms the product. Another {{HELD}} catalog entries are real but have no confirmed vendor page yet, so they are listed without a link, each with the reason, in [HELD.md](HELD.md). If you are the vendor, or know the product's own page, open an issue or PR with the URL.
 
 ## Related
 
