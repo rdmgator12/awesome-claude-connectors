@@ -125,6 +125,15 @@ SUBCATEGORIES = {
         "Print Production and Physical Products",
         "Video and Audio Production",
     ),
+    "Development Tools": (
+        "App Builders and Hosting",
+        "Code and Engineering Planning",
+        "Developer APIs and Utilities",
+        "Documentation and References",
+        "Hardware Engineering and Games",
+        "MCP Servers and Tool Directories",
+        "Testing and Releases",
+    ),
     "Finance and Trading": (
         "Accounting Payroll and Financial Planning",
         "Business Banking and Spend Management",
@@ -174,6 +183,14 @@ SUBCATEGORIES = {
         "Tasks Planning and Habits",
         "Team HR and Time Tracking",
         "Thinking Tools and Utilities",
+    ),
+    "Social Media and Influencer Marketing": (
+        "Influencer and Creator Partnerships",
+        "LinkedIn X and Community Networks",
+        "Social Inbox and DM Automation",
+        "Social Metrics and Trend Research",
+        "Social Post Scheduling and Publishing",
+        "Social Post Writing and Planning",
     ),
     "Travel": (
         "Flights and Airports",

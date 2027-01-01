@@ -2,6 +2,16 @@
 
 Counting convention: **listed** = entries in category sections; **held** = rows in Held for Verification; **tracked** = listed + held. Sweep deltas are stated as the net change in listed entries; gross additions are called out separately where they differ (renames and variant merges make a naive name-diff overcount).
 
+## 2027-01-01 — subcategory headings for Development Tools and Social Media (30,896 listed; held 809, unchanged)
+
+Thirteen headings in `SUBCATEGORIES` (`scripts/generate_readme.py`): seven for Development Tools and six for Social Media and Influencer Marketing. CONTRIBUTING and the pull request template now name ten categories with subcategories.
+
+**Why now.** At 437 KB and 432 KB, both pages were close to the 500 KB limit and would have passed it within a sweep or two.
+
+**No entry changes.** No entry uses a new heading yet, so the generated files are byte-identical. The entries move in a separate data pull request.
+
+**Checked.** All ten checks in `CLAUDE.md` exit 0.
+
 ## 2027-01-01 — last-checked dates, filters and forwarding for old links in the website feed (30,896 listed; held 809, unchanged)
 
 Tooling change. The feed gains fields and one file; nothing existing changes shape, so `schema_version` stays 1. The data arrives in a separate pull request.
