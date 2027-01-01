@@ -2,6 +2,16 @@
 
 Counting convention: **listed** = entries in category sections; **held** = rows in Held for Verification; **tracked** = listed + held. Sweep deltas are stated as the net change in listed entries; gross additions are called out separately where they differ (renames and variant merges make a naive name-diff overcount).
 
+## 2027-01-01 — 17 verified name records, one fixed id, and their 18 entries (30,878 → 30,896 listed; held 809, unchanged)
+
+Maintainer follow-up to the twelfth sweep below, kept apart from the data change because it edits `scripts/`. The records and the entries land together: each check fails on one without the other.
+
+- **`VERIFIED` records, 17** (`scripts/name_url_check.py`, 54 → 71): `UYO eSIM`, `NoWaste MCP`, `Colada Ads`, `Obscure Exhibit`, `Venster`, `SVI Investing`, `Any&All`, `Avantajım Net`, `Hỏi đáp luật`, `Traditional Zürich`, `MDING AI`, `Mini in München`, `뚜띠 (tutti)`, `Cypher AI`, `Habits Shape Life`, `CertIndex` and `Future Micro Mold Lab`. Each record says what the site calls itself, read directly on 2027-01-01.
+- **Fixed id, 1** (`ID_OVERRIDES` in `scripts/export_site_data.py`): `Nivadu (නිවාඩු) — Sri Lankan holidays` is `nivadu-sri-lankan-holidays`. The id rule has no case for Sinhala vowel signs and stops rather than guess.
+- **Heading retired:** Small Business and Field Operations leaves `SUBCATEGORIES`. No entry has used it since its entries moved to four headings.
+
+**Checked.** All eight checks in `CLAUDE.md` exit 0, and `name_url_check.py` reports 0 unverified and 0 stale.
+
 ## 2027-01-01 — twelfth feed-era sweep (23,697 → 30,878 listed; held 650 → 809)
 
 Data-only change (no script, workflow or template changes). Directory feed read on 2027-01-01: 31,702 servers (11 `anthropic`, 30,391 `community`, 1,300 `partner`). Web sitemap read the same day. Supersedes the feed-diff reports #131 and #147.

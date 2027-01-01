@@ -4,9 +4,9 @@
   <img src="media/banner.svg" alt="Awesome Claude Connectors" width="800">
 </p>
 
-> A comprehensive directory of the connectors in Anthropic's [Claude Connectors catalog](https://www.anthropic.com/partners/mcp) — 30,878 MCP integrations across both catalog surfaces (the curated web directory and the in-app catalog, which additionally surfaces community-built and desktop-extension connectors), plus 809 held pending vendor verification, organized by category with descriptions and use cases.
+> A comprehensive directory of the connectors in Anthropic's [Claude Connectors catalog](https://www.anthropic.com/partners/mcp) — 30,896 MCP integrations across both catalog surfaces (the curated web directory and the in-app catalog, which additionally surfaces community-built and desktop-extension connectors), plus 809 held pending vendor verification, organized by category with descriptions and use cases.
 
-**Last updated:** January 1, 2027 | **Connectors tracked:** 30,878 listed + 809 held | **Categories:** 33
+**Last updated:** January 1, 2027 | **Connectors tracked:** 30,896 listed + 809 held | **Categories:** 33
 
 If this list saved you a search, [star it](https://github.com/rdmgator12/awesome-claude-connectors) so the next person can find it.
 
@@ -45,9 +45,9 @@ Each category has its own page; the list outgrew what GitHub will render as a si
 
 | Category                                                                                     | Connectors |
 | -------------------------------------------------------------------------------------------- | ---------- |
-| [AI and ML](categories/ai-and-ml.md)                                                         | 485        |
+| [AI and ML](categories/ai-and-ml.md)                                                         | 486        |
 | [Automation and Integration](categories/automation-and-integration.md)                       | 164        |
-| [Calendar and Scheduling](categories/calendar-and-scheduling.md)                             | 230        |
+| [Calendar and Scheduling](categories/calendar-and-scheduling.md)                             | 231        |
 | [Cloud and Infrastructure](categories/cloud-and-infrastructure.md)                           | 454        |
 | [CMS and Web Building](categories/cms-and-web-building.md)                                   | 561        |
 | [Communication](categories/communication.md)                                                 | 647        |
@@ -62,22 +62,22 @@ Each category has its own page; the list outgrew what GitHub will render as a si
 | [Entertainment](categories/entertainment.md)                                                 | 539        |
 | [Finance and Trading](categories/finance-and-trading.md)                                     | 2,726      |
 | [Government and Nonprofit](categories/government-and-nonprofit.md)                           | 438        |
-| [Healthcare and Life Sciences](categories/healthcare-and-life-sciences.md)                   | 543        |
+| [Healthcare and Life Sciences](categories/healthcare-and-life-sciences.md)                   | 544        |
 | [Jobs](categories/jobs.md)                                                                   | 645        |
-| [Legal](categories/legal.md)                                                                 | 1,135      |
-| [Lifestyle and Local](categories/lifestyle-and-local.md)                                     | 3,707      |
-| [Market Data and Investment Research](categories/market-data-and-investment-research.md)     | 625        |
-| [Marketing and Sales](categories/marketing-and-sales.md)                                     | 2,543      |
+| [Legal](categories/legal.md)                                                                 | 1,136      |
+| [Lifestyle and Local](categories/lifestyle-and-local.md)                                     | 3,713      |
+| [Market Data and Investment Research](categories/market-data-and-investment-research.md)     | 626        |
+| [Marketing and Sales](categories/marketing-and-sales.md)                                     | 2,544      |
 | [Observability and Monitoring](categories/observability-and-monitoring.md)                   | 232        |
-| [Productivity](categories/productivity.md)                                                   | 3,594      |
+| [Productivity](categories/productivity.md)                                                   | 3,595      |
 | [Project Management](categories/project-management.md)                                       | 585        |
 | [Research and Academic](categories/research-and-academic.md)                                 | 340        |
 | [SAP](categories/sap.md)                                                                     | 11         |
-| [Security](categories/security.md)                                                           | 508        |
+| [Security](categories/security.md)                                                           | 509        |
 | [SEO and Web](categories/seo-and-web.md)                                                     | 804        |
-| [Social Media and Influencer Marketing](categories/social-media-and-influencer-marketing.md) | 916        |
-| [Ticketing and Events](categories/ticketing-and-events.md)                                   | 365        |
-| [Travel](categories/travel.md)                                                               | 1,311      |
+| [Social Media and Influencer Marketing](categories/social-media-and-influencer-marketing.md) | 917        |
+| [Ticketing and Events](categories/ticketing-and-events.md)                                   | 366        |
+| [Travel](categories/travel.md)                                                               | 1,313      |
 
 ## Held for Verification
 
