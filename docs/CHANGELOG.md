@@ -2,6 +2,16 @@
 
 Counting convention: **listed** = entries in category sections; **held** = rows in Held for Verification; **tracked** = listed + held. Sweep deltas are stated as the net change in listed entries; gross additions are called out separately where they differ (renames and variant merges make a naive name-diff overcount).
 
+## 2027-01-01 — eleventh Splice: the first useful print (30,896 listed; held 809, unchanged)
+
+A new Splice in the README tip and in `docs/stacks/`. No entry changes: `data/connectors.json` and `data/changes.json` are untouched.
+
+**The Splice.** [The first useful print](stacks/2027-01-01-first-useful-print.md): `Kiln 3D Printing` and `ParaMat3D` (both new in the twelfth sweep) with `Part Dimensions & CAD (Xem Studio)` and `OwlCAD`, running in Claude. A family makes a part that has to fit something real: sourced dimensions from Xem Studio, a checked model from OwlCAD, filament settings and a job check from ParaMat3D, and a print that Kiln starts only after a person approves it. Two new connectors and two proven ones, as the composition rule in CONTRIBUTING asks. Marked composed, not yet field-tested.
+
+**Checked against.** Each step names only what the connector's directory feed record of 2027-01-01 states (`description` and `tool_names`). Kiln's and ParaMat3D's own home pages were read the same day.
+
+**Checked.** All eight checks in `CLAUDE.md` exit 0. `site-data/stacks.json` goes from 10 Splices to 11.
+
 ## 2027-01-01 — 17 verified name records, one fixed id, and their 18 entries (30,878 → 30,896 listed; held 809, unchanged)
 
 Maintainer follow-up to the twelfth sweep below, kept apart from the data change because it edits `scripts/`. The records and the entries land together: each check fails on one without the other.
