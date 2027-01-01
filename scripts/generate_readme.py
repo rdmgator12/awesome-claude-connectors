@@ -6,7 +6,7 @@ Usage:
     python3 scripts/generate_readme.py --check  # verify every generated file matches the data (CI)
     python3 scripts/generate_readme.py --selftest  # CI: prove the validator on planted entries, then exit
 
-README.md is the front page (intro, Splice, category index, held table); each
+README.md is the front page (intro, Splice, category index), HELD.md the held table; each
 category's entries live on their own page because GitHub stops rendering a
 markdown file at ~512 KB (the single-file README hit 764 KB on 2026-09-14 and
 went dark from mid-Marketing and Sales onward).
@@ -43,7 +43,7 @@ RENDER_CEILING = 500_000
 TERMINAL = (".", "。", "!")
 INDEX_SECTION = "Categories"
 TAIL_SECTIONS = ("Held for Verification", "Related")
-STRUCTURAL_TOKENS = {"{{TOC}}", "{{CATEGORY_INDEX}}", "{{HELD_TABLE}}"}
+STRUCTURAL_TOKENS = {"{{TOC}}", "{{CATEGORY_INDEX}}"}
 SIMPLE_TOKENS = {
     "{{LISTED}}",
     "{{HELD}}",
@@ -55,6 +55,7 @@ KNOWN_TOKENS = STRUCTURAL_TOKENS | SIMPLE_TOKENS
 
 ENTRY_KEYS = {"name", "url", "marker", "category", "description", "use_case"}
 OPTIONAL_ENTRY_KEYS = {"subcategory"}
+HELD_PAGE = "HELD.md"  # apart from the README since 2027-01-01, when the table was most of its 443 KB
 HELD_KEYS = {"name", "catalog_description", "why_held"}
 HELD_HEADER = ("Connector", "Catalog description", "Why held")
 INDEX_HEADER = ("Category", "Connectors")
@@ -462,7 +463,27 @@ def render_table(header, rows):
 def render_held_table(rows):
     rows = sorted(rows, key=lambda r: r["name"].lower())
     keys = ("name", "catalog_description", "why_held")
-    return render_table(HELD_HEADER, [tuple(r[k] for k in keys) for r in rows])
+    # not padded into columns: HELD.md is outside awesome-lint, and the padding was most of its size
+    cells = [HELD_HEADER, ("---",) * 3] + [tuple(r[k] for k in keys) for r in rows]
+    return "\n".join("| " + " | ".join(c) + " |" for c in cells)
+
+
+def render_held_page(data):
+    lines = [
+        "<!-- Generated from data/connectors.json by scripts/generate_readme.py. Edit the data, not this file. -->",
+        "",
+        "# Held for Verification",
+        "",
+        f"{ALL_CATEGORIES.replace('../', '')} · {len(data['held']):,} held · Last updated {data['meta']['last_updated']}",
+        "",
+        "These entries are real (each appears in the in-app connectors catalog), but no vendor page could be confirmed for them "
+        "yet, so they are listed without a link rather than with a guessed or generic one. If you are the vendor, or know the "
+        "product's own page, open an issue or PR with the URL: the entry moves to its category once the page confirms the product.",
+        "",
+        render_held_table(data["held"]),
+        "",
+    ]
+    return "\n".join(lines)
 
 
 def suppressed_markers(connectors):
@@ -485,7 +506,6 @@ def build_outputs(data, template):
         "{{NCAT}}": str(len(data["categories"])),
         "{{TOC}}": render_toc(),
         "{{CATEGORY_INDEX}}": render_index(data, by_cat),
-        "{{HELD_TABLE}}": render_held_table(data["held"]),
     }
     out = template
     for k, v in subs.items():
@@ -494,7 +514,7 @@ def build_outputs(data, template):
     if leftover:
         sys.exit(f"UNFILLED placeholders: {sorted(set(leftover))}")
 
-    outputs = {"README.md": out.encode("utf-8")}
+    outputs = {"README.md": out.encode("utf-8"), HELD_PAGE: render_held_page(data).encode("utf-8")}
     for cat in data["categories"]:
         for path, text in category_pages(data, cat, by_cat[cat]).items():
             outputs[path] = text.encode("utf-8")
@@ -1245,7 +1265,7 @@ def main():
         sys.exit(
             f"OVER THE RENDER CEILING ({RENDER_CEILING:,} bytes; GitHub stops rendering at ~512 KB): "
             + ", ".join(too_big)
-            + ". A category's own page over it needs subcategories (SUBCATEGORIES), which split it "
+            + ". HELD.md over it needs splitting by letter. A category's own page over it needs subcategories (SUBCATEGORIES), which split it "
             "into a page each; a subcategory's page over it needs that subcategory divided."
         )
     outputs = {REPO / path: b for path, b in built.items()}

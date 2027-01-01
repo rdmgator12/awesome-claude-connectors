@@ -2,6 +2,18 @@
 
 Counting convention: **listed** = entries in category sections; **held** = rows in Held for Verification; **tracked** = listed + held. Sweep deltas are stated as the net change in listed entries; gross additions are called out separately where they differ (renames and variant merges make a naive name-diff overcount).
 
+## 2027-01-01 — held entries get their own page (30,896 listed; held 809, unchanged)
+
+Tooling change. The Held for Verification table moves from `README.md` to a generated page, `HELD.md`.
+
+**Why.** The table had grown to 809 rows and made up nearly all of the README's 443 KB, close to the 500 KB limit. The README is now 9.5 KB and links to the page. `HELD.md` is 216 KB: its table is no longer padded into columns, and the padding was most of the size.
+
+- `generate_readme.py` writes and checks `HELD.md` like every other page, and the 500 KB limit covers it.
+- All 809 rows are on the new page, compared one by one with the data.
+- `README.template.md`, CONTRIBUTING and `CLAUDE.md` name the new page.
+
+**Checked.** All eight checks in `CLAUDE.md` exit 0.
+
 ## 2027-01-01 — eleventh Splice: the first useful print (30,896 listed; held 809, unchanged)
 
 A new Splice in the README tip and in `docs/stacks/`. No entry changes: `data/connectors.json` and `data/changes.json` are untouched.
