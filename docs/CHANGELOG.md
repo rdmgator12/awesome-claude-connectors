@@ -2,6 +2,23 @@
 
 Counting convention: **listed** = entries in category sections; **held** = rows in Held for Verification; **tracked** = listed + held. Sweep deltas are stated as the net change in listed entries; gross additions are called out separately where they differ (renames and variant merges make a naive name-diff overcount).
 
+## 2027-01-01 — contributor requests and the two-week link triage (23,727 → 23,697 listed; held 607 → 650)
+
+Data-only change (no script, workflow or template changes), applied before the twelfth feed-era sweep. Catalog capture date stays `2026-12-18`.
+
+**Added, 13**, each found in the directory feed on 2027-01-01 (31,702 servers) and written against its catalog record and tool names: `Tenderline.uk UK Public Procurement` (#128), `domains.fun` (#130), `Syro` (#136), `IPtorch Patent Search` (#137), `RA Legal: Turkish Citizenship by Investment` and `RA Legal Intake` (#142), `Blazon Agency` (#143), `Warmr` (#144), `Gradually AI Benchmarks` (#133), `whichprogram` (#132), `Clino: Swiss household employment` (#138), `Onbiom` (#140) and `Altworthy` (#141). Some submitted text was edited to match the record: the Tenderline entry takes its catalog name and `C` marker, IPtorch's has no patent-family lookup because no tool performs one, and Blazon's covers the planning tools added since.
+
+**Updated, 3:** `ChefOS` moves to `usechefos.com`, where `chefos.us` now redirects (#134). `BOIM` drops procurement cards and bid notices, which its catalog record no longer carries (#145). `Skryvo` gains blog articles and pictures, which its connector page lists as tools (#127).
+
+**Link triage (#124 and #139).** All 131 links in the 2026-12-28 check were fetched again directly on 2027-01-01, and each failing entry's documentation, endpoint and policy pages too.
+
+- **Moved to Held, 43:** 41 that failed both weekly checks and the direct fetch with no other page naming the product, plus `AgenticCart` (its site says it is shutting down) and `Handsome Local` (HTTP 410).
+- **Re-pointed, 9**, each to a page that answers and names the product: `Data Cleaner`, `Tasawur`, `HealthcareBase`, `Clearparty`, `Billy Bets`, `Aisle Wedding`, `ShinAPI`, `VibeFix` and `PermitOps`.
+- **Kept, 8 repeat failures:** 7 answer normally, and `포켓CU (PocketCU)` reads through a fetch service.
+- **One strike, 42:** failed for the first time in the 2026-12-28 check and still failing. They wait for the next one.
+
+**Checked.** `generate_readme.py --selftest` and `--check`, `export_site_data.py --check` and `--selftest`, `name_url_check.py --selftest` and live, `feed_diff.py --selftest`, `awesome-lint` and `bash scripts/lint_category_pages.sh` (`78` linted, `0` entry-level errors): all exit 0. `data/changes.json` records 13 added, 43 removed, 0 renamed.
+
 ## 2026-12-27 — tenth Splice: the ground beneath us (23,727 listed and 607 held, unchanged)
 
 A new Splice in `docs/stacks/`, the first with more than four connectors. No entry changes: `data/connectors.json` and `data/changes.json` are untouched (`23,727` listed and `607` held). The README tip is also unchanged: it still shows the ninth Splice, because 24 connectors is a long tip and moving it is the maintainer's call.

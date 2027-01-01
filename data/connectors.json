@@ -1,6 +1,6 @@
 {
   "meta": {
-    "last_updated": "December 18, 2026",
+    "last_updated": "January 1, 2027",
     "capture_date": "2026-12-18",
     "render": {
       "category_counts": true,
@@ -8068,7 +8068,7 @@
     },
     {
       "name": "Aisle Wedding",
-      "url": "https://aislewedding.com",
+      "url": "https://aisle.wedding/mcp",
       "marker": "C",
       "category": "Lifestyle and Local",
       "description": "Manages a destination wedding's guest list, RSVPs, dietary restrictions and event schedule, searches and compares venues and vendors worldwide, shows accommodations and registry, and gives budget estimates by destination, packing lists, a planning timeline and planning guides.",
@@ -22276,14 +22276,6 @@
       "subcategory": "Trading Brokerage and Wealth Management"
     },
     {
-      "name": "Contrie",
-      "url": "https://www.contrie.com",
-      "marker": "C",
-      "category": "Development Tools",
-      "description": "Extracts structured JSON from public web pages against a schema, checks each field against the source text, and returns signed evidence.",
-      "use_case": "Pulling current rates from a pricing page, extracting product specifications into a schema, verifying stored values against the live page."
-    },
-    {
       "name": "convertsite.com",
       "url": "https://www.convertsite.com",
       "marker": "C",
@@ -27377,15 +27369,6 @@
       "subcategory": "Marketing Analytics and Consumer Insights"
     },
     {
-      "name": "Atria - Site Intelligence",
-      "url": "https://askatria.ai",
-      "marker": "C",
-      "category": "Data and Analytics",
-      "description": "Returns US parcel records with owner, acreage, zoning and value, plus flood, power, pipeline, environmental, soil, wetland and elevation diligence, zoning standards and permit paths, with sources cited, and scores parcels across a market.",
-      "use_case": "Checking the flood zone and nearest substation for a candidate data center site, pulling permitted uses for a parcel's zoning district, screening parcels across a county against an acquisition thesis.",
-      "subcategory": "Geospatial and Industry Data"
-    },
-    {
       "name": "AttentionWatch",
       "url": "https://attentionwatch.com",
       "marker": "C",
@@ -27450,8 +27433,8 @@
       "url": "https://boim.io",
       "marker": "C",
       "category": "Data and Analytics",
-      "description": "Finds Korean businesses by region, industry and name from public open data, searches public-procurement vendor cards with one-year delivery records, and lists live public-sector bid notices by closest deadline.",
-      "use_case": "Finding printing shops in a Seoul district for a signage job, checking which vendors delivered office furniture to government agencies last year, listing construction bid notices closing this week.",
+      "description": "Finds Korean businesses by region, industry and name from public open data, vendor cards that businesses registered themselves, and traditional markets with their market days.",
+      "use_case": "Finding printing shops in a Seoul district for a signage job, listing dentists open on Saturday in Sejong, checking when a traditional market holds its next market day.",
       "subcategory": "Company and Market Intelligence"
     },
     {
@@ -29563,14 +29546,6 @@
       "use_case": "Finding remote HR openings, looking for veterinary technician jobs in Ohio, checking how long unemployment benefits last in a covered state."
     },
     {
-      "name": "losclouds",
-      "url": "https://losclouds.com",
-      "marker": "C",
-      "category": "Observability and Monitoring",
-      "description": "Tracks live cloud and SaaS provider status and shows what an outage affects, manages uptime monitors, metrics and alert channels, and runs status-page incidents, updates, postmortems and maintenance windows.",
-      "use_case": "Checking which services are hit by a regional AWS outage, posting an update to an open status-page incident, scheduling a maintenance window for a database upgrade."
-    },
-    {
       "name": "MAVENS.mcp",
       "url": "https://mavens.it",
       "marker": "C",
@@ -29958,7 +29933,7 @@
     },
     {
       "name": "VibeFix",
-      "url": "https://vibe-fixer.com",
+      "url": "https://github.com/vibe-fixer/vibefix-mcp",
       "marker": "C",
       "category": "Development Tools",
       "description": "Diagnoses sign-up and publishing problems in AI-built web apps from a plain description, returns links to live sign-up checks that sign up only after the person confirms owning the app, lists projects, and reports paid fix options and repair status.",
@@ -32404,15 +32379,6 @@
       "use_case": "Finding who plays in Ghent this weekend, checking when a band is touring the Netherlands, listing next month's shows at one Brussels venue."
     },
     {
-      "name": "Courierpr.com",
-      "url": "https://courierpr.com",
-      "marker": "C",
-      "category": "Marketing and Sales",
-      "description": "Searches and browses press releases on the Courierpr wire by desk, category or keyword, opens a release's opening paragraph and key facts with a link to the full text, and explains how to file a release.",
-      "use_case": "Finding recent product launch releases from a competitor, checking what was filed on the technology desk this week, learning the steps to publish a funding announcement.",
-      "subcategory": "Brand Management and Content Creation"
-    },
-    {
       "name": "Cryptowisser News",
       "url": "https://www.cryptowisser.com",
       "marker": "C",
@@ -33434,15 +33400,6 @@
       "subcategory": "Hosts and Hospitality Operations"
     },
     {
-      "name": "Checkback Restaurant Review",
-      "url": "https://www.checkbackhq.com",
-      "marker": "C",
-      "category": "Marketing and Sales",
-      "description": "Writes replies to restaurant Google and Yelp reviews, answering Spanish reviews in Spanish, and scores a restaurant's public Google Business Profile out of 100 with what is working and what to fix.",
-      "use_case": "Answering a one-star complaint about slow service, thanking a regular for a five-star review, auditing a coffee shop's listing for a missing menu link.",
-      "subcategory": "Brand Management and Content Creation"
-    },
-    {
       "name": "Checklist for Jira",
       "url": "https://rmk-labs.com",
       "marker": "C",
@@ -34223,14 +34180,6 @@
       "category": "Jobs",
       "description": "Submits a Fonzi application for engineers, updates profiles and resumes, browses hiring AI startups and marks ones to hear from, and shows Interview Requests with role and base salary to accept or decline.",
       "use_case": "Uploading a refreshed resume after a promotion, flagging three AI infrastructure startups to hear from, declining an interview request whose base salary falls short."
-    },
-    {
-      "name": "Fork",
-      "url": "https://fork.site",
-      "marker": "C",
-      "category": "Development Tools",
-      "description": "Browses, searches, reads, writes, moves and deletes code files in Fork workspaces with overwrite checks, opens website previews, inspects their accessibility tree, and captures screenshots to review changes.",
-      "use_case": "Tracking down which component renders a broken pricing table, editing a hero headline and screenshotting the preview, checking the accessibility tree of a signup form after a refactor."
     },
     {
       "name": "formset",
@@ -36511,14 +36460,6 @@
       "subcategory": "People and Customer Insights"
     },
     {
-      "name": "Sentivel",
-      "url": "https://sentivel.com",
-      "marker": "C",
-      "category": "Observability and Monitoring",
-      "description": "Creates and updates HTTP, TCP and heartbeat uptime monitors, runs status pages with incidents and maintenance windows, manages on-call schedules and escalation policies, and links services to third-party provider dependencies.",
-      "use_case": "Posting a customer-facing update during an API outage, wrapping a Friday deploy in a maintenance window, checking who gets paged tonight."
-    },
-    {
       "name": "Sentway",
       "url": "https://sentway.app",
       "marker": "C",
@@ -37823,15 +37764,6 @@
       "category": "Marketing and Sales",
       "description": "Searches local businesses, companies and people, enriches companies by domain, finds decision makers, work emails and phone numbers, saves contacts, and runs inbox placement tests across Gmail, Outlook and other providers.",
       "use_case": "Building a list of dental clinics in Austin with owner emails, finding the head of procurement at a target manufacturer, checking whether a cold email lands in Gmail spam.",
-      "subcategory": "Sales Prospecting and Engagement"
-    },
-    {
-      "name": "Demosets",
-      "url": "https://demosets.com",
-      "marker": "C",
-      "category": "Marketing and Sales",
-      "description": "Lists recorded demo templates and creates personalized interactive tours or demo videos for sales prospects with their company name, logo and details, returning a share link and checking render status.",
-      "use_case": "Creating a personalized booking-flow tour for a dental clinic prospect, generating tours for five target companies under one campaign name, checking whether a demo video has finished rendering.",
       "subcategory": "Sales Prospecting and Engagement"
     },
     {
@@ -39715,15 +39647,6 @@
       "category": "Social Media and Influencer Marketing",
       "description": "Manages brands, media assets, prompts, digital cards and campaigns, creates and edits social post drafts, schedules or cancels posts across connected accounts and reads post and campaign insights.",
       "use_case": "Drafting a week of posts for a brand, scheduling them across connected channels, reviewing campaign performance afterward."
-    },
-    {
-      "name": "Snapstay",
-      "url": "https://snapstay.ai",
-      "marker": "C",
-      "category": "Travel",
-      "description": "Reads hotel bookings, guests and their booking history, rooms, occupancy, current stays, performance metrics and guest reviews, and creates guest profiles.",
-      "use_case": "Checking tonight's occupancy, looking up a returning guest's past stays, reviewing recent guest reviews for complaints.",
-      "subcategory": "Hosts and Hospitality Operations"
     },
     {
       "name": "Klisten Forensic",
@@ -41799,14 +41722,6 @@
       "category": "Documents and Files",
       "description": "Searches, reads and edits documentation files, submits documentation tasks, and reviews, updates or closes suggested changes in Promptless.",
       "use_case": "Fixing pages that still describe a renamed feature, reviewing the diff of a suggested doc update, drafting a new setup guide."
-    },
-    {
-      "name": "Tracy",
-      "url": "https://tracy.ai",
-      "marker": "C",
-      "category": "CMS and Web Building",
-      "description": "Reads pages, content and records on WordPress, Joomla and EmDash sites managed through Tracy, edits and deletes records, shows change receipts and reverts supported edits.",
-      "use_case": "Updating opening hours on a WordPress site, reviewing what changed last week, reverting a mistaken edit."
     },
     {
       "name": "Xzar",
@@ -44136,14 +44051,6 @@
       "use_case": "Mapping a chipmaker's suppliers two hops out, finding the connection path between two companies, checking recent sentiment on a ticker."
     },
     {
-      "name": "Handsome Local",
-      "url": "https://handsomelocal.com",
-      "marker": "C",
-      "category": "Design and Creative",
-      "description": "Searches a gallery of UK and US trades and home-services websites with screenshots, reviews, style tags, conversion features and builder credits.",
-      "use_case": "Finding plumber sites with a click-to-call header, browsing roofer sites by colour palette, checking who built a standout electrician site."
-    },
-    {
       "name": "Thoropass",
       "url": "https://www.thoropass.com",
       "marker": "C",
@@ -44821,14 +44728,6 @@
       "description": "Returns battery storage revenue benchmarks and market indices across North America, Great Britain, Europe and Australia, wind, solar and storage revenue forecasts, capacity and generation data, research articles and methodology, and creates forecast runs.",
       "use_case": "Comparing battery revenues in Great Britain and Australia, reading a forecast for a solar node, searching research on ancillary markets.",
       "subcategory": "Geospatial and Industry Data"
-    },
-    {
-      "name": "Treka",
-      "url": "https://treka.app",
-      "marker": "C",
-      "category": "Ticketing and Events",
-      "description": "Reads tour bookings, departures, revenue, guide invoices, reviews and gift cards for company owners and admins, and, when changes are allowed, creates, confirms and updates bookings, cancels unpaid ones, creates and updates departures, approves invoices and emails guests, asking before each change.",
-      "use_case": "Checking seats left on Saturday's departure, adding a new date for a trip, emailing guests about a weather change."
     },
     {
       "name": "ReturnOS Hospitality Commerce",
@@ -45557,7 +45456,7 @@
     },
     {
       "name": "PermitOps",
-      "url": "https://www.permitops.com",
+      "url": "https://github.com/Vanity-Labs-1/permitops-claude",
       "marker": "C",
       "category": "Documents and Files",
       "description": "Searches construction job documents and extracted text in a paid PermitOps workspace with owner or workspace-management access, reads passages with page citations, and saves reviewed source excerpts privately after an exact preview and explicit approval.",
@@ -49232,8 +49131,8 @@
       "url": "https://skryvo.ai",
       "marker": "C",
       "category": "Social Media and Influencer Marketing",
-      "description": "Writes social posts in a brand's voice, schedules and cancels them on connected accounts such as LinkedIn, X, Bluesky and Threads, and reports reach, engagement, posting times and top posts.",
-      "use_case": "Writing a LinkedIn and X post about a launch, scheduling it for Tuesday morning, reviewing engagement on last week's posts."
+      "description": "Writes social posts and blog articles in a brand's voice, designs their pictures, schedules them to connected accounts after the person approves, and reports results.",
+      "use_case": "Drafting a LinkedIn post about a launch, planning a blog article, checking which posts did best last month."
     },
     {
       "name": "Share Artifacts",
@@ -58857,15 +58756,6 @@
       "subcategory": "Thinking Tools and Utilities"
     },
     {
-      "name": "SpendPoint",
-      "url": "https://spendpoint.ai",
-      "marker": "C",
-      "category": "Finance and Trading",
-      "description": "Records receipts line by line with merchant, date, total, VAT and currency in a ledger hosted in Stockholm, Sweden, flags likely duplicates, amends or voids expenses while keeping originals, manages categories, reports spending by category, merchant or month and exports the ledger as JSON or CSV.",
-      "use_case": "Logging a restaurant receipt from a photo, totaling grocery spending by month this year, voiding an expense entered twice.",
-      "subcategory": "Personal Finance and Consumer Tax"
-    },
-    {
       "name": "Tax Reclaim",
       "url": "https://taxreclaim.eu",
       "marker": "C",
@@ -60724,14 +60614,6 @@
       "use_case": "Sharing a revised project brief with contractors through one standing link, checking which documents the team has already shared, revoking the link to an outdated proposal."
     },
     {
-      "name": "Gajo URL Shortener",
-      "url": "https://gajo.io",
-      "marker": "C",
-      "category": "SEO and Web",
-      "description": "Creates, updates, deactivates, reactivates and deletes Gajo short links, including expiring links, custom codes and single mobile app links that send iPhones to the App Store and Android phones to Google Play, and reports per-link clicks by day, referrer, device and country along with plan usage.",
-      "use_case": "Shortening a launch-page URL with a 30-day expiry, creating one link for an iPhone and Android app, checking which countries a campaign link's clicks came from."
-    },
-    {
       "name": "BoxToPlay",
       "url": "https://www.boxtoplay.com",
       "marker": "C",
@@ -61631,14 +61513,6 @@
       "description": "Queries an Argentine small-business management system's customers, products, stock, invoices, purchases, collections, cheques and cash accounts with database-computed totals, downloads built-in reports such as the VAT ledger as CSV, creates and updates customers, invoices, receipts, delivery notes, products and stock adjustments, and deletes records, asking for confirmation before creating, editing or deleting anything.",
       "use_case": "Totaling last month's sales to a customer, downloading the VAT ledger for the accountant, issuing an invoice and delivery note for a new order.",
       "subcategory": "Accounting Payroll and Financial Planning"
-    },
-    {
-      "name": "Pidgeon",
-      "url": "https://pidgeon.ai",
-      "marker": "C",
-      "category": "Communication",
-      "description": "Creates email addresses for AI agents on a shared or custom domain, sends, drafts and replies in threads, with drafts that can be held for approval, waits for incoming messages with verification codes and links extracted, labels, searches and reads messages and attachments, and holds suspicious inbound mail before the agent reads it.",
-      "use_case": "Creating an inbox for a signup agent and waiting for its verification code, replying to a vendor thread from an agent's address."
     },
     {
       "name": "AGsoundtrax",
@@ -66373,15 +66247,6 @@
       "use_case": "Sketching a 4-3-3 line-up for a Sunday-league match, animating a counter-attack to explain a pressing pattern."
     },
     {
-      "name": "Fold Laboratories",
-      "url": "https://foldlaboratories.com",
-      "marker": "C",
-      "category": "Lifestyle and Local",
-      "description": "Searches a marketplace catalog of original art from galleries and independent artists in plain language with optional price ranges, returning each work's medium, dimensions, year, edition, price, delivery charge, seller verification and live availability.",
-      "use_case": "Finding original abstract paintings under $2,000 for a living room, checking whether a specific edition print is still available.",
-      "subcategory": "Shopping Deals and Price Comparison"
-    },
-    {
       "name": "Jobdeck",
       "url": "https://jobdeck.com.au",
       "marker": "C",
@@ -66994,7 +66859,7 @@
     },
     {
       "name": "Billy Bets",
-      "url": "https://billybets.ai",
+      "url": "https://mcp.billybets.ai/docs",
       "marker": "C",
       "category": "Entertainment",
       "description": "Returns sports market reads for NFL, college football, NBA and MLB games from a prediction-market maker, including fired signals, consensus picks, the top available price and venue for each pick, player props and a ranked daily slate.",
@@ -67599,14 +67464,6 @@
       "description": "Returns national and per-state US retail diesel price medians and p10 and p90 ranges from truck stops, and builds paid fuel plans for a trucking leg that apply negotiated discounts, IFTA state fuel taxes and hours-of-service limits to choose stops and gallons, with mid-route replanning.",
       "use_case": "Checking the diesel price spread in Texas this week, planning fuel stops for a Chicago to Denver haul, replanning a trip after a detour.",
       "subcategory": "Geospatial and Industry Data"
-    },
-    {
-      "name": "League & Tournament Scheduler",
-      "url": "https://seasonsolver.com",
-      "marker": "C",
-      "category": "Calendar and Scheduling",
-      "description": "Builds and checks game schedules for youth and adult sports leagues and tournaments, including round robins, pool play and elimination brackets, from fields, dates, divisions and team limits, and publishes a shareable link with a printable schedule, spreadsheet and per-team calendar feeds.",
-      "use_case": "Scheduling a 12-team youth soccer season across three fields, setting up a weekend tournament with pool play and a bracket, sharing team calendar feeds with coaches."
     },
     {
       "name": "EaseWeb",
@@ -68976,14 +68833,6 @@
       "use_case": "Quoting the Part-145 requirement on certifying staff records, comparing EASA and FAA rules on deferred defects, finding the latest AD for a turboprop engine."
     },
     {
-      "name": "AgenticCart",
-      "url": "https://agenticcart.ai",
-      "marker": "C",
-      "category": "SEO and Web",
-      "description": "Checks a public store, product page, merchant feed, ACP feed or llms.txt for readability by AI shopping assistants, returning a 0 to 100 score with specific findings.",
-      "use_case": "Scoring an online store's homepage before a product launch, checking why a product page hides its price from crawlers."
-    },
-    {
       "name": "Agentic UI",
       "url": "https://agenticui.dev",
       "marker": "C",
@@ -70083,7 +69932,7 @@
     },
     {
       "name": "Clearparty",
-      "url": "https://app.clearparty.dev",
+      "url": "https://github.com/clearparty/clearparty-plugin",
       "marker": "C",
       "category": "Finance and Trading",
       "description": "Resolves a company name, LEI or VAT number to its GLEIF legal entity and parent chain, screens it against EU, UN, UK and US OFAC sanctions lists, and validates EU VAT numbers in VIES.",
@@ -70952,15 +70801,6 @@
       "description": "Searches aura.travel holiday rentals, vacation homes, hotels, apartments and short-term stays, returns exact prices for dates and hands over to aura.travel to book.",
       "use_case": "Finding a two-bedroom holiday home in Byron Bay for 5 nights in January, pricing a Lisbon apartment for a long weekend.",
       "subcategory": "Hotels and Stays"
-    },
-    {
-      "name": "Aura Booking",
-      "url": "https://booking.aura300.ai",
-      "marker": "C",
-      "category": "Lifestyle and Local",
-      "description": "Searches participating Aura hair salons, their services and live availability, and books, confirms, reschedules and cancels appointments against each salon's own calendar.",
-      "use_case": "Booking a cut and colour at a participating salon on Saturday morning, moving an appointment to next Thursday, cancelling a booking.",
-      "subcategory": "Home Pets and Local Services"
     },
     {
       "name": "Aurarios",
@@ -73602,7 +73442,7 @@
     },
     {
       "name": "ChefOS",
-      "url": "https://chefos.us",
+      "url": "https://usechefos.com",
       "marker": "C",
       "category": "Data and Analytics",
       "description": "Reads restaurant inventory, purchasing, sales, recipe, cost and waste data in ChefOS, answers operational questions, logs waste, manages items, and creates, edits and sends purchase orders.",
@@ -75493,7 +75333,7 @@
     },
     {
       "name": "Data Cleaner",
-      "url": "https://data-cleaner.com/research/",
+      "url": "https://data-cleaner.com/mcp",
       "marker": "C",
       "category": "Data and Analytics",
       "description": "Uploads or fetches CSV, Excel, OpenDocument, JSON and XML files, infers column types, rewrites cells into standard forms with per-cell status, and pages, queries with SQL and exports the clean table.",
@@ -75560,14 +75400,6 @@
       "description": "Verifies whether an email address is real and deliverable using syntax checks, DNS mail server lookup, a live SMTP probe and catch-all detection, returning a verdict, score and typo suggestion.",
       "use_case": "Checking 10 signup addresses before a newsletter send, catching a gmial.com typo in a lead form.",
       "subcategory": "Email SMS and Lifecycle Marketing"
-    },
-    {
-      "name": "Datapropia",
-      "url": "https://www.datapropia.app",
-      "marker": "C",
-      "category": "Social Media and Influencer Marketing",
-      "description": "Reads conversations of a Datapropia Instagram sales agent, tests questions, teaches or undoes answers, and creates and pauses comment-to-DM automations.",
-      "use_case": "Teaching the agent that pink is out of stock, testing how it answers a size M question, creating a comment-to-DM automation for a promo."
     },
     {
       "name": "Datashake",
@@ -76736,14 +76568,6 @@
       "use_case": "Building a landing page for a Kuala Lumpur bakery, adding a table to store order requests."
     },
     {
-      "name": "DropGone",
-      "url": "https://dropgone.com",
-      "marker": "C",
-      "category": "Documents and Files",
-      "description": "Shares a PDF up to 5 MiB from a device through a DropGone picker card and returns an expiring download link, and inspects drops.",
-      "use_case": "Sending a signed contract PDF to a client as a link that expires after one download."
-    },
-    {
       "name": "DropInBlog",
       "url": "https://dropinblog.com",
       "marker": "C",
@@ -76993,14 +76817,6 @@
       "category": "Ecommerce and Marketplace Selling",
       "description": "Manages an EcomWeb store with the user's own store role and permissions, searching, creating, updating and deleting products in batches, creating and updating promotions, and reading orders, sales summaries and top products, with any deletion of products or promotions confirmed first, on EcomWeb plans that include the AI connector.",
       "use_case": "Adding 10 new shirts with sizes and prices in VND, checking this week's top sellers."
-    },
-    {
-      "name": "EconomicsAPI",
-      "url": "https://economicsapi.com",
-      "marker": "C",
-      "category": "Market Data and Investment Research",
-      "description": "Returns EconomicsAPI data for countries worldwide, including indicators with history and forecasts, FX rates, commodity prices, bond yields, bilateral trade, and economic news.",
-      "use_case": "Comparing inflation in Germany and Japan over five years, checking Brazil's top export partners."
     },
     {
       "name": "ECOProfil",
@@ -81867,7 +81683,7 @@
     },
     {
       "name": "HealthcareBase",
-      "url": "https://healthcarebase.co.uk",
+      "url": "https://app.healthcarebase.co.uk",
       "marker": "C",
       "category": "Healthcare and Life Sciences",
       "description": "Lists aggregated NHS public datasets, metrics and organisations, returns metric values, series and rankings for individual trusts, and creates and updates reports and views with a link back from the chat.",
@@ -82254,15 +82070,6 @@
       "description": "Reads HomeRunner reservations, inquiries, property calendars with open nights and prices, properties, booking websites and booking stats imported from a property management system.",
       "use_case": "Listing guests arriving at a lake house this week, checking which December nights are still open and their rates.",
       "subcategory": "Hosts and Hospitality Operations"
-    },
-    {
-      "name": "HomeShared",
-      "url": "https://homeshared.app",
-      "marker": "C",
-      "category": "Travel",
-      "description": "Checks whether an Airbnb listing is bookable for less on HomeShared or the host's own site, searches vacation rentals by all-in price, gets itemized quotes and returns a checkout link.",
-      "use_case": "Checking a Lisbon Airbnb for a cheaper direct booking over five nights in June, getting a quote on a cabin near Asheville.",
-      "subcategory": "Hotels and Stays"
     },
     {
       "name": "HonestCRM",
@@ -82860,14 +82667,6 @@
       "category": "Entertainment",
       "description": "Lists and plays Asobun's short Japanese-language mini games, quizzes and multiple-ending short dramas, all set in fictional shops and brands, inside the chat.",
       "use_case": "Playing a drink-pouring game on a coffee break, choosing an ending in a short office drama."
-    },
-    {
-      "name": "IMEILens",
-      "url": "https://imeilens.com",
-      "marker": "C",
-      "category": "Development Tools",
-      "description": "Validates up to 100 IMEIs or IMEISVs for length and Luhn check digit, splits them into reporting body, TAC and serial, identifies brand and model, and generates Luhn-valid test IMEIs and ICCIDs.",
-      "use_case": "Checking a used phone's IMEI before buying it, generating 50 test IMEIs for a signup form."
     },
     {
       "name": "IMG Monitoring Assistant",
@@ -94655,14 +94454,6 @@
       "subcategory": "Tasks Planning and Habits"
     },
     {
-      "name": "RocketVault Public MCP",
-      "url": "https://rocketvault.io",
-      "marker": "C",
-      "category": "Ecommerce and Marketplace Selling",
-      "description": "Searches public RocketVault sports-card listings with filters, returns listing details and availability, reads product documentation and compares plans.",
-      "use_case": "Finding graded rookie cards of one player listed under 200 dollars."
-    },
-    {
       "name": "Rod Responsa",
       "url": "https://rodresponsa.com",
       "marker": "C",
@@ -96405,14 +96196,6 @@
       "subcategory": "Visas eSIMs and Travel Essentials"
     },
     {
-      "name": "Since.dev",
-      "url": "https://since.dev",
-      "marker": "C",
-      "category": "Development Tools",
-      "description": "Checks code for breaking package versions, deprecations, security advisories, retiring AI models and runtime end of life, reports what changed, and returns fixes with file, line and days left.",
-      "use_case": "Checking a Node project before a major dependency upgrade, finding every call to an AI model retiring next quarter."
-    },
-    {
       "name": "Singleflo for Odoo",
       "url": "https://singleflo.com",
       "marker": "C",
@@ -97165,14 +96948,6 @@
       "category": "Documents and Files",
       "description": "Opens a Spartadoc upload where personal information in a document is masked and reviewed before only the redacted version reaches Claude, tracks upload status, cancels uploads and reads or changes redaction settings.",
       "use_case": "Having a notary's purchase offer read with client names and addresses masked, redacting a tax return before review."
-    },
-    {
-      "name": "SPECTRALE",
-      "url": "https://spectrale.tech",
-      "marker": "C",
-      "category": "Development Tools",
-      "description": "Registers GitHub repositories as SPECTRALE sources, runs architecture discovery, lists and compares versioned architecture snapshots and reads subscription and usage.",
-      "use_case": "Mapping the services and databases in a monorepo, comparing architecture versions before and after a refactor."
     },
     {
       "name": "Spekit",
@@ -101003,14 +100778,6 @@
       "use_case": "Sending a lease from a saved template to two signers, reminding a client who hasn't signed since Monday."
     },
     {
-      "name": "AperioFlow",
-      "url": "https://aperioflow.co.uk",
-      "marker": "C",
-      "category": "Project Management",
-      "description": "Builds AperioFlow projects, phases, tasks and subtasks, updates statuses, owners, labels and due dates, adds comments, and reads errors reported by connected apps.",
-      "use_case": "Laying out a website relaunch as three phases with tasks, checking which errors spiked after Friday's deploy."
-    },
-    {
       "name": "TwinEthos",
       "url": "https://www.twinethos.com",
       "marker": "C",
@@ -101480,14 +101247,6 @@
       "use_case": "Auditing a help center after a settings page redesign, approving 12 retaken screenshots."
     },
     {
-      "name": "Snippet",
-      "url": "https://usesnippet.app",
-      "marker": "C",
-      "category": "Social Media and Influencer Marketing",
-      "description": "Finds brand matches for creators, estimates sponsorship rates, drafts and sends replies, searches the inbox, reviews brand contracts and tracks deals in Snippet.",
-      "use_case": "Estimating a rate for a 60-second YouTube integration, reviewing a skincare brand's contract terms."
-    },
-    {
       "name": "UseThatApp",
       "url": "https://usethatapp.com",
       "marker": "C",
@@ -101554,14 +101313,6 @@
       "description": "Searches the UziShop IT catalogue in Croatia, reads product prices, stock, delivery and shop terms, and prepares a cart link.",
       "use_case": "Finding a refurbished ThinkPad under 500 euros with Zagreb pickup, comparing bank-transfer and card prices on a monitor.",
       "subcategory": "Shopping Deals and Price Comparison"
-    },
-    {
-      "name": "Vai que Sai",
-      "url": "https://www.vaiquesai.com.br",
-      "marker": "C",
-      "category": "Legal",
-      "description": "Searches federal, state and municipal bills in Brazil, opens a bill's status and history, lists recent changes and upcoming events and finds similar bills.",
-      "use_case": "Checking the status of PL 4302/2026, listing this week's changes to tracked bills on child data protection."
     },
     {
       "name": "Vakatrip Cheap Flights",
@@ -107859,14 +107610,6 @@
       "subcategory": "Forms Slides and Workspaces"
     },
     {
-      "name": "Ground",
-      "url": "https://useground.dev",
-      "marker": "C",
-      "category": "Development Tools",
-      "description": "Creates synthetic datasets from a plain English description, designing the schema and building every table with keys that join and distributions that look real, checks build status, lists datasets and downloads them.",
-      "use_case": "Generating card transactions with 1% fraud to evaluate a model, building tables for a SaaS app with overdue invoices to seed a dev database."
-    },
-    {
       "name": "SinceNow",
       "url": "https://sincenow.app",
       "marker": "C",
@@ -108207,15 +107950,6 @@
       "description": "Reads employees, teams, timelines, notes and performance review and pulse survey results with anonymous campaigns kept anonymous, finds free slots for 1:1s, runs review campaigns from templates, edits forms and questions, and manages job titles, levels, competencies, goals, tasks, onboarding flows and tags in one organisation, asking before it changes or deletes anything.",
       "use_case": "Summarising a team's pulse survey results, finding a free slot for a manager's next 1:1, launching a review cycle from a saved template.",
       "subcategory": "Team HR and Time Tracking"
-    },
-    {
-      "name": "EV Agent",
-      "url": "https://ev-agent.codetics.fr",
-      "marker": "C",
-      "category": "Data and Analytics",
-      "description": "Finds the nearest IRVE-certified installers for any address in France from the Qualifelec directory by AC, DC or maintenance need, answers sourced questions on OCPP 1.6, 2.0.1 and 2.1, OCPI, ISO 15118 and V2G, explains rules such as decree 2017-26, LOM, AFIR and ADVENIR funding, gives rough project sizing, and diagnoses OCPP error codes, read-only.",
-      "use_case": "Finding an IRVE installer for a DC charger at an address in France, looking up the probable cause of an OCPP error code.",
-      "subcategory": "Geospatial and Industry Data"
     },
     {
       "name": "MatruOS",
@@ -113215,14 +112949,6 @@
       "subcategory": "Small Business and Field Operations"
     },
     {
-      "name": "Blueping Agent Email",
-      "url": "https://blueping.dev",
-      "marker": "C",
-      "category": "Communication",
-      "description": "Creates and manages Blueping email inboxes, domains, and address rules for a signed-in account, searches and reads messages and attachments, waits for verification codes or sign-in links, checks deliverability, and drafts, sends, replies, forwards, or schedules emails up to 30 days ahead with authentication and safety filtering and confirmation for destructive deletions.",
-      "use_case": "Provisioning an agent email inbox and waiting for incoming verification codes or sign-in links, searching messages and reading attachments, and drafting, scheduling, or checking deliverability on outbound emails."
-    },
-    {
       "name": "Blumvo",
       "url": "https://blumvo.com",
       "marker": "C",
@@ -114779,14 +114505,6 @@
       "category": "Design and Creative",
       "description": "Searches beat-by-beat short-form reel breakdowns and frames, reads Comma's writing guide and saved ideas or scripts, and saves new script drafts or script versions, ideas, and reel breakdown requests in a Comma Pro iPhone account.",
       "use_case": "Searching reel breakdowns and frames for narrative structure, drafting a short-form video script using Comma's writing guide, and saving script versions or ideas."
-    },
-    {
-      "name": "Comment Letter Check",
-      "url": "https://comment-letter-check.vercel.app",
-      "marker": "C",
-      "category": "Legal",
-      "description": "Searches public SEC EDGAR comment letters and company responses by text similarity for comparable disclosures, topics such as non-GAAP or IPO S-1 filings, industry patterns, review timelines, and review office focus profiles for free as an independent resource unaffiliated with the SEC that does not predict staff questions or provide legal or accounting advice.",
-      "use_case": "Matching a draft non-GAAP or similar disclosure against historical SEC comment letters, reviewing how companies responded, and checking IPO S-1 review timelines or review office focus profiles."
     },
     {
       "name": "CommFlow",
@@ -121138,14 +120856,6 @@
       "subcategory": "Tasks Planning and Habits"
     },
     {
-      "name": "Kitefolio",
-      "url": "https://kitefolio.com",
-      "marker": "C",
-      "category": "CMS and Web Building",
-      "description": "Creates and updates personal website and portfolio drafts in Kitefolio using profession-tailored templates, supports undoing changes, and publishes live only after user approval without deleting sites or accessing passwords or payments.",
-      "use_case": "Creating a portfolio site draft from templates, updating site sections or undoing edits, and publishing approved changes live."
-    },
-    {
       "name": "Kitful",
       "url": "https://kitful.ai",
       "marker": "C",
@@ -124180,15 +123890,6 @@
       "use_case": "Finding comedy or live music events in a specific New York City borough or Boston neighborhood this weekend, filtering free or low-cost listings by start time, and opening event pages with venue details."
     },
     {
-      "name": "NYC Property Market",
-      "url": "https://nycpropertymarket.com",
-      "marker": "C",
-      "category": "Lifestyle and Local",
-      "description": "Queries read-only New York City Department of Finance arm's-length property deed medians since 2003, neighborhood 12-month medians and gross rental yields, street-address or BBL deed histories, tax assessments, building permits, and fixed monthly reports in USD as independent statistics unaffiliated with the City of New York, excluding medians from fewer than five sales and condo or co-op price-per-square-foot figures and providing no appraisal or investment advice.",
-      "use_case": "Comparing 12-month median sale prices and gross rental yields across NYC neighborhoods, looking up recorded deed history and building permits by street address or BBL, and citing fixed monthly market reports.",
-      "subcategory": "Real Estate and Housing"
-    },
-    {
       "name": "NYC Public Records",
       "url": "https://brickandmortar.dev/nyc-public-records/",
       "marker": "C",
@@ -126669,14 +126370,6 @@
       "subcategory": "Tasks Planning and Habits"
     },
     {
-      "name": "Radio Precheck",
-      "url": "https://radio-precheck.vercel.app",
-      "marker": "C",
-      "category": "Legal",
-      "description": "Maps radio device specs to US FCC 47 CFR rules via the independent, non-FCC-affiliated Radio Precheck service, checking computed band power limits, Certification or SDoC paths, SAR exemptions, labelling, TCBs, and 11,203 FCC equipment grants from August 31 to November 28, 2026 without giving legal advice.",
-      "use_case": "Checking whether a device falls under FCC Certification or SDoC, screening SAR testing exemptions and band power limits, and looking up similar FCC grants or TCBs."
-    },
-    {
       "name": "RadonCRM",
       "url": "https://radoncrm.com",
       "marker": "C",
@@ -128573,7 +128266,7 @@
     },
     {
       "name": "ShinAPI",
-      "url": "https://shinapi.com",
+      "url": "https://docs.shinapi.com/start/mcp",
       "marker": "C",
       "category": "Research and Academic",
       "description": "Performs read-only searches across Japanese-language web pages using a signed-in ShinAPI workspace balance, returning cited passages with URLs, publishers, dates, licenses, and credit lines while supporting domain include or exclude filters.",
@@ -130673,15 +130366,6 @@
       "category": "Data and Analytics",
       "description": "Provides read-only access for Tender Radar accounts (30-day free trial then paid, or free for verified UK public sector buyers) to search UK public contract awards by keyword, CPV code, buyer, or supplier, check 18-month renewals with incumbent suppliers, profile buyers and suppliers, and read scored open tender matches.",
       "use_case": "Searching UK contract awards by CPV code or buyer, identifying contracts expiring within 18 months alongside incumbent suppliers, and reviewing scored tender matches.",
-      "subcategory": "Company and Market Intelligence"
-    },
-    {
-      "name": "TenderMap",
-      "url": "https://tendermap.com",
-      "marker": "C",
-      "category": "Data and Analytics",
-      "description": "Provides read-only access to a TenderMap account (free status checks; token-based lookups on eligible plans) to search EU TED and Latvian EIS public tenders by country, CPV code, or deadline and inspect project deadlines, documents, supplier offers, and cost calculations.",
-      "use_case": "Searching EU TED and Latvian EIS tenders by CPV code or deadline, checking upcoming project deadlines and tender document passages, and comparing supplier offers or cost calculations.",
       "subcategory": "Company and Market Intelligence"
     },
     {
@@ -137224,14 +136908,6 @@
       "description": "Views today's and upcoming bookings, free time slots, customer requests, and parts inventory for a car-service business in Georgia using role-scoped Veltro team sign-in, drafting schedule, catalog, stock, or supply-order updates for in-app approval without exposing prices or customer contacts.",
       "use_case": "Checking today's or upcoming car-service bookings and parts inventory, drafting schedule or stock adjustments for in-app approval, and preparing catalog or supply-order updates.",
       "subcategory": "Small Business and Field Operations"
-    },
-    {
-      "name": "IndexLinks",
-      "url": "https://mcp.indexlinks.app",
-      "marker": "C",
-      "category": "SEO and Web",
-      "description": "Checks how search and AI crawlers view websites, configures IndexNow and Google Search Console setup, submits pages against monthly plan allowances upon confirmation, and reads crawler visit receipts in an IndexLinks account.",
-      "use_case": "Checking how search and AI crawlers view a site, configuring IndexNow or Google Search Console verification, and submitting pages while reading crawler visit receipts."
     },
     {
       "name": "CREparser Lease Abstraction",
@@ -145196,15 +144872,6 @@
       "subcategory": "Accounting Payroll and Financial Planning"
     },
     {
-      "name": "OddsPull",
-      "url": "https://oddspull.com",
-      "marker": "C",
-      "category": "Lifestyle and Local",
-      "description": "Reads live and historical sports odds from 50+ sportsbooks, exchanges, DFS apps and prediction markets matched to one event, including moneylines, spreads, totals, player props and futures, with price history and closing lines on Pro and above, placing no bets.",
-      "use_case": "Comparing tonight's NBA lines across DraftKings, FanDuel and Pinnacle, seeing how a game's line moved.",
-      "subcategory": "Fitness Sports and Outdoors"
-    },
-    {
       "name": "Mnemia",
       "url": "https://mnemia.app",
       "marker": "C",
@@ -148592,7 +148259,7 @@
     },
     {
       "name": "Tasawur",
-      "url": "https://tasawur.app",
+      "url": "https://tasawur.app/help",
       "marker": "C",
       "category": "Data and Analytics",
       "description": "Creates, reads, updates and publishes interactive graphs in a Tasawur organization from supplied figures in English, Arabic or Persian, lists the 47 graph templates, and returns a graph's public link and embed code or takes it down, with making and publishing allowed only under read-write access and publishing following the organization's approval rule.",
@@ -155993,15 +155660,6 @@
       "subcategory": "Small Business and Field Operations"
     },
     {
-      "name": "Invariant Earth",
-      "url": "https://invariant-ai.com",
-      "marker": "C",
-      "category": "Data and Analytics",
-      "description": "Looks up read-only facts for any US coordinate or address, such as elevation, FEMA flood zone, wetlands, soils, parcel owner and zoning, nearby substations and power plants, building permits, and maritime war-risk exposure with vessel sanctions screening, and can file a request for a missing field.",
-      "use_case": "Screening a site for flood zone and distance to the nearest substations, searching building permits.",
-      "subcategory": "Geospatial and Industry Data"
-    },
-    {
       "name": "esimba.ai",
       "url": "https://esimba.ai",
       "marker": "C",
@@ -162382,14 +162040,6 @@
       "description": "Reads Google Ads and Meta ad accounts, reporting campaigns, costs, wasted spend on search terms and keywords, trends against the previous period and conversion actions, plus Meta spend, clicks, purchases and ROAS by campaign, ad set or ad with breakdowns by age, country or platform, read-only.",
       "use_case": "Checking which campaigns are running and what they cost, finding keywords that bring no conversions, breaking Meta spend down by country.",
       "subcategory": "Advertising and Paid Media"
-    },
-    {
-      "name": "G0 by Guidde",
-      "url": "https://help.guidde.com/en/articles/17005892-what-is-g0",
-      "marker": "C",
-      "category": "Documents and Files",
-      "description": "Turns specs, SOPs or PDFs into ready-to-run capture requests or ordered runbooks for the business applications a workspace has connected, lists applications, runbooks and video templates, and reads and updates the video brand kit (owners only), without starting any run.",
-      "use_case": "Turning an SOP into an ordered runbook, planning capture requests from a spec, updating the video brand kit."
     },
     {
       "name": "Verand",
@@ -175454,14 +175104,6 @@
       "description": "Looks up 796 feeling words in 22 categories and a body map of 243 physical sensations in 18 regions, and searches both by word or fragment, read-only and without storing anything that is sent.",
       "use_case": "Finding a precise word when someone says they feel off, searching for sensations by a fragment such as heavy or tight.",
       "subcategory": "Thinking Tools and Utilities"
-    },
-    {
-      "name": "Sproove",
-      "url": "https://sproove.me",
-      "marker": "C",
-      "category": "Communication",
-      "description": "Finds contacts, creates invitations, sends messages to accepted contacts that can be translated for the recipient, and shares photos and PDFs through an interactive card with safety checks, with human confirmation where its protection rules require it.",
-      "use_case": "Sending a translated message to a contact, inviting someone new, sharing a PDF through the card."
     },
     {
       "name": "Studio Koko prijscalculator",
@@ -201923,6 +201565,114 @@
       "subcategory": "Company and Market Intelligence",
       "description": "Answers questions about robots, robotaxis, autonomous vehicles and drones from the DEPLOY registry, with prices, deployments, incidents, makers, funding and regulations labeled by evidence level and a record link to cite, compares records, shows what changed over time, checks claims against the record, and on request proposes sourced corrections or, with a free account, creates change alerts.",
       "use_case": "Checking whether a humanoid robot's price is confirmed or only claimed, listing the cities where a robotaxi company operates, comparing two delivery robots on price and incidents."
+    },
+    {
+      "name": "Tenderline.uk UK Public Procurement",
+      "url": "https://tenderline.uk/ai-assistant",
+      "marker": "C",
+      "category": "Data and Analytics",
+      "description": "Searches UK public procurement opportunities in a Tenderline.uk account, opens individual tenders, profiles buyers and suppliers, looks up CPV codes, lists recent awards, and reports competitors and market statistics.",
+      "use_case": "Finding open UK tenders under a CPV code, checking which suppliers won a buyer's recent awards, sizing up the competition before a bid.",
+      "subcategory": "Company and Market Intelligence"
+    },
+    {
+      "name": "domains.fun",
+      "url": "https://domains.fun/claude-domain-connector",
+      "marker": "C",
+      "category": "Cloud and Infrastructure",
+      "description": "Tracks renewals and incoming offers across a domain portfolio, compares estimated resale ranges with reported sales, previews and confirms imports, tags names, and drafts sale pages for the owner to review.",
+      "use_case": "Checking whether an offer falls within a domain's estimated range before it renews, drafting a sale page for an unused name without publishing it."
+    },
+    {
+      "name": "Syro",
+      "url": "https://syro.ai",
+      "marker": "C",
+      "category": "Ecommerce and Marketplace Selling",
+      "description": "Builds and edits a Syro website and store, including pages, physical and digital products, coupons, bookings, courses, memberships and email drafts, saves changes as drafts until they are committed, holds actions such as order fulfilment and campaign sends for approval in Syro, and reads store analytics.",
+      "use_case": "Drafting a product page with a launch coupon on a branch, adding a tracking number to an order for approval, reviewing store analytics."
+    },
+    {
+      "name": "IPtorch Patent Search",
+      "url": "https://iptorch.com/free-patent-search-connector",
+      "marker": "C",
+      "category": "Legal",
+      "description": "Searches the full text of US granted patents from 1976 and European Patent Office publications from December 1978 in mechanical fields, quotes the matching passage, filters by date or office, and reads a patent's abstract, claims and description by number.",
+      "use_case": "Describing a hinge mechanism to find the closest earlier patents, limiting a search to publications before a priority date, reading the claims of a patent by its number."
+    },
+    {
+      "name": "RA Legal: Turkish Citizenship by Investment",
+      "url": "https://ralegal.com.tr/tools/ai-assistant",
+      "marker": "C",
+      "category": "Legal",
+      "description": "Calculates the costs of Turkish citizenship by investment beyond the investment itself, compares investment routes and returns, generates a document checklist per family member, checks a file's stage against typical durations, and searches an Istanbul law firm's programme rules and guides.",
+      "use_case": "Itemising government fees and translations for a family of four, listing the documents each person needs, checking whether a waiting file is taking longer than usual."
+    },
+    {
+      "name": "RA Legal Intake",
+      "url": "https://ralegal.com.tr",
+      "marker": "C",
+      "category": "Legal",
+      "description": "Sends an enquiry about Turkish citizenship by investment to Ra Legal, an Istanbul law firm, gives a one-time link for sharing documents outside the chat, and includes the firm's cost, route, document and timeline tools.",
+      "use_case": "Sending the firm an enquiry about a family application, getting a one-time link to share a passport copy outside the chat."
+    },
+    {
+      "name": "Blazon Agency",
+      "url": "https://blazonagency.com",
+      "marker": "C",
+      "category": "Marketing and Sales",
+      "description": "Suggests ad ideas, a landing page layout and a dated launch plan for a product using Blazon Agency's method, and searches the agency's launch guides, case studies and services.",
+      "use_case": "Working back from a launch day to a dated plan, getting ten ways to open an ad, pulling a guide on preparing a Product Hunt launch.",
+      "subcategory": "Brand Management and Content Creation"
+    },
+    {
+      "name": "Warmr",
+      "url": "https://warmr.pt-pro.ch/en/",
+      "marker": "C",
+      "category": "Social Media and Influencer Marketing",
+      "description": "Drafts posts for Instagram, TikTok, LinkedIn and YouTube, schedules, moves and cancels them and replies to comments after explicit confirmation, lists the media library and publication calendar, and reports account statistics.",
+      "use_case": "Preparing a Reel for Thursday evening, checking what is planned for this week, answering the comments still waiting for a reply."
+    },
+    {
+      "name": "Altworthy",
+      "url": "https://altworthy.com/agents",
+      "marker": "C",
+      "category": "Productivity",
+      "description": "Finds alternatives to software products by country, platform, source code availability or hosting needs, compares up to four side by side, looks up a product's owner with the source for each claim, and submits products or corrections for review after sign-in.",
+      "use_case": "Listing alternatives to Gmail from companies in Europe, comparing two password managers, checking who owns an app and when that was last verified.",
+      "subcategory": "Thinking Tools and Utilities"
+    },
+    {
+      "name": "Onbiom",
+      "url": "https://onbiom.com/docs/agents",
+      "marker": "C",
+      "category": "SEO and Web",
+      "description": "Checks how AI assistants can read a public website, shows which business details are found, missing or inconsistent, drafts website changes for review, verifies them on the live site, and monitors connection, tool inventory and availability for MCP servers.",
+      "use_case": "Checking which business details are missing on a site before handover, drafting a fix for review, seeing what changed on a monitored MCP server."
+    },
+    {
+      "name": "Clino: Swiss household employment",
+      "url": "https://clino.ch/en/mcp",
+      "marker": "C",
+      "category": "Legal",
+      "description": "Answers questions about employing a cleaner, nanny, babysitter or carer in a Swiss private household, with employer cost, net wage, binding minimum wage, registration steps with dates and rules for all 26 cantons, each figure with its official source.",
+      "use_case": "Pricing a cleaner for three hours a week, checking a nanny's wage against the minimum at the workplace postcode, listing the registration steps with their dates."
+    },
+    {
+      "name": "Gradually AI Benchmarks",
+      "url": "https://mcp.gradually.ai",
+      "marker": "C",
+      "category": "AI and ML",
+      "description": "Looks up published AI model benchmark results on gradually.ai, ranks language models by the Gradually Meta-Score overall or by area, covers GraduallyBench tests for image generation, decisions, speech to text and text to speech, and compares up to five models.",
+      "use_case": "Finding the top five models for coding, comparing two models on reasoning and math, checking the date of the data behind a score."
+    },
+    {
+      "name": "whichprogram",
+      "url": "https://www.whichprogram.com/mcp/help",
+      "marker": "C",
+      "category": "Marketing and Sales",
+      "description": "Searches a public directory of affiliate programs in English or German by brand, market, category, network, commission or cookie duration, and compares the recorded conditions of two to four programs side by side.",
+      "use_case": "Finding affiliate programs for one market on a given network, comparing commissions and cookie windows across three offers.",
+      "subcategory": "Loyalty Referrals and Partner Programs"
     }
   ],
   "held": [
@@ -204960,6 +204710,221 @@
       "name": "Suite Mobile Connect",
       "catalog_description": "Vendite, cassa, magazzino e Target in sola lettura",
       "why_held": "Verified URL (connect.suitemobile.it/developers/ai) renders a temporary maintenance placeholder ('Pagina in aggiornamento') rather than product or connector documentation (2026-12-18)"
+    },
+    {
+      "name": "AperioFlow",
+      "catalog_description": "Plan your work in AperioFlow from a conversation: let Claude build projects, phases and tasks, keep statuses current, and look into the errors your apps report.",
+      "why_held": "aperioflow.co.uk did not answer in two weekly link checks (#124, #139) and a direct fetch on 2027-01-01"
+    },
+    {
+      "name": "Atria - Site Intelligence",
+      "catalog_description": "Site & physical intelligence for AI agents: parcels, power, flood, elevation, zoning and more for any US address, each answer with its source.",
+      "why_held": "askatria.ai returned HTTP 402 in two weekly link checks (#124, #139) and a direct fetch on 2027-01-01"
+    },
+    {
+      "name": "Blueping Agent Email",
+      "catalog_description": "Email inboxes for AI agents: give an agent its own address, read the verification codes and sign-in links it receives, and send, reply, forward and schedule email.",
+      "why_held": "blueping.dev returned HTTP 500 in two weekly link checks (#124, #139) and a direct fetch on 2027-01-01"
+    },
+    {
+      "name": "Aura Booking",
+      "catalog_description": "Find a participating hair salon, check live availability, and book, reschedule, or cancel appointments, straight against the salon's own calendar.",
+      "why_held": "booking.aura300.ai did not answer in two weekly link checks (#124, #139) and a direct fetch on 2027-01-01"
+    },
+    {
+      "name": "Comment Letter Check",
+      "catalog_description": "SEC staff comments on disclosures like yours, the company responses, and how each closed.",
+      "why_held": "comment-letter-check.vercel.app returned HTTP 404 in two weekly link checks (#124, #139) and a direct fetch on 2027-01-01"
+    },
+    {
+      "name": "Courierpr.com",
+      "catalog_description": "Search and browse press releases published on the Courierpr.com wire, by desk, category or keyword, with a link to every full release.",
+      "why_held": "courierpr.com has no DNS record in two weekly link checks (#124, #139) and a direct fetch on 2027-01-01"
+    },
+    {
+      "name": "Demosets",
+      "catalog_description": "Turn your recorded product demo templates into personalized tours and videos for each sales prospect, and get a share link to send.",
+      "why_held": "demosets.com returned HTTP 503 in two weekly link checks (#124, #139) and a direct fetch on 2027-01-01"
+    },
+    {
+      "name": "DropGone",
+      "catalog_description": "Share PDFs up to 5 MiB in Claude chat. Pick a file once in DropGone and get an expiring download link in the same conversation.",
+      "why_held": "dropgone.com returned HTTP 503 in two weekly link checks (#124, #139) and a direct fetch on 2027-01-01"
+    },
+    {
+      "name": "EconomicsAPI",
+      "catalog_description": "Economic indicators, forecasts, FX rates, commodity prices, bond yields, trade data and economic news, worldwide.",
+      "why_held": "economicsapi.com has no DNS record in two weekly link checks (#124, #139) and a direct fetch on 2027-01-01"
+    },
+    {
+      "name": "EV Agent",
+      "catalog_description": "EV charging expertise for France and Europe: find qualified IRVE installers, get answers on OCPP, OCPI, ISO 15118 and regulation, pre-size projects and diagnose faulty chargers.",
+      "why_held": "ev-agent.codetics.fr returned HTTP 402 in two weekly link checks (#124, #139) and a direct fetch on 2027-01-01"
+    },
+    {
+      "name": "Fold Laboratories",
+      "catalog_description": "Search original art from galleries and independent artists: each work's details, price, delivery charge and live availability.",
+      "why_held": "foldlaboratories.com returned HTTP 404 in two weekly link checks (#124, #139) and a direct fetch on 2027-01-01"
+    },
+    {
+      "name": "Fork",
+      "catalog_description": "Inspect and edit code in your Fork workspaces, then preview your websites directly from Claude.",
+      "why_held": "fork.site has no DNS record in two weekly link checks (#124, #139) and a direct fetch on 2027-01-01"
+    },
+    {
+      "name": "Gajo URL Shortener",
+      "catalog_description": "Shorten links, make one link for your iPhone and Android app, and see who clicks, right from Claude. Free account, no credit card.",
+      "why_held": "gajo.io has no DNS record in two weekly link checks (#124, #139) and a direct fetch on 2027-01-01"
+    },
+    {
+      "name": "G0 by Guidde",
+      "catalog_description": "Turn your company’s software workflows into step-by-step guides, videos and training courses, straight from Claude.",
+      "why_held": "help.guidde.com returned HTTP 401 in two weekly link checks (#124, #139) and a direct fetch on 2027-01-01"
+    },
+    {
+      "name": "HomeShared",
+      "catalog_description": "See if an Airbnb listing is bookable for less on HomeShared or the host's own site, search vacation rentals by all-in price, and get a checkout link.",
+      "why_held": "homeshared.app returned HTTP 503 in two weekly link checks (#124, #139) and a direct fetch on 2027-01-01"
+    },
+    {
+      "name": "IMEILens",
+      "catalog_description": "Validate IMEI numbers and identify the device, and generate Luhn-valid test IMEIs and ICCIDs for QA.",
+      "why_held": "imeilens.com returned HTTP 500 in two weekly link checks (#124, #139) and a direct fetch on 2027-01-01"
+    },
+    {
+      "name": "Invariant Earth",
+      "catalog_description": "Data infrastructure for the physical world: US land and parcels, power and grid, flood and hazards, permits and maritime risk, from 500+ sources in one MCP server.",
+      "why_held": "invariant-ai.com did not answer in two weekly link checks (#124, #139) and a direct fetch on 2027-01-01"
+    },
+    {
+      "name": "Kitefolio",
+      "catalog_description": "Build and update your personal website or portfolio by chatting.",
+      "why_held": "kitefolio.com returned HTTP 503 in two weekly link checks (#124, #139) and a direct fetch on 2027-01-01"
+    },
+    {
+      "name": "losclouds",
+      "catalog_description": "Track cloud provider status, run uptime monitors and status pages, and see what an outage affects in your team.",
+      "why_held": "losclouds.com returned HTTP 503 in two weekly link checks (#124, #139) and a direct fetch on 2027-01-01"
+    },
+    {
+      "name": "IndexLinks",
+      "catalog_description": "Check how crawlers see a site, send new pages to search engines and AI crawlers, and read crawl receipts.",
+      "why_held": "mcp.indexlinks.app has no DNS record in two weekly link checks (#124, #139) and a direct fetch on 2027-01-01"
+    },
+    {
+      "name": "NYC Property Market",
+      "catalog_description": "New York City property sale prices from official NYC Department of Finance records: neighborhood medians, property sale histories, rental yields and dated monthly reports, with sources.",
+      "why_held": "nycpropertymarket.com returned HTTP 503 in two weekly link checks (#124, #139) and a direct fetch on 2027-01-01"
+    },
+    {
+      "name": "OddsPull",
+      "catalog_description": "Live and historical sports odds from 50+ sportsbooks, exchanges, DFS apps and prediction markets, matched to one event id.",
+      "why_held": "oddspull.com returned HTTP 503 in two weekly link checks (#124, #139) and a direct fetch on 2027-01-01"
+    },
+    {
+      "name": "Pidgeon",
+      "catalog_description": "Email inboxes for AI agents, on @pidgeon.email or your domain, and for every user of your platform.",
+      "why_held": "pidgeon.ai returned HTTP 404 in two weekly link checks (#124, #139) and a direct fetch on 2027-01-01"
+    },
+    {
+      "name": "Radio Precheck",
+      "catalog_description": "The FCC rules, limits and tests for your radio, and what was certified like it.",
+      "why_held": "radio-precheck.vercel.app returned HTTP 404 in two weekly link checks (#124, #139) and a direct fetch on 2027-01-01"
+    },
+    {
+      "name": "RocketVault Public MCP",
+      "catalog_description": "Search public RocketVault card listings and read product documentation.",
+      "why_held": "rocketvault.io returned HTTP 404 in two weekly link checks (#124, #139) and a direct fetch on 2027-01-01"
+    },
+    {
+      "name": "League & Tournament Scheduler",
+      "catalog_description": "Build league and tournament schedules that follow your fields, dates, and team limits, with every game checked against every rule before you see it.",
+      "why_held": "seasonsolver.com has no DNS record in two weekly link checks (#124, #139) and a direct fetch on 2027-01-01"
+    },
+    {
+      "name": "Sentivel",
+      "catalog_description": "Perfect your status page with Claude.",
+      "why_held": "sentivel.com returned HTTP 402 in two weekly link checks (#124, #139) and a direct fetch on 2027-01-01"
+    },
+    {
+      "name": "Since.dev",
+      "catalog_description": "Catch breaking changes, deprecations, security advisories and retiring AI models in your dependencies before they break your code, and get the fix: file and line, days left, the pull request.",
+      "why_held": "since.dev returned HTTP 404 in two weekly link checks (#124, #139) and a direct fetch on 2027-01-01"
+    },
+    {
+      "name": "Snapstay",
+      "catalog_description": "Ask Claude about your hotel's bookings, guests, rooms, performance, and reviews.",
+      "why_held": "snapstay.ai has no DNS record in two weekly link checks (#124, #139) and a direct fetch on 2027-01-01"
+    },
+    {
+      "name": "SPECTRALE",
+      "catalog_description": "Turn your codebase into architectural intelligence. Discover, understand, and track software architecture directly with Claude.",
+      "why_held": "spectrale.tech has no DNS record in two weekly link checks (#124, #139) and a direct fetch on 2027-01-01"
+    },
+    {
+      "name": "SpendPoint",
+      "catalog_description": "Your expenses, kept by your assistant. Show a receipt, say log this, and ask what you spent.",
+      "why_held": "spendpoint.ai has no DNS record in two weekly link checks (#124, #139) and a direct fetch on 2027-01-01"
+    },
+    {
+      "name": "Sproove",
+      "catalog_description": "Communicate the world safely with Sproove — messages, photos and PDFs mediated, translated and protected by AI.",
+      "why_held": "sproove.me has no DNS record in two weekly link checks (#124, #139) and a direct fetch on 2027-01-01"
+    },
+    {
+      "name": "TenderMap",
+      "catalog_description": "Search public tenders and check project deadlines, documents and supplier offers in TenderMap.",
+      "why_held": "tendermap.com returned HTTP 503 in two weekly link checks (#124, #139) and a direct fetch on 2027-01-01"
+    },
+    {
+      "name": "Tracy",
+      "catalog_description": "Edit your website content with Tracy, review what changed, and undo supported edits.",
+      "why_held": "tracy.ai returned HTTP 530 in two weekly link checks (#124, #139) and a direct fetch on 2027-01-01"
+    },
+    {
+      "name": "Treka",
+      "catalog_description": "your tour or guiding business from Claude: check bookings, departures and revenue, and add dates, update bookings or email guests with your approval.",
+      "why_held": "treka.app returned HTTP 402 in two weekly link checks (#124, #139) and a direct fetch on 2027-01-01"
+    },
+    {
+      "name": "Ground",
+      "catalog_description": "Generate high quality synthetic data",
+      "why_held": "useground.dev returned HTTP 402 in two weekly link checks (#124, #139) and a direct fetch on 2027-01-01"
+    },
+    {
+      "name": "Snippet",
+      "catalog_description": "Brand deal help for creators: find brands, pitch in your voice, no cut of deals.",
+      "why_held": "usesnippet.app has no DNS record in two weekly link checks (#124, #139) and a direct fetch on 2027-01-01"
+    },
+    {
+      "name": "Checkback Restaurant Review",
+      "catalog_description": "Write replies to your restaurant's Google and Yelp reviews, and check your Google Business Profile.",
+      "why_held": "checkbackhq.com did not answer in two weekly link checks (#124, #139) and a direct fetch on 2027-01-01"
+    },
+    {
+      "name": "Contrie",
+      "catalog_description": "Turn a public web page into validated JSON, with a per-field source check and signed evidence.",
+      "why_held": "contrie.com returned HTTP 404 in two weekly link checks (#124, #139) and a direct fetch on 2027-01-01"
+    },
+    {
+      "name": "Datapropia",
+      "catalog_description": "Improve your store's Instagram sales agent by chatting: read its conversations, test questions, teach it, and create comment → DM automations.",
+      "why_held": "datapropia.app returned HTTP 404 in two weekly link checks (#124, #139) and a direct fetch on 2027-01-01"
+    },
+    {
+      "name": "Vai que Sai",
+      "catalog_description": "Projetos de lei federais, estaduais e municipais do Brasil: busca, situação, histórico, link oficial e o que muda nos assuntos que a sua empresa acompanha.",
+      "why_held": "vaiquesai.com.br has no DNS record in two weekly link checks (#124, #139) and a direct fetch on 2027-01-01"
+    },
+    {
+      "name": "AgenticCart",
+      "catalog_description": "Check any online store, product page, product feed or llms.txt for AI readiness: what ChatGPT, Claude and other shopping assistants can read, and what is missing.",
+      "why_held": "agenticcart.ai says the product is shutting down (2027-01-01)"
+    },
+    {
+      "name": "Handsome Local",
+      "catalog_description": "Search over 100 hand-picked websites for plumbers, electricians, roofers and other local trades, with a screenshot and a builder credit for each.",
+      "why_held": "handsomelocal.com returned HTTP 410 (gone) (2027-01-01)"
     }
   ]
 }

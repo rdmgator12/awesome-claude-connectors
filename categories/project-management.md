@@ -2,7 +2,7 @@
 
 # Project Management
 
-[All categories](../README.md#categories) · 508 connectors · Last updated December 18, 2026 · [Star the list](https://github.com/rdmgator12/awesome-claude-connectors) if it helped
+[All categories](../README.md#categories) · 507 connectors · Last updated January 1, 2027 · [Star the list](https://github.com/rdmgator12/awesome-claude-connectors) if it helped
 
 Connectors marked **`A`** are built and maintained by Anthropic; **`C`** marks the in-app catalog's Community badge (third-party built, not vetted like web-directory entries). Methodology and the held-entry policy are in the [README](../README.md) and [CONTRIBUTING.md](../CONTRIBUTING.md).
 
@@ -26,7 +26,6 @@ Connectors marked **`A`** are built and maintained by Anthropic; **`C`** marks t
 - [altwin](https://altwin.xyz) **`C`** - Creates altwin project plans, tasks, deadlines and templates, assigns teammates, lists today's tasks, handles task comments and reviews submitted task results. *Use case: Splitting a monthly newsletter into five tasks with deadlines, asking what is due today, reviewing a teammate's submitted draft.*
 - [ANAV](https://enbref.anav.app) **`C`** - Reads and edits construction jobs, tasks, schedules, and recorded time in authorized ANAV organizations, limited to the connected user's permissions. *Use case: Checking which crews are scheduled on a site next week, logging hours against a job, adding a task to an existing run of work.*
 - [AoTwin](https://aotwin.io) **`C`** - Files, finds, reads and updates AoTwin tickets, comments on them, changes status, assigns, reopens and closes them, and hands a ticket to the AoTwin coding agent by assigning it. *Use case: Filing a ticket for a broken password reset link, assigning a small CSS fix to AoTwin, closing tickets resolved in this sprint.*
-- [AperioFlow](https://aperioflow.co.uk) **`C`** - Builds AperioFlow projects, phases, tasks and subtasks, updates statuses, owners, labels and due dates, adds comments, and reads errors reported by connected apps. *Use case: Laying out a website relaunch as three phases with tasks, checking which errors spiked after Friday's deploy.*
 - [Aphex](https://www.aphex.co) **`C`** - Connect your AI tool to your construction delivery data in Aphex — ask questions and draft reports grounded in the live site record. *Use case: Checking whether a delivery scheduled for this morning arrived, drafting a report on a delay for the site record.*
 - [Arbituro](https://writanlabs.com) **`C`** - Searches and reads Arbituro jobs, comments and history, creates jobs, posts notes, links pull requests, claims work done against criteria and proposes job updates for approval. *Use case: Checking what happened on the checkout job this week, linking a draft pull request and claiming it done.*
 - [ArtiMano](https://artimano.fr) **`C`** - Reads an ArtiMano account's quotes, invoices, job sites, clients, agenda, team, insurance, price grid, profitability and client conversations for building trades, and creates clients, draft quotes, appointments and tasks and replies to clients. *Use case: Listing overdue invoices this morning, drafting a bathroom tiling quote from the price grid, adding a site visit on Tuesday.*
