@@ -8,13 +8,16 @@ Connectors marked **`A`** are built and maintained by Anthropic; **`C`** marks t
 
 This category is split by subcategory, one page each.
 
-| Subcategory                                                                                | Connectors |
-| ------------------------------------------------------------------------------------------ | ---------- |
-| [Forms Slides and Workspaces](productivity.forms-slides-and-workspaces.md)                 | 245        |
-| [Meetings and Transcription](productivity.meetings-and-transcription.md)                   | 207        |
-| [Notes and Knowledge Management](productivity.notes-and-knowledge-management.md)           | 362        |
-| [Reading and Saved Content](productivity.reading-and-saved-content.md)                     | 102        |
-| [Small Business and Field Operations](productivity.small-business-and-field-operations.md) | 864        |
-| [Tasks Planning and Habits](productivity.tasks-planning-and-habits.md)                     | 301        |
-| [Team HR and Time Tracking](productivity.team-hr-and-time-tracking.md)                     | 195        |
-| [Thinking Tools and Utilities](productivity.thinking-tools-and-utilities.md)               | 204        |
+| Subcategory                                                                                              | Connectors |
+| -------------------------------------------------------------------------------------------------------- | ---------- |
+| [Back Office Property and Compliance](productivity.back-office-property-and-compliance.md)               | 204        |
+| [Bookings Venues and Point of Sale](productivity.bookings-venues-and-point-of-sale.md)                   | 196        |
+| [Field Service Construction and Maintenance](productivity.field-service-construction-and-maintenance.md) | 259        |
+| [Forms Slides and Workspaces](productivity.forms-slides-and-workspaces.md)                               | 245        |
+| [Inventory Production and Logistics](productivity.inventory-production-and-logistics.md)                 | 205        |
+| [Meetings and Transcription](productivity.meetings-and-transcription.md)                                 | 207        |
+| [Notes and Knowledge Management](productivity.notes-and-knowledge-management.md)                         | 362        |
+| [Reading and Saved Content](productivity.reading-and-saved-content.md)                                   | 102        |
+| [Tasks Planning and Habits](productivity.tasks-planning-and-habits.md)                                   | 301        |
+| [Team HR and Time Tracking](productivity.team-hr-and-time-tracking.md)                                   | 195        |
+| [Thinking Tools and Utilities](productivity.thinking-tools-and-utilities.md)                             | 204        |
