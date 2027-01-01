@@ -2,6 +2,18 @@
 
 Counting convention: **listed** = entries in category sections; **held** = rows in Held for Verification; **tracked** = listed + held. Sweep deltas are stated as the net change in listed entries; gross additions are called out separately where they differ (renames and variant merges make a naive name-diff overcount).
 
+## 2026-12-27 — tenth Splice: the ground beneath us (23,727 listed and 607 held, unchanged)
+
+A new Splice in `docs/stacks/`, the first with more than four connectors. No entry changes: `data/connectors.json` and `data/changes.json` are untouched (`23,727` listed and `607` held). The README tip is also unchanged: it still shows the ninth Splice, because 24 connectors is a long tip and moving it is the maintainer's call.
+
+**The Splice.** [The ground beneath us](stacks/2026-12-27-ground-beneath-us.md): 24 connectors in six phases, running in Claude. Residents of a mobile-home park get a sale notice and try to make an offer for the land before a legal deadline. `FloodSimple Research` and `Publick` are new (both added in the 2026-12-18 sweep), and the other 22 are proven, as the composition rule in CONTRIBUTING asks. Marked composed, not yet field-tested.
+
+**Checked against.** Every connector name and link matches its `data/connectors.json` entry. All 24 were live in the directory feed on 2026-12-27, and each step was compared with the vendor's own pages or source code. The draft used `Atria - Site Intelligence` for the parcel and owner; its site has answered `402` since the 2026-12-21 link check, so on 2027-01-01 that step moved to `Realie`, whose catalog record covers parcel records and owners in all 50 states. The documentation covers the whole job for 20 (for `Realie`, its catalog record). It covers part of it for four: `PermitStack` and `Publick` by place, `Company Registry Lookup` by state, and `CREparser Deal Review` because its maker doesn't mention lot-rent rolls. Only the legal research step was run (Midpage, on Maine's 10 M.R.S. section 9094-A and *Crown Communities v. Austin*, SJC-13841). No other connector was run.
+
+**Files.** `docs/stacks/2026-12-27-ground-beneath-us.md` (new); `site-data/stacks.json` regenerated (from 9 Splices to 10).
+
+**Checked.** `generate_readme.py --selftest` and `--check`, `export_site_data.py --check` and `--selftest`, `name_url_check.py --selftest`, `feed_diff.py --selftest`, `awesome-lint`, and `bash scripts/lint_category_pages.sh` (`78` linted, `0` entry-level errors) all exit 0.
+
 ## 2026-12-22 — Deploy Report leaves Held (23,726 → 23,727 listed; held 608 → 607)
 
 One entry, as its founder asked in [#125](https://github.com/rdmgator12/awesome-claude-connectors/issues/125). Data-only change (no script, workflow or template changes). Catalog capture date stays `2026-12-18`.
