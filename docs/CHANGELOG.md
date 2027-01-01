@@ -2,6 +2,14 @@
 
 Counting convention: **listed** = entries in category sections; **held** = rows in Held for Verification; **tracked** = listed + held. Sweep deltas are stated as the net change in listed entries; gross additions are called out separately where they differ (renames and variant merges make a naive name-diff overcount).
 
+## 2027-01-01 — Design and Creative, Legal and the business entries move to subcategory pages (23,697 listed; held 650, unchanged)
+
+Every Design and Creative entry (867), every Legal entry (861) and every entry under Small Business and Field Operations (864) gets one of the headings added below. Each heading has its own page, so 18 pages replace one page and two single-page categories become indexes. Nothing else about any entry changed, which a field-by-field comparison with the previous data confirmed.
+
+**How they were sorted.** Twelve batches, each read against written definitions and tie-break rules with the entry's description, use case and first tool names. A script checked names, order and headings, and a seeded sample of 36 was read by hand. 174 entries fit no heading well and sit in the nearest one.
+
+**Checked.** All eight checks in `CLAUDE.md` exit 0.
+
 ## 2027-01-01 — subcategory headings for Design and Creative and Legal, and four business headings in Productivity (23,697 listed; held 650, unchanged)
 
 Design and Creative and Legal each get seven subcategory headings in `SUBCATEGORIES` (`scripts/generate_readme.py`), and Productivity gets four: Back Office Property and Compliance, Bookings Venues and Point of Sale, Field Service Construction and Maintenance, and Inventory Production and Logistics. CONTRIBUTING and the pull request template now name eight categories with subcategories.
