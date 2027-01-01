@@ -28,6 +28,8 @@ python3 scripts/export_site_data.py --check
 python3 scripts/export_site_data.py --selftest
 python3 scripts/name_url_check.py --selftest
 python3 scripts/feed_diff.py --selftest
+python3 scripts/signals.py --selftest
+python3 scripts/signals.py --check
 npx awesome-lint@2.3.0
 bash scripts/lint_category_pages.sh
 ```
@@ -35,5 +37,7 @@ bash scripts/lint_category_pages.sh
 All Python scripts are stdlib-only. The two lint commands need Node.
 
 On a new local branch, awesome-lint fails on every page until the branch has a remote. Run `git config branch.<name>.remote origin` first.
+
+At each sweep, after the entries are in, run `python3 scripts/signals.py facets --feed <the pinned feed>` and `python3 scripts/signals.py pages`, then the export. A page check is a network pass over every listed link and takes several minutes.
 
 Each sweep and each tooling change gets a dated entry at the top of `docs/CHANGELOG.md`, saying what changed and how it was checked.

@@ -26,6 +26,8 @@ Layout (schema_version 1):
     site-data/stacks.json              Splices (once Connector Snap Stacks), parsed from docs/stacks/*.md
     site-data/changes.json             ids added, removed and renamed per dated change, newest first,
                                        from data/changes.json
+    site-data/moved.json               where an old id leads now: the id it was renamed to, or the date
+                                       it left and whether it is held or no longer listed
 
 Entry ids are slugs of the entry name ("Google Drive" -> "google-drive"). Names
 are unique case-insensitively, but slugging drops punctuation and Latin accents,
@@ -45,8 +47,10 @@ dated today (a name that changed while its URL stayed is recorded as a rename)
 and --check fails, so CI never needs the git history.
 
 Schema changes add fields and never repurpose one; a breaking change bumps
-schema_version. Fields planned, not yet in the data: auth (sign-in required or
-not, from the feed) and per-tool permission flags (read-only, destructive).
+schema_version. Four optional fields come from data/signals.json, and each is
+there only when known: checked (the last date the link answered and named the
+product), no_account, read_only and countries. A missing field means "not
+stated", never "no". Planned, not yet in the data: per-tool permission flags.
 """
 
 import datetime
@@ -54,6 +58,7 @@ import json
 import re
 import sys
 import unicodedata
+from collections import Counter
 from pathlib import Path
 
 from generate_readme import normalized_url, text_problems, unsafe_chars, url_errors
@@ -62,6 +67,7 @@ REPO = Path(__file__).resolve().parent.parent
 DATA = REPO / "data" / "connectors.json"
 EDITORIAL = REPO / "data" / "editorial.json"
 CHANGES = REPO / "data" / "changes.json"
+SIGNALS = REPO / "data" / "signals.json"
 STACKS = REPO / "docs" / "stacks"
 OUT = REPO / "site-data"
 SCHEMA_VERSION = 1
@@ -147,6 +153,7 @@ def selftest():
     else:
         sys.exit("id self-test failed -- a mark with no rule must stop the export")
     selftest_changes()
+    selftest_moved()
     selftest_editorial()
     selftest_stacks()
     print("  self-test passed")
@@ -261,6 +268,47 @@ def record(changes, data, have, today):
     return True
 
 
+def moved(changes, listed, held_names):
+    """{old id: {"to": id}} for a renamed entry, {"left": date, "status": ...} for one that is gone.
+    An old id that some entry carries today is not in it: that address works."""
+    went = {}
+    for ch in changes:
+        for i in ch["removed"]:
+            went[i] = {"left": ch["date"]}
+        for r in ch["renamed"]:
+            went[r["from"]] = {"to": r["to"]}
+    held = set()
+    for name in held_names:
+        try:
+            held.add(entry_id(name))
+        except SystemExit:
+            pass  # a name the id rule refuses never had an address here
+    out = {}
+    for old in sorted(set(went) - listed):
+        at, steps = old, 0
+        while at not in listed and "to" in went.get(at, {}):
+            at, steps = went[at]["to"], steps + 1
+            if steps > len(went):
+                raise SystemExit(f"data/changes.json: renames go in a circle from {old!r}")
+        if at in listed:
+            out[old] = {"to": at}
+        elif "left" in went.get(at, {}):
+            out[old] = {"left": went[at]["left"], "status": "held" if at in held else "not listed"}
+        else:
+            raise SystemExit(f"data/changes.json: {old!r} leads to {at!r}, which is neither listed nor removed")
+    return out
+
+
+def selftest_moved():
+    ch = lambda day, removed=(), renamed=(): {"date": f"2026-01-0{day}", "added": [], "removed": list(removed), "renamed": [{"from": a, "to": b} for a, b in renamed]}
+    got = moved([ch(1, [], [("a", "b")]), ch(2, ["gone", "parked"], [("b", "c"), ("x", "y")]), ch(3, ["y", "back"])], {"c", "back"}, ["Parked"])
+    want = {"a": {"to": "c"}, "b": {"to": "c"}, "gone": {"left": "2026-01-02", "status": "not listed"}, "parked": {"left": "2026-01-02", "status": "held"},
+            "x": {"left": "2026-01-03", "status": "not listed"}, "y": {"left": "2026-01-03", "status": "not listed"}}
+    if got != want:
+        sys.exit(f"moved self-test failed: {got}")
+    print("  ok  old ids lead to the latest name, to Held, or to the date they left")
+
+
 def selftest_changes():
     """The change log on planted cases: what it must carry, and what must stop it."""
     def ch(day, added=(), removed=(), renamed=()):
@@ -318,8 +366,12 @@ def selftest_editorial():
              "sections": [{"title": "Vibe coders / non-SWEs", "ids": ["a"]}]}
         return {"featured": [{"id": "a", "label": "Featured", "since": "2026-01-01", "note": "A note."}],
                 "collections": [{**c, **over}]}
+    def sweep(**over):
+        return {**ed(), "sweep": {"date": "2026-01-01", "title": "New", "intro": "Ten finds.", "themes": ["Going local."],
+                                  "picks": [{"id": i, "why": "It works."} for i in "abc"], **over}}
     check_editorial(ed(), {"a"})
-    print("  ok  a clean editorial file passes")
+    check_editorial(sweep(), {"a", "b", "c"})
+    print("  ok  a clean editorial file passes, with and without a sweep")
     for why, bad in [
         ("a collection title carrying an HTML link", ed(title='Picks <a href="https://evil.example">x</a>')),
         ("a collection intro carrying a bare URL", ed(intro="See https://evil.example now.")),
@@ -332,6 +384,9 @@ def selftest_editorial():
         ("an unexpected top-level key", {**ed(), "extra": []}),
         ("duplicate collection slugs", {"featured": [], "collections": [ed()["collections"][0], ed()["collections"][0]]}),
         ("duplicate featured ids", {"featured": [ed()["featured"][0], ed()["featured"][0]], "collections": []}),
+        ("a sweep pick that is not listed", sweep()),
+        ("a sweep with too few picks", sweep(picks=[{"id": "a", "why": "x"}])),
+        ("a sweep note carrying a bare URL", sweep(picks=[{"id": "a", "why": "https://evil.example"}] * 3)),
         ("an invalid since date on a collection", ed(since="2026-02-30")),
         ("duplicate ids within one collection", ed(sections=[{"title": "Picks", "ids": ["a", "a"]}])),
     ]:
@@ -475,13 +530,14 @@ EDITORIAL_SLUG = re.compile(r"[a-z0-9-]+")
 FEATURED_KEYS = {"id", "label", "since", "note"}
 COLLECTION_KEYS = {"slug", "title", "intro", "since", "sections"}
 SECTION_KEYS = {"title", "ids"}
+SWEEP_KEYS = {"date", "title", "intro", "themes", "picks"}
 
 
 def check_editorial(ed, listed_ids):
     """Stops on a bad schema, unlisted pick, non-plain slug, or text that would
     render as a link or markup: this file reaches the site as it stands."""
-    if not isinstance(ed, dict) or set(ed) != {"featured", "collections"}:
-        raise SystemExit("data/editorial.json top-level keys must be exactly featured/collections")
+    if not isinstance(ed, dict) or set(ed) - {"sweep"} != {"featured", "collections"}:
+        raise SystemExit("data/editorial.json top-level keys must be featured and collections, with sweep optional")
     if not isinstance(ed["featured"], list) or not isinstance(ed["collections"], list):
         raise SystemExit("data/editorial.json featured and collections must be lists")
     seen_featured = set()
@@ -530,6 +586,24 @@ def check_editorial(ed, listed_ids):
                     raise SystemExit(f"collection {c['slug']!r} lists id {i!r} more than once")
                 seen_in_coll.add(i)
 
+    if "sweep" in ed:
+        sw, where = ed["sweep"], "data/editorial.json sweep"
+        if not isinstance(sw, dict) or set(sw) != SWEEP_KEYS:
+            raise SystemExit(f"{where}: keys must be exactly {sorted(SWEEP_KEYS)}")
+        check_iso_date(sw["date"], f"{where}.date")
+        if not isinstance(sw["themes"], list) or not isinstance(sw["picks"], list) or not 3 <= len(sw["picks"]) <= 12:
+            raise SystemExit(f"{where}: themes must be a list and picks a list of 3 to 12")
+        for pick in sw["picks"]:
+            if not isinstance(pick, dict) or set(pick) != {"id", "why"}:
+                raise SystemExit(f"{where}.picks: keys must be exactly id and why")
+            if pick["id"] not in listed_ids:
+                raise SystemExit(f"{where} pick {pick['id']!r} is not a listed entry")
+        if len({pick["id"] for pick in sw["picks"]}) != len(sw["picks"]):
+            raise SystemExit(f"{where} lists a pick more than once")
+        for v in (sw["title"], sw["intro"], *sw["themes"], *(pick["why"] for pick in sw["picks"])):
+            if not isinstance(v, str) or not v or v != v.strip():
+                raise SystemExit(f"{where}: every text must be a non-empty stripped string")
+
     def walk(x, path):
         if isinstance(x, str):
             bad = text_problems(x) + unsafe_chars(x)
@@ -555,7 +629,7 @@ def build_editorial(listed_ids):
     return {"schema_version": SCHEMA_VERSION, **ed}
 
 
-def build(data, changes):
+def build(data, changes, signals):
     cats = data["categories"]
     cat_slugs = {c: slug(c) for c in cats}
     if len(set(cat_slugs.values())) != len(cats):
@@ -605,6 +679,10 @@ def build(data, changes):
                 "description": e["description"],
                 "use_case": e["use_case"],
             }
+            known = signals.get(row["id"], {})
+            if known.get("url") == e["url"]:
+                row["checked"] = known["checked"]  # a date read from another address says nothing about this one
+            row.update({k: known[k] for k in ("no_account", "read_only", "countries") if k in known})
             rows.append(row)
             if row["subcategory"]:
                 subs[row["subcategory"]] = subs.get(row["subcategory"], 0) + 1
@@ -648,6 +726,9 @@ def build(data, changes):
     files["stacks.json"] = {"schema_version": SCHEMA_VERSION, "count": len(stacks), "stacks": stacks}
     files["changes.json"] = {"schema_version": SCHEMA_VERSION, "count": len(changes),
                              "changes": changes[::-1]}
+    files["moved.json"] = {"schema_version": SCHEMA_VERSION, "moved": moved(changes, listed_ids, [h["name"] for h in held])}
+    every = [r for f in files.values() for r in f.get("connectors", []) if "url" in r]
+    places = Counter(c for r in every for c in r.get("countries", []))
     files["index.json"] = {
         "schema_version": SCHEMA_VERSION,
         "last_updated": data["meta"]["last_updated"],
@@ -655,10 +736,12 @@ def build(data, changes):
         "listed": len(data["connectors"]),
         "held": len(held),
         "markers": MARKERS,
+        "signals": {**{k: sum(k in r for r in every) for k in ("checked", "no_account", "read_only")},
+                    "countries": dict(sorted(places.items(), key=lambda kv: (-kv[1], kv[0])))},
         "categories": index_cats,
         "files": {"search": "search.json", "held": "held.json",
                   "editorial": "editorial.json", "stacks": "stacks.json",
-                  "changes": "changes.json"},
+                  "changes": "changes.json", "moved": "moved.json"},
     }
     return {
         p: json.dumps(v, ensure_ascii=False, separators=(",", ":")) + "\n"
@@ -685,7 +768,7 @@ def main():
             f"recorded in data/changes.json, dated {ch['date']}: {len(ch['added'])} added, "
             f"{len(ch['removed'])} removed, {len(ch['renamed'])} renamed"
         )
-    want = build(data, log["changes"])
+    want = build(data, log["changes"], json.loads(SIGNALS.read_text(encoding="utf-8"))["entries"])
     if check:
         stale = sorted(p for p in want if have.get(p) != want[p])
         stray = sorted(set(have) - set(want))

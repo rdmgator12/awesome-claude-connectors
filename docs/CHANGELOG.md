@@ -2,6 +2,18 @@
 
 Counting convention: **listed** = entries in category sections; **held** = rows in Held for Verification; **tracked** = listed + held. Sweep deltas are stated as the net change in listed entries; gross additions are called out separately where they differ (renames and variant merges make a naive name-diff overcount).
 
+## 2027-01-01 — last-checked dates, filters and forwarding for old links in the website feed (30,896 listed; held 809, unchanged)
+
+Tooling change. The feed gains fields and one file; nothing existing changes shape, so `schema_version` stays 1. The data arrives in a separate pull request.
+
+- **`scripts/signals.py`** (new) keeps `data/signals.json`, one row per entry. `pages` fetches each listed link and records the date when the page's title, site name or main heading names the product. `facets` reads the directory feed for three facts: works with no account, read-only, and countries the entry names. A missing field means "not stated", never "no".
+- **Entries in `site-data/`** may now carry `checked`, `no_account`, `read_only` and `countries`. A date is dropped when the entry's link has changed since.
+- **`site-data/moved.json`** (new) says where an old id leads: 281 old ids, of which 94 forward to a new name, 88 are held and 99 are no longer listed.
+- **`data/editorial.json`** may hold a `sweep` block: a title, an intro, themes and 3 to 12 picks with a reason each. The export refuses a pick that is not listed.
+- CI proves the rules on planted cases and checks the file's shape. It makes no network requests.
+
+**Checked.** All ten checks in `CLAUDE.md` exit 0.
+
 ## 2027-01-01 — held entries get their own page (30,896 listed; held 809, unchanged)
 
 Tooling change. The Held for Verification table moves from `README.md` to a generated page, `HELD.md`.
