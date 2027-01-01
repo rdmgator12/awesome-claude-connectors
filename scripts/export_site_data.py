@@ -71,6 +71,8 @@ ID_OVERRIDES = {
     "pdf-viewer": "pdf-viewer-quickstarts",
     "Agora": "agora",
     "Ágora": "agora-red",
+    # slug() has no rule for Sinhala vowel signs; the name carries its own Latin spelling
+    "Nivadu (නිවාඩු) — Sri Lankan holidays": "nivadu-sri-lankan-holidays",
 }
 # marker -> tier. An unmarked entry is partner tier or predates feed-tier sync, so
 # it gets null rather than a guess.

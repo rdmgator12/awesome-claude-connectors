@@ -170,7 +170,6 @@ SUBCATEGORIES = {
         "Meetings and Transcription",
         "Notes and Knowledge Management",
         "Reading and Saved Content",
-        "Small Business and Field Operations",
         "Tasks Planning and Habits",
         "Team HR and Time Tracking",
         "Thinking Tools and Utilities",

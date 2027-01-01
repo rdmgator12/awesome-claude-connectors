@@ -265405,6 +265405,161 @@
       "description": "Prepares a link that opens the wallet import form with an address filled in, previews a broker or exchange CSV export with rows and warnings before saving rows after confirmation, and on a Taxxy Pro plan calculates taxes for a year, country and cost-basis method, reads tax summary, positions, tax lots and transactions and generates a tax report with a signed download link.",
       "use_case": "Previewing a broker CSV export before importing it, calculating crypto taxes for a tax year and country, downloading a tax report.",
       "subcategory": "Personal Finance and Consumer Tax"
+    },
+    {
+      "name": "UYO eSIM",
+      "url": "https://www.uyosim.com",
+      "marker": "C",
+      "category": "Travel",
+      "description": "Searches prepaid travel eSIM plans for 136 countries and territories by destination, data allowance, validity, price, 5G, hotspot support or included phone number, suggests up to three plans for a destination and trip length, shows local carrier networks and the data-exit region, gives supported currencies and the refund policy, and creates a checkout link for a chosen plan.",
+      "use_case": "Comparing plans with 5G and hotspot support for a destination, checking the data-exit region and the refund policy.",
+      "subcategory": "Visas eSIMs and Travel Essentials"
+    },
+    {
+      "name": "NoWaste MCP",
+      "url": "https://www.nowasteapp.com/home/",
+      "marker": "C",
+      "category": "Lifestyle and Local",
+      "description": "Lists the food in a household's fridge, freezer and pantry, adds groceries one at a time or many at once, edits or deletes items, shows what expires soon and what was used up or thrown away, and reads and changes shopping lists, including locations shared with family.",
+      "use_case": "Checking what expires soon, adding a list of new groceries at once, putting what is running low on a shopping list.",
+      "subcategory": "Food Groceries and Restaurants"
+    },
+    {
+      "name": "Colada Ads",
+      "url": "https://ads.coladaapp.io",
+      "marker": "C",
+      "category": "Marketing and Sales",
+      "description": "Lists campaigns, ad sets, ads, budget rules and performance summaries on social platforms, builds and validates campaign drafts with uploaded or imported images, publishes drafts in a paused state, and proposes and applies changes to existing campaigns.",
+      "use_case": "Reviewing campaign performance, drafting a campaign with an uploaded image, publishing it paused for a final check.",
+      "subcategory": "Advertising and Paid Media"
+    },
+    {
+      "name": "Obscure Exhibit",
+      "url": "https://www.obscurexhibit.com",
+      "marker": "C",
+      "category": "Social Media and Influencer Marketing",
+      "description": "Lists open paid clipping and UGC campaigns with their rates, platforms and remaining budget, reads one campaign's full rules, checks the current platform fees, and estimates how many views a budget pays for at a given rate, from public information only.",
+      "use_case": "Choosing which open clipping campaign to join by rate, remaining budget and platform, then reading its full rules before clipping."
+    },
+    {
+      "name": "Venster",
+      "url": "https://vnstr.nl",
+      "marker": "C",
+      "category": "Travel",
+      "description": "Plans door-to-door trips by train, bus, tram, metro and ferry in the Netherlands including the walks, with up to three trips showing times, lines, platforms, live delays and changes, plus the fare and known disruptions where available, and looks up a place's address and opening hours.",
+      "use_case": "Planning a door-to-door trip with walking times and platforms, looking up the opening hours of a place.",
+      "subcategory": "Ground and Water Transport"
+    },
+    {
+      "name": "SVI Investing",
+      "url": "https://app.svinvesting.com",
+      "marker": "C",
+      "category": "Market Data and Investment Research",
+      "description": "Analyzes and values stocks and funds with fundamentals, valuation, margin of safety and expected return, screens and compares companies, looks through ETFs and funds, runs backtesting simulations with custom strategies, charts historical metrics, and manages tracking portfolios and watchlists.",
+      "use_case": "Screening stocks by ROIC and margin of safety, saving the result as a watchlist, then running a backtest."
+    },
+    {
+      "name": "Any&All",
+      "url": "https://anynall.com",
+      "marker": "C",
+      "category": "Lifestyle and Local",
+      "description": "Searches participating shops in India by product, seller, condition or budget, compares prices in rupees before delivery charges with units available, browses a seller's other items, finds live shopping shows and scheduled shows in India time, and checks an open auction's latest reported bid and when it was observed.",
+      "use_case": "Comparing rupee prices for a product across sellers, checking what live shows are scheduled, checking the latest reported bid on an open auction.",
+      "subcategory": "Shopping Deals and Price Comparison"
+    },
+    {
+      "name": "Avantajım Net",
+      "url": "https://avantajimnet.com",
+      "marker": "C",
+      "category": "Lifestyle and Local",
+      "description": "Searches active bank and credit card campaigns in Türkiye by bank, category, keyword or days remaining, shows which cards have a campaign at a given store with cards the user names listed first, and opens a campaign's conditions, eligible cards, dates and the bank's own page, read-only.",
+      "use_case": "Checking which credit cards have a campaign at a particular store in Türkiye, then reading the conditions of one campaign.",
+      "subcategory": "Shopping Deals and Price Comparison"
+    },
+    {
+      "name": "Hỏi đáp luật",
+      "url": "https://hoidapluat.vn",
+      "marker": "C",
+      "category": "Legal",
+      "description": "Searches Vietnamese laws, decrees, circulars and decisions by article and clause with document number, validity on any date, latest amendments and a link to the official text, looks up a provision by document number, covers Supreme People's Court precedents, and finds draft legal documents open for comment with the drafting agency, posting date and comment period.",
+      "use_case": "Checking whether a decree article was valid on a given date, finding the latest amendments to a clause, listing draft documents open for comment.",
+      "subcategory": "Case Law and Court Records"
+    },
+    {
+      "name": "Traditional Zürich",
+      "url": "https://traditional-zuerich.ch",
+      "marker": "C",
+      "category": "Lifestyle and Local",
+      "description": "Searches beard oil, beard cream, beard scrub, forming cream, beard brushes and the Beard Box gift set from the Swiss brand Traditional Zürich with prices in CHF, availability and product pages, and creates a link that opens the shop cart with the product in it, for delivery within Switzerland only.",
+      "use_case": "Checking the price and availability of a beard oil in CHF, opening a cart link with the Beard Box gift set already in it.",
+      "subcategory": "Shopping Deals and Price Comparison"
+    },
+    {
+      "name": "MDING AI",
+      "url": "https://ai-api.mdinggn.com",
+      "marker": "C",
+      "category": "AI and ML",
+      "description": "Prepares an AI ambassador (AMS) to speak to someone on the user's behalf, setting the goal, recipient, what may and must never be said and when to stop, saved as a draft that is sent only after approval in the MDING AI app, and lists, pauses, resumes, withdraws and reads the exchanges and reports of ambassadors.",
+      "use_case": "Preparing an ambassador to book a meeting with a partner within set limits, then reading the exchanges and pausing it if needed."
+    },
+    {
+      "name": "Mini in München",
+      "url": "https://miniinmuenchen.de",
+      "marker": "C",
+      "category": "Lifestyle and Local",
+      "description": "Plans a family day in Munich, Germany with places fitting the date and the children's ages, approximate times, public transport between places, prices, the weather forecast and provider links, searches current activities for children aged 0 to 14 by keyword, date, age, category, free of charge, indoors or outdoors, and looks up one offer in detail.",
+      "use_case": "Finding free indoor activities in Munich for children of chosen ages, planning a family day with public transport between the places.",
+      "subcategory": "Home Pets and Local Services"
+    },
+    {
+      "name": "뚜띠 (tutti)",
+      "url": "https://2utti.com",
+      "marker": "C",
+      "category": "Ticketing and Events",
+      "description": "Finds classical concerts in Korea, upcoming and past, by the piece on the programme even when the title does not name it, finds pieces that match an ensemble's instruments, and lists recruitment postings by instrument position and hall rental notices by region and group size, with content mostly in Korean.",
+      "use_case": "Finding concerts this month that play Dvořák's Cello Concerto, looking for orchestras seeking a guest cellist, checking Seoul hall rental notices for a quartet."
+    },
+    {
+      "name": "Cypher AI",
+      "url": "https://cypherbio.ai",
+      "marker": "C",
+      "category": "Healthcare and Life Sciences",
+      "description": "Browses the Cypher marketplace of life-science lab services by listing vendors such as contract research organizations and service providers, listing services with pricing and estimated turnaround for one vendor or all, and reading a service's full detail including terms and order-form fields.",
+      "use_case": "Comparing lab service providers by price and turnaround, reading the order-form fields of one service."
+    },
+    {
+      "name": "Habits Shape Life",
+      "url": "https://habit-shape-life.pages.dev/en/about/",
+      "marker": "C",
+      "category": "Lifestyle and Local",
+      "description": "Reads the user's meal, workout and routine records, goals, body weight and health-app summaries that were chosen for sharing, shows nutrition, workout and routine trends and record summaries, and lists records, read-only with no way to create, edit or delete anything.",
+      "use_case": "Asking how meals, workouts and routines have trended, and what the recorded goals say.",
+      "subcategory": "Fitness Sports and Outdoors"
+    },
+    {
+      "name": "CertIndex",
+      "url": "https://www.ctindex.io",
+      "marker": "C",
+      "category": "Security",
+      "description": "Looks up public Certificate Transparency logs for a domain's subdomains, the latest valid certificate for a host, issuance history and certificates expiring soon, stating on every answer its scope and whether the domain's backfill is complete, partial, in progress or a lower bound.",
+      "use_case": "Listing the subdomains of a domain seen in Certificate Transparency, finding which certificates expire in the next 30 days, checking who issued a host's current certificate."
+    },
+    {
+      "name": "Future Micro Mold Lab",
+      "url": "https://www.futuremicromoldllc.com",
+      "marker": "C",
+      "category": "Productivity",
+      "description": "Calculates eight scientific-molding studies from numbers recorded at the press, namely viscosity curve, cavity balance, pressure drop, cosmetic process window, gate seal, cooling time, process capability with Cp, Cpk, Pp and Ppk, and gage R and R, returning an interpretation, data-quality warnings and a study link, and gives the step-by-step procedure and run order for the studies.",
+      "use_case": "Running a gate seal study to find hold time, checking process capability from recorded data, planning the order in which to run the studies.",
+      "subcategory": "Thinking Tools and Utilities"
+    },
+    {
+      "name": "Nivadu (නිවාඩු) — Sri Lankan holidays",
+      "url": "https://nivadu.sandaru.one",
+      "marker": "C",
+      "category": "Calendar and Scheduling",
+      "description": "Answers questions about Sri Lankan public, bank and mercantile holidays from the Government Gazette, giving the next holiday, whether a date is a holiday and who gets it off, holiday lists for a year, month or ISO week in English or Sinhala with long weekends marked, the best breaks for a number of leave days and which years are covered.",
+      "use_case": "Checking how many days away the next bank holiday is, planning the best breaks for a set number of leave days."
     }
   ],
   "held": [
