@@ -2,6 +2,27 @@
 
 Counting convention: **listed** = entries in category sections; **held** = rows in Held for Verification; **tracked** = listed + held. Sweep deltas are stated as the net change in listed entries; gross additions are called out separately where they differ (renames and variant merges make a naive name-diff overcount).
 
+## 2027-01-01 — twelfth feed-era sweep (23,697 → 30,878 listed; held 650 → 809)
+
+Data-only change (no script, workflow or template changes). Directory feed read on 2027-01-01: 31,702 servers (11 `anthropic`, 30,391 `community`, 1,300 `partner`). Web sitemap read the same day. Supersedes the feed-diff reports #131 and #147.
+
+- **Added, 7,188:** 7,120 new entries and 68 that leave Held, each now with a page that carries its whole name. By category: Productivity 1115, Lifestyle and Local 1066, Finance and Trading 591, Marketing and Sales 476, Design and Creative 441, Travel 317, Data and Analytics 281, Legal 274, SEO and Web 214, Education 206, Social Media and Influencer Marketing 204, Development Tools 172, Jobs 171, Ecommerce and Marketplace Selling 160, Communication 158, Entertainment 133, Market Data and Investment Research 120, AI and ML 118, CMS and Web Building 110, Security 106, Ticketing and Events 102, Government and Nonprofit 100, Healthcare and Life Sciences 94, Cloud and Infrastructure 87, Project Management 78, Customer Support 77, Documents and Files 70, Research and Academic 53, Observability and Monitoring 32, Calendar and Scheduling 28, Automation and Integration 25, Desktop Automation 7, SAP 2.
+- **New held rows, 227:** no page found that names the product, or a page shared with a sibling.
+- **Removed, 7**, each absent from the feed and the sitemap with a 404 directory page: `Command Mail`, `Eroya Financial Data`, `EXANTE`, `Hook & Cliff`, `Prosta`, `Transcribe.solutions`, `Unsplash`.
+- **Renamed in place, 7**, same vendor and endpoint: `Hirevelle` is now `Hovictor`; `RankPilot` is now `SEO Audit by RankPilot`; `SynchGTM` is now `Synch Sales Coach`; `Troubadour` is now `Troubadour for Investors`; `V by Village Endurance` is now `V by Village Endurance: Race Finder and Training Plans`; `POMA Grill` is now `POMA index4.ai`; `Chime Scheduler: LinkedIn Post & Social Media Scheduler` is now `Chime Scheduler: LinkedIn Post & Social Media Scheduler, Planner & Content Calendar`.
+- **Tier, 2:** `auxi` and `Paycor WISE Assistant` move from Community to partner.
+- **Web-address names, 3**, listed under the catalog's author name: `PropUp LLC`, `CONSOLIDARE CONTINUUM S.R.L.` and `Seencio`.
+- **Left for a maintainer follow-up, 18:** 17 names close to a misspelling of their own domain, which need a `VERIFIED` record, and one Sinhala-script name that needs a fixed id.
+- **Left out, 2:** a vape retailer's law and tax lookup, under the tobacco and nicotine rule, and a Brazilian condominium app whose name a commit check reads as a clinician's.
+
+**How links were checked.** About 8,000 vendor pages were fetched directly, then 3,346 alternate pages from the catalog records for those that did not name the product, then a fetch service for pages that block scripts. An entry is listed only when a page title, site name or heading carries the product's name. 68 pages whose title is in another script or under a shorter brand were accepted by hand, each with its reason recorded.
+
+**How the text was checked.** Entries were written from the catalog record only, in 73 batches, and each batch was reviewed statement by statement by a different model: 6,014 passed as written, 1,061 had a small fix and 113 a misleading statement corrected. A third, refute-first read of a seeded sample of 146 found no misleading statement and 13 small ones, all fixed.
+
+**Page sizes.** The largest files are `README.md` (443 KB, mostly the Held table), Development Tools (437 KB) and Social Media and Influencer Marketing (432 KB) against the 500 KB limit, so each needs a split before another sweep of this size.
+
+**Checked.** All eight checks in `CLAUDE.md` exit 0. `data/changes.json` records 7,188 added, 7 removed and 7 renamed.
+
 ## 2027-01-01 — Design and Creative, Legal and the business entries move to subcategory pages (23,697 listed; held 650, unchanged)
 
 Every Design and Creative entry (867), every Legal entry (861) and every entry under Small Business and Field Operations (864) gets one of the headings added below. Each heading has its own page, so 18 pages replace one page and two single-page categories become indexes. Nothing else about any entry changed, which a field-by-field comparison with the previous data confirmed.
