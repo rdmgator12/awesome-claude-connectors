@@ -2,6 +2,21 @@
 
 Counting convention: **listed** = entries in category sections; **held** = rows in Held for Verification; **tracked** = listed + held. Sweep deltas are stated as the net change in listed entries; gross additions are called out separately where they differ (renames and variant merges make a naive name-diff overcount).
 
+## 2027-01-01 — last-checked dates and filter facts for the list (30,896 listed; held 809, unchanged)
+
+Data-only change: `data/signals.json` and the website feed built from it. No entry changes.
+
+- **Last checked:** 29,186 of 30,896 entries carry 2027-01-01. Every listed page was fetched that day, and an entry is dated only when its page answered and named the product (146 of them read by hand or through a fetch service). The other 1,710 blocked the check, did not answer, or answered without the name in a title or heading. They stay listed, with no date.
+- **No account needed:** 4,649 entries whose catalog record says so, with no sign in the record that part of it needs one.
+- **Read-only:** 4,251 entries whose record says so and whose tool names show no write.
+- **Countries:** 5,355 entries that name one to five countries, 79 countries in all.
+
+These are the connectors' own statements, not tests of them, and each count is a floor: many more may qualify without saying so.
+
+**How they were checked.** Independent readers tried to prove samples wrong in three rounds, and each clear miss became a rule with a planted test case. Round one: 9 of 180 tags wrong or doubtful. Round two: 8 of 238. Round three, drawn only from tags the changed rules had added: 2 of 90. Seven doubtful ones stay on purpose: three read-only connectors that charge per lookup, one whose only other tool signs out, and three country tags that rest on thin wording.
+
+**Checked.** All ten checks in `CLAUDE.md` exit 0.
+
 ## 2027-01-01 — Development Tools and Social Media move to subcategory pages (30,896 listed; held 809, unchanged)
 
 Data-only change. Every Development Tools entry (1,000) and every Social Media and Influencer Marketing entry (917) gets one of the headings added below. Nothing else about any entry changed, which a field-by-field comparison with the previous data confirmed.
