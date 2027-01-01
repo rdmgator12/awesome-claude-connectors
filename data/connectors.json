@@ -201923,6 +201923,15 @@
       "subcategory": "Company and Market Intelligence",
       "description": "Answers questions about robots, robotaxis, autonomous vehicles and drones from the DEPLOY registry, with prices, deployments, incidents, makers, funding and regulations labeled by evidence level and a record link to cite, compares records, shows what changed over time, checks claims against the record, and on request proposes sourced corrections or, with a free account, creates change alerts.",
       "use_case": "Checking whether a humanoid robot's price is confirmed or only claimed, listing the cities where a robotaxi company operates, comparing two delivery robots on price and incidents."
+    },
+    {
+      "name": "GTM Engine",
+      "url": "https://www.gtmengine.ai",
+      "marker": "C",
+      "category": "Marketing and Sales",
+      "description": "Searches, creates and updates accounts, contacts and deals in the GTM Engine CRM, reads call summaries and transcripts, drafts outreach campaigns and builds workflows.",
+      "use_case": "Catching up on an account's recent calls before a meeting, moving a deal to its next stage, drafting a campaign for a list of target accounts.",
+      "subcategory": "CRM and Pipeline Management"
     }
   ],
   "held": [
