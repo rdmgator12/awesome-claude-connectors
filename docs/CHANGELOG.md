@@ -2,6 +2,16 @@
 
 Counting convention: **listed** = entries in category sections; **held** = rows in Held for Verification; **tracked** = listed + held. Sweep deltas are stated as the net change in listed entries; gross additions are called out separately where they differ (renames and variant merges make a naive name-diff overcount).
 
+## 2027-01-01 — subcategory headings for Design and Creative and Legal, and four business headings in Productivity (23,697 listed; held 650, unchanged)
+
+Design and Creative and Legal each get seven subcategory headings in `SUBCATEGORIES` (`scripts/generate_readme.py`), and Productivity gets four: Back Office Property and Compliance, Bookings Venues and Point of Sale, Field Service Construction and Maintenance, and Inventory Production and Logistics. CONTRIBUTING and the pull request template now name eight categories with subcategories.
+
+**Why now.** The generator refuses a page over 500,000 bytes. The directory feed grew by about 7,400 unlisted servers in two weeks, and at that mix the Small Business and Field Operations page (406,285 bytes) would pass the limit in the next sweep, with Legal (about 390,000) and Design and Creative (about 371,000) close behind (an estimate from recent additions).
+
+**No entry changes.** No entry uses a new heading yet, so the generated files are byte-identical. The entries move in a separate data pull request, as CONTRIBUTING asks. The four business headings replace Small Business and Field Operations, which stays in the list until its entries have moved.
+
+**Checked.** All eight checks in `CLAUDE.md` exit 0.
+
 ## 2027-01-01 — contributor requests and the two-week link triage (23,727 → 23,697 listed; held 607 → 650)
 
 Data-only change (no script, workflow or template changes), applied before the twelfth feed-era sweep. Catalog capture date stays `2026-12-18`.
