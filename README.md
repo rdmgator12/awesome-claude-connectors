@@ -4,9 +4,9 @@
   <img src="media/banner.svg" alt="Awesome Claude Connectors" width="800">
 </p>
 
-> A comprehensive directory of the connectors in Anthropic's [Claude Connectors catalog](https://www.anthropic.com/partners/mcp) — 30,896 MCP integrations across both catalog surfaces (the curated web directory and the in-app catalog, which additionally surfaces community-built and desktop-extension connectors), plus 809 held pending vendor verification, organized by category with descriptions and use cases.
+> A comprehensive directory of the connectors in Anthropic's [Claude Connectors catalog](https://www.anthropic.com/partners/mcp) — 30,895 MCP integrations across both catalog surfaces (the curated web directory and the in-app catalog, which additionally surfaces community-built and desktop-extension connectors), plus 810 held pending vendor verification, organized by category with descriptions and use cases.
 
-**Last updated:** January 1, 2027 | **Connectors tracked:** 30,896 listed + 809 held | **Categories:** 33
+**Last updated:** January 1, 2027 | **Connectors tracked:** 30,895 listed + 810 held | **Categories:** 33
 
 If this list saved you a search, [star it](https://github.com/rdmgator12/awesome-claude-connectors) so the next person can find it.
 
@@ -65,7 +65,7 @@ Each category has its own page; the list outgrew what GitHub will render as a si
 | [Healthcare and Life Sciences](categories/healthcare-and-life-sciences.md)                   | 544        |
 | [Jobs](categories/jobs.md)                                                                   | 645        |
 | [Legal](categories/legal.md)                                                                 | 1,136      |
-| [Lifestyle and Local](categories/lifestyle-and-local.md)                                     | 3,713      |
+| [Lifestyle and Local](categories/lifestyle-and-local.md)                                     | 3,712      |
 | [Market Data and Investment Research](categories/market-data-and-investment-research.md)     | 626        |
 | [Marketing and Sales](categories/marketing-and-sales.md)                                     | 2,544      |
 | [Observability and Monitoring](categories/observability-and-monitoring.md)                   | 232        |
@@ -81,7 +81,7 @@ Each category has its own page; the list outgrew what GitHub will render as a si
 
 ## Held for Verification
 
-Every link on the category pages has been checked against the live page: a URL ships only when the page content confirms the product. Another 809 catalog entries are real but have no confirmed vendor page yet, so they are listed without a link, each with the reason, in [HELD.md](HELD.md). If you are the vendor, or know the product's own page, open an issue or PR with the URL.
+Every link on the category pages has been checked against the live page: a URL ships only when the page content confirms the product. Another 810 catalog entries are real but have no confirmed vendor page yet, so they are listed without a link, each with the reason, in [HELD.md](HELD.md). If you are the vendor, or know the product's own page, open an issue or PR with the URL.
 
 ## Related
 

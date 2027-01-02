@@ -2,6 +2,17 @@
 
 Counting convention: **listed** = entries in category sections; **held** = rows in Held for Verification; **tracked** = listed + held. Sweep deltas are stated as the net change in listed entries; gross additions are called out separately where they differ (renames and variant merges make a naive name-diff overcount).
 
+## 2027-01-01 — two links that led to a sign-in page (30,896 → 30,895 listed; held 809 → 810)
+
+Data-only change (no script, workflow or template changes). Both links had been stored as the Cloudflare Access sign-in page the site redirected to, with that page's one-time request token in the address.
+
+- **Re-pointed, 1:** `BOP` moves to `mcp.srct.tw`, its public page, whose title and heading carry the name. The page was read directly on 2027-01-01, and `data/signals.json` has its date.
+- **Moved to Held, 1:** `Heren11 MCP`. Its catalog links lead to the volleyball team's own site, which does not mention the connector, and its server address answers only with a sign-in error.
+
+**Also checked.** Every other link in the list was searched for a Cloudflare Access address or a long token in its query: none.
+
+**Checked.** All ten checks in `CLAUDE.md` exit 0.
+
 ## 2027-01-01 — New this sweep: ten finds (30,896 listed; held 809, unchanged)
 
 Editorial change: a `sweep` block in `data/editorial.json`, for the website. No entry changes.

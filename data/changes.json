@@ -32087,6 +32087,14 @@
       ],
       "removed": [],
       "renamed": []
+    },
+    {
+      "date": "2027-01-02",
+      "added": [],
+      "removed": [
+        "heren11-mcp"
+      ],
+      "renamed": []
     }
   ]
 }
