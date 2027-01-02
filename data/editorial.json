@@ -83,5 +83,59 @@
         {"title": "Investigate production", "ids": ["sentry", "datadog", "grafana-cloud"]}
       ]
     }
-  ]
+  ],
+  "sweep": {
+    "date": "2027-01-01",
+    "title": "New this sweep",
+    "intro": "Ten finds from the 7,219 connectors this list added on January 1, 2027. Each was chosen for doing something specific and useful, going by its own catalog record. We have not tested them.",
+    "themes": [
+      "No sign-up needed: about 1,300 of the new connectors say they work without an account.",
+      "Official records, one country at a time: laws and court rulings, company registers, statistics and public tenders.",
+      "Getting noticed by AI: more than half of the 215 new SEO and Web connectors deal with how AI assistants and AI search see a site.",
+      "WhatsApp as the front desk: 171 new entries mention it, many of them shared inboxes or customer records for businesses.",
+      "Things you can hold: mostly 3D prints, plus laser-cut parts, embroidery, a sewing-pattern drafter and a quilt calculator."
+    ],
+    "picks": [
+      {
+        "id": "bus-notice",
+        "why": "Looks up whether a local bus registration in Great Britain is about to change or be cancelled. A cancelled registration does not always mean the bus stops. Most London buses, Greater Manchester's and some council-run registers are not covered."
+      },
+      {
+        "id": "taiwan-dictionary",
+        "why": "Looks up Taiwanese Hokkien as well as Mandarin, with links to recorded Taiwanese pronunciation and how ten places across Taiwan say the same everyday word. Definitions come back in Traditional Chinese."
+      },
+      {
+        "id": "zurcher-quellensuche",
+        "why": "Searches 296,000 Zurich marriage records from 1524 to 1800 by name, plus centuries of machine-transcribed council minutes. The sources are in German, and you can ask in any language. It is one person's unofficial prototype."
+      },
+      {
+        "id": "sdev-in-indian-language-tools",
+        "why": "Converts text typed in 73 old Indian-language fonts, which shows up as junk without the font, into standard Unicode and back."
+      },
+      {
+        "id": "pakistan-data-atlas",
+        "why": "Answers from 118 documented tables of Pakistani statistics, down to districts and tehsils, and names each answer's source. It is an independent project, not a government service."
+      },
+      {
+        "id": "braillescore",
+        "why": "Sends a score that Claude reads from a PDF or a photo to the BrailleScore app, where it opens as music braille for blind and low-vision musicians. Claude can misread notes, so have the result checked against the print. It needs a BrailleScore account, which is not free for everyone."
+      },
+      {
+        "id": "kamtzan",
+        "why": "Compares Israeli supermarkets for your whole shopping list, using the price files that chains must publish by law. It needs a Google sign-in, and shelf prices can differ, so check before you buy."
+      },
+      {
+        "id": "bird-atlas-of-serbia",
+        "why": "Shows where birds have been recorded across Serbia, and where a species is unexpectedly missing, which hints at where to survey next. Birds of prey, owls and threatened species are left out to protect them."
+      },
+      {
+        "id": "oz-cut-list",
+        "why": "Turns a list of rectangular parts into numbered sheet diagrams and a cutting order, allowing for blade width and grain. It handles up to 64 pieces on identical sheets and may not find the fewest sheets."
+      },
+      {
+        "id": "paddle-the-ohio",
+        "why": "Plans a trip on any stretch of the 981-mile Ohio River, with the locks on the way and the latest water level. It is a planning guide, not a navigation chart: check conditions and call the lock before you launch."
+      }
+    ]
+  }
 }
