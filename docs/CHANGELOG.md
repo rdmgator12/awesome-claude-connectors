@@ -2,6 +2,19 @@
 
 Counting convention: **listed** = entries in category sections; **held** = rows in Held for Verification; **tracked** = listed + held. Sweep deltas are stated as the net change in listed entries; gross additions are called out separately where they differ (renames and variant merges make a naive name-diff overcount).
 
+## 2027-01-01 — the read-only rule asks for a claim about the whole connector (30,895 listed; held 810, unchanged)
+
+Tooling change, `scripts/signals.py` only. The data that follows from it is corrected in a separate pull request.
+
+**What was wrong.** The rule accepted any mention of "read-only" and looked for an action word only at the start of a tool name. So a record that calls some of its tools read-only could pass, and so could a tool named `contact_create`. At least 30 connectors that can change something carried the tag.
+
+- The record now has to say it of the whole connector. Wording about one tool, one mode, one plan, or write tools on request turns the tag off.
+- An action word at the end of a tool name counts, unless a reading word comes before it (`get_client_update`).
+- 41 entries are named in the script as not read-only: 24 that were read and found to write, and 17 whose record does not settle it.
+- Seven new planted cases.
+
+**Checked.** All ten checks in `CLAUDE.md` exit 0.
+
 ## 2027-01-01 — the checks refuse a link to a Cloudflare Access sign-in page (30,895 listed; held 810, unchanged)
 
 Tooling change. `url_errors` in `scripts/generate_readme.py` refuses an address on `cloudflareaccess.com` or under `/cdn-cgi/access/`. Two entries carried one until the fix below: a page check that follows redirects had stored where a private site sends its visitors. The self-test has a planted case, and the message leaves the token out. No generated file changes.
