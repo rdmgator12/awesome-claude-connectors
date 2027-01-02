@@ -2,6 +2,12 @@
 
 Counting convention: **listed** = entries in category sections; **held** = rows in Held for Verification; **tracked** = listed + held. Sweep deltas are stated as the net change in listed entries; gross additions are called out separately where they differ (renames and variant merges make a naive name-diff overcount).
 
+## 2027-01-01 — the checks refuse a link to a Cloudflare Access sign-in page (30,895 listed; held 810, unchanged)
+
+Tooling change. `url_errors` in `scripts/generate_readme.py` refuses an address on `cloudflareaccess.com` or under `/cdn-cgi/access/`. Two entries carried one until the fix below: a page check that follows redirects had stored where a private site sends its visitors. The self-test has a planted case, and the message leaves the token out. No generated file changes.
+
+**Checked.** All ten checks in `CLAUDE.md` exit 0.
+
 ## 2027-01-01 — two links that led to a sign-in page (30,896 → 30,895 listed; held 809 → 810)
 
 Data-only change (no script, workflow or template changes). Both links had been stored as the Cloudflare Access sign-in page the site redirected to, with that page's one-time request token in the address.

@@ -77,6 +77,7 @@ NAME_UNSAFE = ("<", ">", "`", "://")
 NAME_ESCAPE = re.compile(r"\\(?:\S|$)")
 URL_UNSAFE = '"\\<>{}|^`('
 URL_HOST = re.compile(r"https://([^/?#]*)")
+SIGN_IN_GATE = re.compile(r"(?i)^https://[^/?#]*\bcloudflareaccess\.com(?:[/?#]|$)|/cdn-cgi/access/")
 # A category or subcategory becomes a heading, an anchor and a link's text.
 HEADING = re.compile(r"[A-Za-z0-9 ]+")
 # Both dates are printed into the README and every category page as they stand.
@@ -286,6 +287,8 @@ def url_errors(url):
         return f"url must not contain any of {' '.join(URL_UNSAFE)}: {url}"
     if ENTITY.search(url):
         return f"url must not contain a character reference: {url}"
+    if SIGN_IN_GATE.search(url):  # where a private site redirects a visitor: no product page, and it carries a request token
+        return f"url is a Cloudflare Access sign-in page: {url.split('?')[0]}"
     prob = url_problem(url)
     if prob:
         return f"url {prob}: {url}"
@@ -1079,6 +1082,11 @@ def selftest():
             "a held row carrying an email address",
             held("why_held", "Ask sales@evil.example."),
             "an email address",
+        ),
+        (
+            "a link to a private site's sign-in page",
+            probe(url="https://team.cloudflareaccess.com/cdn-cgi/access/login/x.example?kid=1"),
+            "Cloudflare Access sign-in page",
         ),
         (
             "a URL host ending in a dot",
