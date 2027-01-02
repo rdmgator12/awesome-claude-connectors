@@ -2,6 +2,16 @@
 
 Counting convention: **listed** = entries in category sections; **held** = rows in Held for Verification; **tracked** = listed + held. Sweep deltas are stated as the net change in listed entries; gross additions are called out separately where they differ (renames and variant merges make a naive name-diff overcount).
 
+## 2027-01-01 — correction: 342 read-only tags come off (30,895 listed; held 810, unchanged)
+
+Data-only change: `data/signals.json` and the website feed built from it. Read-only tags go from 4,251 to 3,909. None is added, and no other field changes.
+
+**Why.** Some tagged connectors can change things, `Inkbox`, `Dibbla` and `OrderPicker` among them. At least 30 were wrong. The other tags come off because the record does not clearly say it of the whole connector: many of those may well be read-only.
+
+**How it was found and checked.** A look at the live site turned up the first one, which the earlier samples had missed. Every tool name on a tagged entry that is not plainly a read was then read: 5,521 names on 1,582 entries by independent readers, and 1,793 more on 896 entries, which the first list had left out, in a second pass that found no further writes. The records of all entries that keep the tag were also searched for a stated action, and the 44 matches were read: none is an action by the connector.
+
+**Checked.** All ten checks in `CLAUDE.md` exit 0.
+
 ## 2027-01-01 — the read-only rule asks for a claim about the whole connector (30,895 listed; held 810, unchanged)
 
 Tooling change, `scripts/signals.py` only. The data that follows from it is corrected in a separate pull request.
