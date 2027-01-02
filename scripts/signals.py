@@ -127,13 +127,40 @@ ACCOUNT_TOO = re.compile(
 )
 # a tool that signs in or sells a plan outranks the prose
 ACCOUNT_TOOL = re.compile(r"(?i)(?:^|[_.:/-])(?:log_?in|sign_?in|sign_?up|authenticate|(?:connect|link)_account|upgrade(?:_plan)?)$|(?:^|[_.:/-])(?:subscribe|upgrade)_(?:\w+_)?(?:pro|premium|plus|plan)$")
-READ_ONLY = re.compile(r"(?i)\bread[- ]only\b")
-READ_ONLY_PART = re.compile(r"(?i)(?:choose|pick|select|either|option|default|switch|set)[^.]{0,40}read[- ]only|read[- ]only (?:or|by default|mode|scope|permission)|or read[- ]only|(?<!all )(?<!all the )(?<!all of the )(?<!its )\b(?:some|most|other|first|two|three|four|five|six|seven|eight|nine|ten|\d+) (?:\w+ ){0,3}(?:are|is) read[- ]only|read[- ]only and (?!needs? no|requires? no|free|no |does not|doesn't|never|cannot|works without|public|idempotent|it )|(?:stays?|keeps?|data) read[- ]only|read[- ]only access|\ball \w+(?:, \w+)*,? and \w+ tools are read[- ]only|\d+ (?:\w+ )?read[- ]only (?:\w+ )?tools,? (?:plus|with)\b|optional sign[- ]?in"
-    r"|\b(?:most|many|some|mainly|mostly|nearly all|almost all)(?: of (?:them|these|the tools|its tools))? (?:\w+ )?(?:are )?read[- ]only|\b(?:all other|all the other|everything else|the rest|the others?|other tools|otherwise|remaining)\b[^.]{0,40}read[- ]only|read[- ]only,? (?:except|apart from|other than|unless)")
+_RO = r"read[- ]only"
+# the claim has to cover the whole connector: a bare mention may be about one tool, one mode or one plan
+READ_ONLY = re.compile(
+    rf"(?i)\b(?:connector|server|mcp|app|integration|service|connection|connecting|api|plugin|extension|access|it|claude|everything|both|they|\w+) (?:(?:is|are|stays?|remains?|works?) )(?:\w+,? ){{0,2}}?{_RO}\b"
+    rf"|\b(?:a|an|this|strictly|fully|entirely|completely|purely|and|all|free,|public,|live,|account,|stateless,|needed,|key,) {_RO}\b"
+    rf"|(?:^|[.!?:;,*•–—(-] ?){_RO}(?= ?(?:[.!,;:—–*)-]|$|and |by design|access|tools? (?:cover|that)|public|with no|data|view))"
+    rf"|\b(?:two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|\d+) (?:\w+,? )?{_RO} (?:\w+ )?tools\b"
+)
+READ_ONLY_PART = re.compile(
+    rf"(?i)(?:choose|pick|select|either|option|default|switch|set)[^.]{{0,40}}{_RO}|{_RO} (?:or|by default|mode|scope|permission)|or {_RO}|optional sign[- ]?in"
+    rf"|(?<!all )(?<!all the )(?<!all of the )(?<!its )\b(?:some|most|other|first|two|three|four|five|six|seven|eight|nine|ten|\d+) (?:\w+ ){{0,3}}(?:are|is) {_RO}"
+    rf"|(?:stays?|keeps?) {_RO} (?:until|unless)|\ball \w+(?:, \w+)*,? and \w+ tools are {_RO}|\d+ (?:\w+ )?{_RO} (?:\w+ )?tools,? (?:plus|with|by default)\b"
+    rf"|\b(?:most|many|some|mainly|mostly|nearly all|almost all)(?: of (?:them|these|the tools|its tools))? (?:\w+ )?(?:are )?{_RO}|\b(?:all other|all the other|everything else|the rest|the others?|other tools|otherwise|remaining)\b[^.]{{0,40}}{_RO}|{_RO},? (?:except|apart from|other than|unless)"
+    rf"|{_RO} access|data {_RO}|{_RO} and (?!needs? no|requires? no|free|no |does not|doesn't|never|cannot|works without|public|idempotent|it )"
+    rf"|\bnot {_RO}|{_RO} is the default|starts? {_RO}|investigate is {_RO}|\b(?:search|searching|lookup|inspection|direct data|data|listings?|calls|calculators|dashboards\b[^.]{{0,40}}) ?(?:tools )?(?:are|is) {_RO}|{_RO} (?:inspection|tools (?:return|never write|list)|here)\b|\w+ and \w+ \({_RO}\)"
+    r"|(?<!no )(?<!without )(?<!any )(?<!or )\b(?:opt-in |safe |with )?write (?:tools?\b(?! is| are not)|access|mode)|\bread (?:and|&) (?:write|make changes)|allow full access|\b(?:if you )?(?:allow|let)s? (?:it |claude )?(?:to )?(?:make )?changes|(?:one|two|an) exceptions?\b"
+    r"|pending (?:proposal|notary)|\bpropose (?:a |an )(?:text|change|correction|meeting)|records? a (?:proposal|fact|consultation)|\bcan (?:also )?(?:create a branch|block an ip|record a|leave a)|execute a change|\bacts in the\b|(?:fourth|fifth|last|separate) tool\b|publishing always|is saved to your|creates an unlisted|stores the (?:result|submitted)|monitor\w* un'azienda"
+)
+# read by hand on 2027-01-01 among 1,582 connectors with a tool name that is not plainly a read: these write, or their record does not settle it
+NOT_READ_ONLY = frozenset(
+    """aiffinity amoeba-ai api-mergn-com club-botguin condy consult-with-roy crebs-jobs-freelance-projects-and-salaries delivera demiton emma-ai-receptionist
+    escale fire-suite growthos hgraph homotope ifc-india-import-duty-landed-cost legaion lojadigital lusor ma-ptite-paperasse manchester-tonight
+    markdownregistry openpromoter pango planetgraph privatebrain-mcp qants-mizan reah repogates securenow seopop-seo-audit-rank-tracking sepay-mcp
+    spocky tahoe-data-connector userb-crash-lab vasara vesta visure vonmetrics workatlas-mcp zycommerce""".split()
+)
 WRITES = re.compile(
     r"(?i)^(?:[a-z0-9]+[.:/]+)?(?:(?!(?:get|list|search|find|read|show|fetch|lookup|check|view|query|describe|explain|compare|count|browse|calculate|preview|summari[sz]e|latest|recent)[_-])[a-z0-9]{2,20}[_-])?(?:create|add|update|delete|send|edit|save|publish|schedule|book|cancel|remove|submit|post|approve|archive|upload|write|set|import|sync|start|stop|pause|resume|place|order|"
     r"pay|confirm|enable|disable|assign|move|reply|invite|share|register|run|execute|deploy|trigger|draft|record|log|mark|request|join|claim|apply|reserve|subscribe|unsubscribe|follow|like|report|propose|suggest|connect|manage|modify|change|rename|"
     r"restore|revoke|grant|merge|close|open|complete|generate|build|make|buy|sell|checkout|refund|track|watch|store|remember|forget|prepare|unwatch|unfollow|unsave|vote)(?:[_.-]|(?-i:[A-Z])|$)"
+)
+# names that put the verb last (contact_create, pages_write), unless a reading word comes before it (get_client_update)
+WRITES_LAST = re.compile(
+    r"(?i)^(?!.*(?:^|[_.:/-])(?:get|list|search|find|read|show|fetch|look|lookup|check|view|query|describe|explain|compare|count|browse|calculate|preview|plan|verify|identify|retrieve|how|can|where|who|quote|estimate)[_.-])"
+    r".*[_.:/-](?:create|add|update|delete|send|edit|save|publish|cancel|remove|replace|submit|upload|write|insert|push|import|sync|invite|revoke|mark|assign|enable|disable|rename|archive|restore|upsert|patch)$"
 )
 # the same verbs in the languages the directory's tool names use, anywhere in the name
 WRITES_ABROAD = re.compile(
@@ -188,7 +215,7 @@ def facets_of(entry, record):
     hit = NO_ACCOUNT.search(text)
     if hit and not ACCOUNT_TOO.search(text) and not any(ACCOUNT_TOOL.search(t) for t in tools) and not STATED_ACCOUNT.search(entry["description"]):
         out["no_account"] = True
-    if READ_ONLY.search(text) and not READ_ONLY_PART.search(text) and tools and not any(WRITES.search(t) or WRITES_ABROAD.search(t) for t in tools) and not STATED_WRITE.search(entry["description"]):
+    if READ_ONLY.search(text) and not READ_ONLY_PART.search(text) and entry_id(entry["name"]) not in NOT_READ_ONLY and tools and not any(WRITES.search(t) or WRITES_LAST.search(t) or WRITES_ABROAD.search(t) for t in tools) and not STATED_WRITE.search(entry["description"]):
         out["read_only"] = True
     places = countries(f"{entry['name']} . {entry['description']}")
     if places:
@@ -285,6 +312,13 @@ def selftest():
         ("real estate is not a currency", F("", desc="Looks up US real estate licenses."), {"countries": ["United States"]}),
         ("no account, no key", F("No account, no API key."), {"no_account": True}),
         ("a word that only starts like a write", F("This connector is read-only.", ("address_lookup", "vat_rate", "postcode")), {"read_only": True}),
+        ("read-only said of one tool", F("Ask sends your message. Three read-only tools return the price list."), {}),
+        ("read-only said of the searches", F("Search tools are read-only. Publishing always needs your email."), {}),
+        ("read-only until a box is ticked", F("You choose the access level. Read only is the default."), {}),
+        ("read-only, with write tools on request", F("14 read-only tools by default and 5 opt-in safe write tools."), {}),
+        ("read-only, and says it has no write tool", F("The connector is read-only. There is no write tool."), {"read_only": True}),
+        ("a write verb at the end of the name", F("This connector is read-only.", ("acme_contact_list", "acme_contact_create")), {}),
+        ("a noun at the end that looks like a write", F("This connector is read-only.", ("get_client_update", "acme_get_comp_set", "calculate_pay")), {"read_only": True}),
         ("a write in camel case", F("This connector is read-only.", ("createItem",)), {}),
         ("regions of one country", F("", desc="Compares prices across US regions."), {"countries": ["United States"]}),
         ("a list tool named for a noun that is also a verb", F("This connector is read-only.", ("get_rate", "list_book")), {"read_only": True}),
