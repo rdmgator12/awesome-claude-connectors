@@ -2,7 +2,7 @@
 
 # Held for Verification
 
-[All categories](README.md#categories) · 809 held · Last updated January 1, 2027
+[All categories](README.md#categories) · 810 held · Last updated January 1, 2027
 
 These entries are real (each appears in the in-app connectors catalog), but no vendor page could be confirmed for them yet, so they are listed without a link rather than with a guessed or generic one. If you are the vendor, or know the product's own page, open an issue or PR with the URL: the entry moves to its category once the page confirms the product.
 
@@ -296,6 +296,7 @@ These entries are real (each appears in the in-app connectors catalog), but no v
 | Handsome Local | Search over 100 hand-picked websites for plumbers, electricians, roofers and other local trades, with a screenshot and a builder credit for each. | handsomelocal.com returned HTTP 410 (gone) (2027-01-01) |
 | HazComRelay | Look up GHS hazards by CAS number and search your OSHA HazCom SDS binder: first aid, spill and PPE text. | hazcomrelay.com returned HTTP 410 on 2027-01-01 |
 | Hebrew Bible | Read any chapter or verse of the Tanakh in the original Hebrew with vowel points, or in 14 other languages, and browse Jewish study plans. Every result links to its source page. | vendor site hebrewbible.app returned HTTP 403 (bot check or rate limit) on direct fetches of both homepage and docs so product identity could not be confirmed (2026-12-08) |
+| Heren11 MCP | Custom MCP server to get insights about Heren 11 volleyball team | catalog links lead to heren11.nl, the team's own site, which does not mention the connector; its server address answers only with a sign-in error (2027-01-01) |
 | heymyapp | Turn the app your AI designs in chat into a real phone app with records that stay saved. | heymyapp.com carries the name in its address but no fetched page title or heading names the product (2027-01-01) |
 | hi | Find time with people, answer what they’re up for, and keep your hi page fresh, from the chat. You choose what Claude may do, and it starts by checking with you. | product name has no distinctive tokens to verify automatically against ohhiii.com; needs manual check (2026-12-18) |
 | Hiver in Gmail | Find, manage, and analyze customer conversations | shares vendor URL hiverhq.com with "Hiver Omni" (list lint rejects duplicate links); needs its own product page (2026-11-22) |

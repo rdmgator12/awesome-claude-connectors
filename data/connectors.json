@@ -220090,15 +220090,6 @@
       "use_case": "Checking a deployment's status, searching a mailbox for a message, adding a Google verification record to a domain."
     },
     {
-      "name": "Heren11 MCP",
-      "url": "https://glamcoder.cloudflareaccess.com/cdn-cgi/access/login/mcp.heren11.nl?kid=8818d497fea9dfe22e7e848fe666bc63bf4fd86dc55bf3eae64cb24bf829d0b4&meta=eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6ImEyY2Q0NTk5MjBjODk4ZmI1NzUyYTkzZjMwZWRjOTRhNGYwNzUwOTliOWRkY2VmMWQ2ZjEyNWNiYTU4NTU3YmYifQ.eyJ0eXBlIjoibWV0YSIsImF1ZCI6Ijg4MThkNDk3ZmVhOWRmZTIyZTdlODQ4ZmU2NjZiYzYzYmY0ZmQ4NmRjNTViZjNlYWU2NGNiMjRiZjgyOWQwYjQiLCJob3N0bmFtZSI6Im1jcC5oZXJlbjExLm5sIiwicmVkaXJlY3RfdXJsIjoiLyIsInNlcnZpY2VfdG9rZW5fc3RhdHVzIjpmYWxzZSwiaXNfd2FycCI6ZmFsc2UsImlzX2dhdGV3YXkiOmZhbHNlLCJleHAiOjE3OTg4MzMwMTYsIm5iZiI6MTc5ODgzMjcxNiwiaWF0IjoxNzk4ODMyNzE2LCJhdXRoX3N0YXR1cyI6Ik5PTkUiLCJtdGxzX2F1dGgiOnsiY2VydF9pc3N1ZXJfZG4iOiIiLCJjZXJ0X3NlcmlhbCI6IiIsImNlcnRfaXNzdWVyX3NraSI6IiIsImNlcnRfcHJlc2VudGVkIjpmYWxzZSwiY29tbW9uX25hbWUiOiIiLCJhdXRoX3N0YXR1cyI6Ik5PTkUifSwicmVhbF9jb3VudHJ5IjoiVVMiLCJhcHBfc2Vzc2lvbl9oYXNoIjoiZTdjODkxNDdhYTM3OWE3ZDg1N2I0YWM4ZTgxOTZiZDgwY2Y0MWNlYTE3NDkxZDdiNjc2NDg2NjM1OGY1MzAxMSJ9.bgIqJyUW2bGerGHTIH045WXWAO1B3YLrvMLupMnQycX9sJ8u-eBsMOhqEm2nZs823CMWbqZeLZkFCrciryGmbvZt6CXLSpwhmbjR7WYrDhTU_Nfi6mzEzMfPWOV2lbjyjqDB9a0YUWUwei_XA2vfiwj3vkaI7_8nZOSq4Ga2ewDjJyqaHhodqoZbbtAMPlHO_GcZzynkue4WgjeMtZE9hXQHGCE-k25zESOVdLlZemNVctofITiJi8AEb2yoSGjcR0a9r6OIW766F1n0UIdpDhTHqOnK_onvwnY2J5NvFONRlrR9fwLwfWQabz_HLp-OF4WwLmwyg98v0YkkIhNWew&redirect_url=%2F",
-      "marker": "C",
-      "category": "Lifestyle and Local",
-      "description": "Reads data about the Heren 11 volleyball team, including matches, lineups, players, player and rally statistics, standings and reports, runs queries on the data and simulates standings.",
-      "use_case": "Checking a player's statistics, looking at the current standings, simulating how results would change the standings.",
-      "subcategory": "Fitness Sports and Outdoors"
-    },
-    {
       "name": "Kleo",
       "url": "https://kleo.so",
       "marker": "C",
@@ -262132,7 +262123,7 @@
     },
     {
       "name": "BOP",
-      "url": "https://little-voice-1723.cloudflareaccess.com/cdn-cgi/access/login/srct.tw?kid=e846d88d79fe2f9a34ae617c3b1f757b2d314ef92c1caa0194129f942fc1386d&meta=eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6Ijg2YWY3OTdjZTI4ZmRjMWE0ZjNlNjUwODRiZjM1OGQyZDQ3MzFkOWY2OWFlNzI4NzNjNjhjYmI5NWZjNjRiZjkifQ.eyJ0eXBlIjoibWV0YSIsImF1ZCI6ImU4NDZkODhkNzlmZTJmOWEzNGFlNjE3YzNiMWY3NTdiMmQzMTRlZjkyYzFjYWEwMTk0MTI5Zjk0MmZjMTM4NmQiLCJob3N0bmFtZSI6InNyY3QudHciLCJyZWRpcmVjdF91cmwiOiIvIiwic2VydmljZV90b2tlbl9zdGF0dXMiOmZhbHNlLCJpc193YXJwIjpmYWxzZSwiaXNfZ2F0ZXdheSI6ZmFsc2UsImV4cCI6MTc5ODgzMjg0NCwibmJmIjoxNzk4ODMyNTQ0LCJpYXQiOjE3OTg4MzI1NDQsImF1dGhfc3RhdHVzIjoiTk9ORSIsIm10bHNfYXV0aCI6eyJjZXJ0X2lzc3Vlcl9kbiI6IiIsImNlcnRfc2VyaWFsIjoiIiwiY2VydF9pc3N1ZXJfc2tpIjoiIiwiY2VydF9wcmVzZW50ZWQiOmZhbHNlLCJjb21tb25fbmFtZSI6IiIsImF1dGhfc3RhdHVzIjoiTk9ORSJ9LCJyZWFsX2NvdW50cnkiOiJVUyIsImFwcF9zZXNzaW9uX2hhc2giOiJhZjNhN2M4ODg0ZjhiNDgyYTAyMzI1YTI3NDk1ZDE4YTMyYzg1YmI4NTc1NzlmNmEyZTY4YTMyZDEzNzVkMmM2In0.FLAugg2KV6OrS9-9-sc8gzE73sCLqtWPEMbzp_W2Kb2tsF_DkOD-01A8MjyKRJ7APnOvvUXyLTMxjVhj5jJfgDxY_L4mF_JAa-OFYsTNiPAFAygKTFjbVAhd_0PE25-n2kJAgmX5ee1NqTq4ACp3cVAD2ExJDW91y-8nAwapEmnV8KY5oZwxtCW1gg0M1Il2hpvgnwOyRDflX_MWIOBCXfNjliOIkfg-MgerGcu_fB_3aJXbfBs1Q1yhYm0WEGNVsAFS1BmM9JC_qJGUQLMkHLSvijfPUBtVqAoeHsjRighuBQc-l2fK6mQzWnwpYOKmALEgh1Rfz3IsZS2KSfO9Ow&redirect_url=%2F",
+      "url": "https://mcp.srct.tw/",
       "marker": "C",
       "category": "Lifestyle and Local",
       "description": "Searches personal trainers, gyms, studios, saunas and recovery services in Taiwan by place, class type or name in English or Chinese, shows services, prices, schedules and open slots, and requests, checks, changes or cancels bookings before the business's online-cancellation cutoff.",
@@ -271524,6 +271515,11 @@
       "name": "Jobsite Safety",
       "catalog_description": "Crews, training and safety for construction companies in Claude: who is certified, OSHA recordability, toolbox talks, incidents, observations and inspections, as you, behind your Jobsite permissions.",
       "why_held": "shares vendor URL jobsitecerts.com with the listed entry Jobsite Safety Reference; needs its own product page (2027-01-01)"
+    },
+    {
+      "name": "Heren11 MCP",
+      "catalog_description": "Custom MCP server to get insights about Heren 11 volleyball team",
+      "why_held": "catalog links lead to heren11.nl, the team's own site, which does not mention the connector; its server address answers only with a sign-in error (2027-01-01)"
     }
   ]
 }
