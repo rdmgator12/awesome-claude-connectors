@@ -53,3 +53,5 @@ jobs:
         run: python3 scripts/name_url_check.py --selftest
       - name: Prove the directory feed matcher and report sanitization
         run: python3 scripts/feed_diff.py --selftest
+      - name: Prove the page and filter rules, and check data/signals.json
+        run: python3 scripts/signals.py --selftest && python3 scripts/signals.py --check
